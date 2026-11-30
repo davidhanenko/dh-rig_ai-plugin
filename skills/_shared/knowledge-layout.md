@@ -1,6 +1,6 @@
 # Where the project's knowledge lives
 
-Every path the skills read and write, who writes each file, and how your flow uses what the spec
+Every path the skills read and write, who writes each file, and how the quick flow uses what the spec
 flow leaves. Read by every skill that looks for or writes project knowledge.
 
 | What | Where |
@@ -42,9 +42,9 @@ A skill reads whatever is there and never rewrites a file another skill owns.
 | `_fixes/` | fix-aid | Earlier bug records |
 | `changelog.md` | ship-full | What shipped |
 
-## Your flow on spec-flow documents
+## The quick flow on spec-flow documents
 
-Your flow (`plan-feature → execute → commit / pr`) keeps its own way of working. It uses what the
+The quick flow (`plan-feature → execute → commit / pr`) keeps its own way of working. It uses what the
 spec flow leaves in two places only:
 
 - **plan-feature** reads the feature's existing docs in `docs/features/` first, to see what's

@@ -1,7 +1,7 @@
 # The handoff
 
 What every skill prints last: what it did, what to look at, and what to run next. Read by every
-skill at its last step, except your flow's (see [Variants](#variants)). The skill supplies the
+skill at its last step, except the quick flow's (see [Variants](#variants)). The skill supplies the
 content; the shape and the next commands live here.
 
 **Contents:** [The block](#the-block) · [Filling it](#filling-it) · [Variants](#variants) ·
@@ -49,7 +49,7 @@ content; the shape and the next commands live here.
 - **Spec flow:** Run next is the next step in the flow, plus the `↳ or` lines.
 - **Loop-back:** review-full with fixes to make → `/dh-rig:build-full <slug>` for the `R` tasks,
   then `/dh-rig:review-full <slug>` again, which reviews only the new commits.
-- **Your flow** (plan-feature, execute, commit, pr, research, review, security-audit, prime): no
+- **The quick flow** (plan-feature, execute, commit, pr, research, review, security-audit, prime): no
   block. Each skill ends with its own message, as the skill writes it.
 - **Utility** (interview-full, config-proj, adr-aid, roadmap-proj, design-system-proj, fix-aid):
   Run next goes back to the step that was in flight, naming it.

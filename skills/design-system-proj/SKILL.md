@@ -99,7 +99,7 @@ Nothing is required. Read when it's there:
    - **Review:** `docs/design-system.md`.
    - **Run next:** `/clear` (recommended), then: a UI feature in flight → `/dh-rig:ux-full <slug>`;
      otherwise `/dh-rig:spec-full <slug>` (acceptance criteria) or `/dh-rig:plan-feature <slug>`
-     (your flow).
+     (the quick flow).
 
    No-write mode: the canon goes in the conversation, with no files and no commits.
 

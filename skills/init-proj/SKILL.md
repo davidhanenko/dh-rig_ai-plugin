@@ -160,7 +160,7 @@ Nothing is required. Read when it's there:
     - **Run next,** with `/clear` (recommended) before the command: a product brief and no
       `docs/roadmap.md` → `/dh-rig:roadmap-proj`; on an empty repo add that `/dh-rig:scaffold-proj`
       can run now too, since it doesn't read the roadmap. Otherwise: existing code →
-      `/dh-rig:spec-full <slug>` (acceptance criteria), `/dh-rig:plan-feature <slug>` (your flow),
+      `/dh-rig:spec-full <slug>` (acceptance criteria), `/dh-rig:plan-feature <slug>` (the quick flow),
       or `/dh-rig:interview-full` for an idea that isn't settled; empty repo →
       `/dh-rig:scaffold-proj`.
 

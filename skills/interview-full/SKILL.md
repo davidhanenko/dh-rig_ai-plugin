@@ -128,7 +128,7 @@ which idea is meant.
      `self-check: 5/5 pass` (or the failing items).
    - **Review:** the brief.
    - **Run next,** with `/clear` (recommended) before a command: `ready-for-feature` →
-     `/dh-rig:spec-full <slug>` (acceptance criteria) or `/dh-rig:plan-feature <slug>` (your flow);
+     `/dh-rig:spec-full <slug>` (acceptance criteria) or `/dh-rig:plan-feature <slug>` (the quick flow);
      `ready-for-roadmap` → `/dh-rig:roadmap-proj`; otherwise the evidence to get, the question to
      reframe, or why to stop. No `docs/architecture.md` → also `/dh-rig:init-proj`, which writes
      the map the next skills read.

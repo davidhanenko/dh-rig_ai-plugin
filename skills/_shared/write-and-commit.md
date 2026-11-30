@@ -34,7 +34,7 @@ Either way the critic and the self-check read the file on disk, never the draft 
 | Every skill that writes documents (the spec flow, the `-proj` skills, interview-full, adr-aid) | One commit per document changed, at the end of the run, after the self-check passes. Never one per section. |
 | build-full | One commit per task, after its checks pass (`Task:` and `AC:` lines). |
 | fix-aid | The fix, the spec change and the fix record, each in its own commit. |
-| Your flow: plan-feature, research, execute | `plan.md`, the research note and the code are left for `/dh-rig:commit` or `/dh-rig:pr`. Only the roadmap's status line is committed on its own (execute: `building`; pr: `in review`). |
+| The quick flow: plan-feature, research, execute | `plan.md`, the research note and the code are left for `/dh-rig:commit` or `/dh-rig:pr`. Only the roadmap's status line is committed on its own (execute: `building`; pr: `in review`). |
 | commit, pr | What you asked for. |
 
 **Committed together, never apart:**

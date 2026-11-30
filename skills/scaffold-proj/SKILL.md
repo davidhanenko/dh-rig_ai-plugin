@@ -103,7 +103,7 @@ or plan-feature. You decided the foundation in init-proj; this skill only builds
    - **Review:** the skeleton commit's diff and `docs/architecture.md`.
    - **Run next,** with `/clear` (recommended) before the command: a product brief and no
      `docs/roadmap.md` → `/dh-rig:roadmap-proj`. Otherwise `/dh-rig:spec-full <slug>` (acceptance
-     criteria) or `/dh-rig:plan-feature <slug>` (your flow).
+     criteria) or `/dh-rig:plan-feature <slug>` (the quick flow).
 
    No-write mode: the handoff lists what would be built, with no files and no commits.
 

@@ -1,0 +1,5 @@
+{
+  "name": "dh-rig",
+  "version": "0.1.0",
+  "description": "Plan and build features: your own flow (plan-feature, execute, commit, pr, research, review, security-audit, prime) and the spec flow (spec-full, tasks-full, build-full, review-full, ship-full), with the optional steps between."
+}

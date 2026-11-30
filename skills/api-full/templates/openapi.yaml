@@ -1,0 +1,86 @@
+# Template for api-full: an HTTP API called from outside the app. Copied to
+# docs/features/<slug>/contracts/openapi.yaml and filled from the sources:
+#   fields and their limits <- data-model.md, or the existing schema (each field traces to a column)
+#   errors                  <- sad.md §6 failure steps and the spec's ACs (one response per failure)
+#   operations              <- the spec's user stories
+# Auth, the error shape, paging, versioning and naming copy the repo's habits (step 2): the
+# shapes below are placeholders for them, not defaults. A break from the repo's habits goes in
+# x-breaks with why. Names use the terms in CONTEXT.md. Replace every <...>.
+openapi: 3.1.0
+
+info:
+  title: <Feature> API
+  version: <the repo's current API version>   # changed only when you ask, never silently
+  description: |
+    <why this API exists, one paragraph from spec §1>
+  x-habits:
+    # Each with the file:line it was copied from.
+    auth: <how the caller is known> (<file:line>)
+    errors: <the repo's error shape, and where its codes are defined> (<file:line>)
+    paging: <the repo's style, or none> (<file:line>)
+    versioning: <in the path / a header / none> (<file:line>)
+  x-breaks: []          # <what and why>, or empty
+  x-open-points: []     # "<question>, owner <skill or person>, due <when>"
+
+servers:
+  - url: <the repo's base URL>
+
+# The repo's auth, applied to every operation; an operation open to anyone says `security: []`.
+security:
+  - <RepoAuth>: []
+
+paths:
+  <the repo's path style>/<resources>:
+    post:
+      summary: <create ...>
+      operationId: create<Resource>
+      x-serves: [US-NN, AC-NN]
+      # A call a background flow can retry says how a repeat is recognised, in the repo's style
+      # (an idempotency-key header, a unique field). Otherwise leave it out.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/<Resource>Create" }
+            example:
+              title: "Test <Resource>"     # placeholder data only
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/<Resource>" }
+        # One response per failure step in the flow (sad.md §6) and per error in the ACs.
+        "409":
+          description: <the case, e.g. the name is taken> (sad.md §6 <flow> step N / AC-NN)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/<RepoError>" }
+              example: <an error in the repo's shape, with a code in its style>
+
+components:
+  securitySchemes:
+    <RepoAuth>:
+      <the repo's scheme>
+
+  schemas:
+    # The repo's error shape, copied as it is.
+    <RepoError>:
+      <the repo's error shape>
+
+    # One schema per entity the API returns. Every property traces to a column (x-from); its
+    # limits are copied across. Nullable is OpenAPI 3.1 style: type: [string, "null"].
+    <Resource>:
+      type: object
+      required: [<required fields>]
+      properties:
+        <field>:
+          type: string
+          maxLength: <from the column>
+          x-from: data-model.md <entity>.<col>
+
+    <Resource>Create:
+      type: object
+      required: [<required fields>]
+      properties:
+        <field>: { type: string, maxLength: <from the column>, x-from: data-model.md <entity>.<col> }

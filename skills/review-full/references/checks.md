@@ -1,0 +1,74 @@
+# What is checked: the criteria table and the reviewer's brief
+
+Read in steps 2 and 3: how the table is built from the files, what counts as a gap, and what the
+reviewer is given and asked.
+
+## The criteria table
+
+Built by this skill before the reviewer runs, by reading the files. No judgment goes into it, so a
+gap it shows is a fact.
+
+One row per criterion in spec §5 (or `plan.md` when there's no spec):
+
+| Column | Filled from | By |
+|---|---|---|
+| Criterion | its `AC-NN` id in §5 | this skill |
+| Story | the `(US-NN)` after the id | this skill |
+| Tasks | the tasks whose `acs` include it in `tasks.json`, with their `status` | this skill |
+| Commits | the commits in scope with an `AC: AC-NN` line, short SHAs | this skill |
+| Test | the test that proves it, `file:line` | reviewer |
+| Code | where the code does it, `file:line` | reviewer |
+| Result | `ok`, or the gap in a few words | both |
+
+A criterion added by fix-aid (marked `added-by-fix` in §5) gets a row like any other. Its task
+can be the fix commit with an `AC:` line for it, so no task claiming it isn't a gap. Its pinning
+test is the least it needs, not proof that it's covered.
+
+## Gaps the files show
+
+Each is a stage-1 finding, written by this skill with the file it read:
+
+- a criterion no task claims;
+- a criterion whose tasks aren't all `done`;
+- a criterion no commit in scope carries, when its task is `done` (on a re-run, earlier commits
+  count);
+- a user story in §4 with no criterion;
+- an `AC:` line, or a task's `acs`, naming an id the spec doesn't have;
+- with `screens.md`: a screen (`SCR-NN`) no `ui` task names;
+- with `test-plan.md`: a test case (`TC-NN`) no task file quotes.
+
+## What the reviewer is asked
+
+Dispatch `dh-rig:reviewer` with the slug, the commits (SHAs, or the range), the feature's
+`docs/features/<slug>/` path, and the table. It reads every file itself. On top of its own
+checks (correctness, the project's rules, conventions, error and edge cases), it's asked:
+
+- **The table:** for each row, the test that proves the criterion and the code that does it, by
+  `file:line`. A test that passes without checking the outcome the criterion names is a gap. A
+  UI criterion that has only a backend test is a gap.
+- **The flows,** when there's a `sad.md`: each step and failure in §6 that this feature builds is
+  handled in the code.
+- **The contracts:** the code matches `data-model.md`, `contracts/openapi.yaml` or
+  `contracts/api.md`, and `contracts/events.md`: names, types, the errors it returns, what it
+  sends.
+- **The decisions:** nothing contradicts an Accepted ADR whose area the change touches.
+- **The screens,** when there's a `screens.md`: every state it lists is built, the components it
+  names are the ones used, a `NEW` component has its row in `docs/design-system.md`, and nothing
+  rebuilds a component the design system already has.
+- **Security:** who the user is comes from the session, never from the input; no new way in for
+  injection or a data leak; no secret in a log.
+- **The tests:** they cover the failure paths the criteria and flows name, not only the happy
+  path.
+- **Its boundaries:** the change stays inside the tasks' `files_hint`, and no test was weakened.
+
+It returns the table filled, its findings, and its project-rules table, in the format of its
+agent file. With nothing found: `REVIEW_CLEAN: <scope>`, with the table still filled.
+
+On a re-run it also gets each earlier "fix now" finding and says whether the new commits fixed
+it.
+
+## Two reviewers on L and XL
+
+A large feature splits the work so each reviewer reads less: one gets the table, the flows, the
+contracts, the decisions and the screens; the other the code checks. Both run at `xhigh`. Their
+findings are merged; when both report the same line, keep one.

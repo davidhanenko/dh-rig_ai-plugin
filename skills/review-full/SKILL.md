@@ -1,0 +1,149 @@
+---
+name: review-full
+model: inherit
+effort: high
+argument-hint: "<slug> [--all]"
+description: >
+  Reviews a built feature against its spec with a fresh reviewer: every acceptance criterion is
+  traced from the spec to a task, a commit, a test and the code, then the code is checked for
+  conventions, error and edge cases, security, the contracts, the ADRs and the screens. Use when
+  the user says "review {slug}", "is {slug} ready to ship", "review the diff for {slug}", or types
+  /dh-rig:review-full. Each finding gets a ruling: fix now, defer or not an issue. Writes a PASS
+  or CHANGES REQUESTED record. For a PR by number, use review.
+---
+
+# review-full
+
+The review of a whole feature after build-full. A reviewer agent that never saw the code being
+written checks two things: does the feature do what the spec says, and is it good code. It's the
+only review a feature gets before ship-full, so a criterion that slipped through every earlier
+step is caught here or not at all.
+
+**Contents:** [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) · [Done when](#done-when) ·
+[References](#references)
+
+## Rules
+
+- **Fresh eyes.** The reviewer is a clean-context agent with read-only tools. It reads the spec,
+  the contracts and the code itself; it's never handed a summary of them.
+- **The spec is the list, not the commits.** Every criterion in the spec is checked, not only
+  the ones the commits' `AC:` tags claim. A criterion no task took and no commit touched is the
+  gap the tags can't show.
+- **What can be read is read.** Which task claims a criterion and which commit carries it come
+  from the files, as facts ([checks](references/checks.md)). The reviewer judges what needs
+  reading: the test that proves it and the code that does it.
+- **Cite or drop.** A finding names a `file:line` and the criterion, contract or rule it breaks.
+  Without them it's dropped.
+- **Judge against the repo, not taste.** Its conventions, its contracts, its decisions. A style
+  the repo already settled isn't a finding.
+- **A missing criterion doesn't ship.** It's fixed now, or the spec is changed through
+  spec-full. It's never waved through.
+- **This skill doesn't fix code.** A fix becomes a task that build-full builds test first
+  ([rulings](references/rulings.md)).
+- **One question.** All findings come back in one list, each with a suggested ruling; you accept
+  it or name the ones to change.
+- **Where it runs.** Plan Mode: the review runs, the findings come back in the conversation,
+  nothing is written. Headless: the record is written with the suggested rulings, marked as not
+  confirmed; no fix tasks and no spec rows, since those wait for your OK. Outside a git repo: stop,
+  since there are no commits to review.
+
+## Inputs
+
+- `<slug>`: the feature. Not given → the one whose tasks are all `done` and that has no review
+  record after its last commit; several → ask which.
+- `--all`: review every commit of the feature again, not only the new ones.
+- What was built: the feature's commits (step 1). Nothing built → stop with "Nothing built for
+  `<slug>` yet: run `/dh-rig:build-full <slug>` first."
+- `docs/features/<slug>/spec.md`: the user stories (§4) and the criteria (§5). Missing → the
+  criteria in `plan.md` when it lists them; otherwise only the code check runs, said in the
+  banner.
+- `tasks.json` and `tasks/`: which task claims which criterion, and the test cases each task
+  quotes.
+- When they exist: `test-plan.md`, `sad.md`, `data-model.md`, `contracts/` (`openapi.yaml` or
+  `api.md`, plus `events.md`), `screens.md`, the Accepted ADRs (`docs/adr/`, picked by area from
+  its `README.md`), `docs/architecture.md`, `docs/design-system.md`, `CLAUDE.md` and the guides
+  for the touched files. The reviewer reads them itself.
+- Earlier records in `_review/`: the last one sets where a re-run starts.
+- `docs/features/<slug>/.size`: L or XL → two reviewers at more effort. Missing → M.
+- `.claude/dh-rig.local.md`: `model_reviewer`, `effort_reviewer`, `judgment_model`, resolved per
+  [agent-roster](../_shared/agent-roster.md#override-precedence-highest-wins). Missing → the
+  defaults; this skill doesn't create it.
+
+## Steps
+
+1. **Find what to review.** The commits whose subject names `(<slug>)` or that carry a `Task:`
+   id from this feature's `tasks.json`. None → the commits since the branch left the default
+   branch, or a range you name. With `auto_commit: off`, the uncommitted changes in the tasks'
+   `files_hint` count too. A re-run starts after the last record's `reviewed_to` and adds each
+   earlier "fix now" finding; `--all` starts from the first commit. Print the banner:
+
+   ```
+   review-full — <slug>
+     commits      = 9 (a1b2c3d..e4f5a6b)        [new since review-<date>: 3]
+     checked      = spec.md §4–§5, tasks.json, test-plan.md, screens.md, contracts/api.md
+     reviewers    = 1 · reviewer opus/high      [size=M]
+   ```
+
+2. **Build the criteria table** from the files, per
+   [checks](references/checks.md#the-criteria-table): one row per criterion with its user story,
+   tasks and commits, and the gaps the files already show.
+
+3. **Run the reviewer.** Dispatch `dh-rig:reviewer` with the commits, the table and the
+   feature's paths, per [checks](references/checks.md#what-the-reviewer-is-asked). L/XL → two
+   reviewers, one for the spec check and one for the code, at `xhigh`
+   ([agent-roster](../_shared/agent-roster.md#scale-with-feature-size)). A report that comes back
+   as a bare "done" isn't a verdict: get its text first. Drop any finding without a `file:line`.
+
+4. **Write the record** from [the template](templates/review.md) at
+   `docs/features/<slug>/_review/review-<date>.md` (a second one that day gets `-2`): the scope,
+   the filled table, every finding with its suggested ruling, verdict `pending`.
+
+5. **Rule with you,** per [rulings](references/rulings.md): one question with the whole list.
+   No findings → no question. Then write what each ruling needs, as you go: the `R` task for a
+   fix, the §8 row for a deferral, the reason for a dismissal. Each lands in the record when it's
+   written.
+
+6. **Verdict and commits.** PASS when nothing is left to fix now and no spec change is waiting;
+   otherwise CHANGES REQUESTED. Set it and `reviewed_to` in the record. Then, one commit per
+   document ([write-and-commit](../_shared/write-and-commit.md)):
+   - `docs(<slug>): review-<date>.md`;
+   - `docs(<slug>): spec.md deferred findings`, only when something was deferred;
+   - `docs(<slug>): review fix tasks` (`tasks.json`, `tasks/tracker.md`, the `R` task files),
+     only when something is fixed now.
+
+7. **Check and hand off.** Run **Done when** on the files on disk, then the
+   [handoff](../_shared/handoff.md):
+   - **What I did:** the commits reviewed, the criteria checked and the gaps found, the findings
+     by ruling, the `R` tasks added, the verdict, the commits with short SHAs,
+     `self-check: N/7 pass`.
+   - **Review:** `docs/features/<slug>/_review/review-<date>.md` (and `spec.md` or `tasks.json`
+     when they changed).
+   - **Run next:** PASS → `/clear` (recommended), then `/dh-rig:ship-full <slug>`. CHANGES
+     REQUESTED → `/clear` (recommended), then `/dh-rig:build-full <slug>` to build the `R` tasks,
+     then `/dh-rig:review-full <slug>` again on the new commits; a spec change waiting →
+     `/clear` (recommended), then `/dh-rig:spec-full <slug>` first. Headless → rerun with you there
+     to confirm the rulings.
+
+## Done when
+
+The structural self-check ([self-check](../_shared/self-check.md)) re-reads the record, the spec,
+`tasks.json` and the git log:
+
+1. Every criterion in the spec has a row with its test and code filled in, or its gap named.
+2. The reviewer saw every commit in scope, and on a re-run every earlier "fix now" finding.
+3. Every finding cites a `file:line`.
+4. Every finding has a ruling: each "fix now" has its `R` task in `tasks.json`, `tracker.md` and
+   a task file; each deferral has its §8 row with an owner and a due date.
+5. The verdict matches the rulings: PASS only with nothing to fix now and no spec change waiting.
+6. The record's frontmatter has `reviewed_to` and the verdict.
+7. The record is committed, and the spec and the fix tasks when they changed.
+
+## References
+
+- [references/checks.md](references/checks.md): the criteria table, what counts as a gap, what
+  the reviewer is asked, two reviewers (steps 2, 3).
+- [references/rulings.md](references/rulings.md): suggested rulings, the question, what each
+  ruling writes, the verdict, the re-review (steps 5, 6).
+- [templates/review.md](templates/review.md): the review record (step 4).
+- [templates/fix-task.md](templates/fix-task.md): the task file for a "fix now" (step 5).
+- Agent: [reviewer](../../agents/reviewer.md).

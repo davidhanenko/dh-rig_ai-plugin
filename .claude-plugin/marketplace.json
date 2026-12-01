@@ -1,0 +1,14 @@
+{
+  "name": "dh-rig",
+  "owner": {
+    "name": "dh-rig"
+  },
+  "description": "The dh-rig plugin for Claude Code: plan and build features in any codebase.",
+  "plugins": [
+    {
+      "name": "dh-rig",
+      "source": "./",
+      "description": "Plan and build features in any codebase. Two workflows: a quick one (plan-feature → execute → commit → pr) and a spec-driven one (spec-full → tasks-full → build-full → review-full → ship-full) with optional interview, clarify, design, data-model, API, UX and test-plan steps. Also: project setup, library research, PR and security review, and a guard against commits on protected branches."
+    }
+  ]
+}

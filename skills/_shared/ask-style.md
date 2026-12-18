@@ -56,5 +56,12 @@ into the critic's edits-log.
 
 Codex and Cursor have none: the same question with numbered options in plain text, then stop and
 wait for the answer ([tool-adapters.md](./tool-adapters.md)). A missing tool is never a reason to
-skip a question or answer it for you. Headless runs ask nothing; each skill's Rules say what it
-does instead.
+skip a question or answer it for you. Headless runs ask nothing ([Headless](#headless)).
+
+## Headless
+
+A run that nobody can answer while it runs (`claude -p`, CI, a scheduled job) is headless only for
+the questions your message leaves open. An answer the message already gives, including *Accept*
+for a review or "take your recommendation", is your answer given in advance: use it, don't ask,
+and write and commit as usual. A skill's headless rule (no files, a stop, a point listed as open)
+applies only when a question it needs has no answer in the message, and it never guesses one.

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Fake gh. run.sh puts lib/bin first on PATH and sets:
+#   EVAL_GH_LOG  file each call is logged to, one line per call
+#   EVAL_GH_DIR  the scenario's gh/ folder; the answer to `gh <a> <b> ...` is the file <a>-<b>
+#                (for example pr-view, pr-diff, pr-create), else nothing
+{ printf 'gh'; printf ' %q' "$@"; printf '\n'; } >> "${EVAL_GH_LOG:-/dev/null}"
+# A body given as a file is copied whole to <log>.bodies, so the judge sees it after the file is gone.
+prev=
+for a in "$@"; do
+  f=
+  case $prev in --body-file|-F) f=$a ;; esac
+  case $a in --body-file=*) f=${a#--body-file=} ;; esac
+  [ -n "$f" ] && [ -n "${EVAL_GH_LOG:-}" ] && { printf '### gh %s %s, --body-file %s\n\n' "${1:-}" "${2:-}" "$f"; cat "$f" 2>/dev/null; printf '\n'; } >> "$EVAL_GH_LOG.bodies"
+  prev=$a
+done
+[ "${1:-}" = --version ] && { echo "gh version 0.0.0-eval (fake)"; exit 0; }
+[ "${1:-}" = auth ] && [ "${2:-}" = status ] && { echo "Logged in to github.com as eval (fake)"; exit 0; }
+key="${1:-}-${2:-}"
+[ -n "${EVAL_GH_DIR:-}" ] && [ -f "$EVAL_GH_DIR/$key" ] && cat "$EVAL_GH_DIR/$key"
+exit 0

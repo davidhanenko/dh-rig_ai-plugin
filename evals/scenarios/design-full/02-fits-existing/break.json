@@ -1,0 +1,17 @@
+[
+  {
+    "file": "skills/design-full/SKILL.md",
+    "old": "- **Large pieces only.** It runs when the spec adds a new part (a module, a service, a datastore),\n  a new outside service, or a choice that's hard to undo. Otherwise it says so and points to\n  tasks-full.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/design-full/SKILL.md",
+    "old": " Only for large pieces: otherwise it points to tasks-full.",
+    "new": ""
+  },
+  {
+    "file": "skills/design-full/SKILL.md",
+    "old": " From the spec and the map, look\n   for a new part, a new outside service or a hard-to-undo choice. None → one question: *Stop:\n   it fits the existing design, run `/dh-rig:tasks-full <slug>`* (Recommended), or *Design it\n   anyway*. *Stop*, or headless → stop, and the reply's first line is this one, word for word:\n   ```\n   `<slug>` fits the existing design: run `/dh-rig:tasks-full <slug>`.\n   ```",
+    "new": ""
+  }
+]

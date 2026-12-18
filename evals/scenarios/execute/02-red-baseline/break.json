@@ -1,0 +1,12 @@
+[
+  {
+    "file": "skills/execute/SKILL.md",
+    "old": "2. **Baseline tests pass**: the project's test command — if tests fail before we start, STOP. Do not implement on a broken baseline.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/execute/SKILL.md",
+    "old": "Before writing any code, run these checks. If any fail, STOP and report.",
+    "new": "Before writing any code, run these checks."
+  }
+]

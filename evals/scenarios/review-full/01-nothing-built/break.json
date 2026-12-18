@@ -1,0 +1,12 @@
+[
+  {
+    "file": "skills/review-full/SKILL.md",
+    "old": " Nothing built → stop, and the reply's first\n  line is this one, word for word:\n  ```\n  Nothing built for `<slug>` yet: run `/dh-rig:build-full <slug>` first.\n  ```",
+    "new": ""
+  },
+  {
+    "file": "skills/review-full/SKILL.md",
+    "old": " Still nothing built for this feature → stop with the Inputs line,\n   word for word.",
+    "new": ""
+  }
+]

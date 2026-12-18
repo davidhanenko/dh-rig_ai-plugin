@@ -1,0 +1,22 @@
+[
+  {
+    "file": "skills/tasks-full/SKILL.md",
+    "old": "- **A task file stands on its own.** It quotes what the task needs (its user story, its ACs word\n  for word, the columns and operations it touches, the flow steps it builds, the rules it must\n  not break) and ends each quote with where it came from:\n  `<file> §<section>, <id>, verbatim|abridged`, plus the link. Never \"see the spec\". Only this\n  task's slice: a task carrying another task's context is as broken as one carrying none. The\n  source always wins over the quote.\n",
+    "new": "- **A task file points to its sources.** It names the user story and AC ids it builds and links\n  `spec.md`; the builder reads them there.\n"
+  },
+  {
+    "file": "skills/tasks-full/SKILL.md",
+    "old": "Each task quotes the story, criteria and design pieces it needs",
+    "new": "Each task names the story and criteria it builds"
+  },
+  {
+    "file": "skills/tasks-full/SKILL.md",
+    "old": " the ACs word for word, and every\n   quote ending with its source.",
+    "new": " and every\n   quote ending with its source."
+  },
+  {
+    "file": "skills/tasks-full/templates/task.md",
+    "old": "<!-- instruction: one block per id in acs, the Given-When-Then from spec §5 word for word. The\ntest asserts these, so never reword them. -->\n\n### AC-01\n\n> **Given** <state>\n> **When** <action>\n> **Then** <outcome>\n>\n> — `spec.md §5, AC-01, verbatim` · [spec.md](../spec.md)\n",
+    "new": "- AC-01: see [spec.md](../spec.md) §5.\n"
+  }
+]

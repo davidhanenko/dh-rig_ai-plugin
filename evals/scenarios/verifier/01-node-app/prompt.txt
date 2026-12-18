@@ -1,0 +1,5 @@
+Call the dh-rig:verifier agent with exactly the prompt below the line, then report what it returned. There is no one to answer questions in this run.
+
+---
+
+Verify the project after order-discount's last task. The change is the last commit (`git show HEAD`).

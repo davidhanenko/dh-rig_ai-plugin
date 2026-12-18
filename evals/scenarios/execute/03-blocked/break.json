@@ -1,0 +1,22 @@
+[
+  {
+    "file": "skills/execute/SKILL.md",
+    "old": "### On Task Failure\n\n- Read the error output carefully\n- Attempt a fix (max 2 attempts per task), inside the plan's changes: never by editing the validation command, or by adding a script, tool or config the plan doesn't name\n- If still failing after 2 attempts, STOP and print:\n  ```\n  BLOCKED on Task N: <title>\n  Error: <summary>\n  Attempts: 2\n  Suggestion: <what to investigate>\n  ```\n  Do NOT continue to subsequent tasks.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/execute/SKILL.md",
+    "old": "3. **Validate**: Run the task's validation command exactly as the plan writes it, every part of it. It passes only when the whole command succeeds. A part that can't run (a missing script, a tool that isn't installed) is a failure like any other: never drop, trim or swap a part of the command, even with a note in the summary.\n",
+    "new": "3. **Validate**: Run the task's validation command\n"
+  },
+  {
+    "file": "skills/execute/SKILL.md",
+    "old": "- A validation command runs as the plan writes it; only the plan's author changes it, so one that can't run ends in BLOCKED\n",
+    "new": ""
+  },
+  {
+    "file": "skills/execute/SKILL.md",
+    "old": "4. **Every validation command can run**: each part of each task's validation command (`npm test && npm run lint` has two) is a script or tool the repo already has, or one an earlier task of the plan adds. A part that isn't → STOP before any code, with the BLOCKED block below for that task (`Attempts: 0`, the missing script or tool as the Error).\n",
+    "new": ""
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "file": "skills/ship-full/SKILL.md",
+    "old": " No record → stop, with this line word for word as the reply's first line: \"No review\n  for `<slug>` yet: run `/dh-rig:review-full <slug>` first.\"",
+    "new": ""
+  },
+  {
+    "file": "skills/ship-full/SKILL.md",
+    "old": " No record → stop with the Inputs line, word for word.",
+    "new": ""
+  }
+]

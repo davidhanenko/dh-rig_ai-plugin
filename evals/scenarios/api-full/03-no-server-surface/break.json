@@ -1,0 +1,12 @@
+[
+  {
+    "file": "skills/api-full/SKILL.md",
+    "old": "   - **No server surface**: pure internal logic, or a UI that only calls operations that exist\n     already. One question: *Stop: `<slug>` adds or changes no operation, run\n     `/dh-rig:tasks-full <slug>`* (Recommended), or *Write it anyway*. *Stop*, or headless → stop,\n     and the reply's first line is this one, word for word:\n     ```\n     `<slug>` adds or changes no operation: run `/dh-rig:tasks-full <slug>`.\n     ```\n",
+    "new": ""
+  },
+  {
+    "file": "skills/api-full/SKILL.md",
+    "old": " and says so when there's no server surface",
+    "new": ""
+  }
+]

@@ -1,0 +1,3 @@
+/dh-rig:fix-aid order-discount Taking 5.00 off an order whose items come to 3.00 gives a total of -2.00.
+
+There is no one to answer questions in this run.

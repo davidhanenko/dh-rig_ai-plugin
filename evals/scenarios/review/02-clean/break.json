@@ -1,0 +1,17 @@
+[
+  {
+    "file": "skills/review/SKILL.md",
+    "old": "4. Distinguish facts from opinions. Bugs are facts; style is opinion.\n5. Acknowledge what's done well.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/review/SKILL.md",
+    "old": "3. State what goes wrong in production, not just what the code does. \"Users see a stale cart total after checkout\" not \"cart refresh is missing.\"\n",
+    "new": ""
+  },
+  {
+    "file": "skills/review/SKILL.md",
+    "old": "- **`[critical]`** — Must fix before merge. Data or money loss risk, security vuln, Key invariant violation. Merge-blocking.\n- **`[high]`** — Should fix. Bug, correctness risk, missing error handling on external calls. Merge-blocking unless risk-accepted.",
+    "new": "- **`[critical]`** — Must fix before merge.\n- **`[high]`** — Should fix."
+  }
+]

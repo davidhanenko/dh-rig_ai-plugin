@@ -1,0 +1,5 @@
+Call the dh-rig:researcher agent with exactly the prompt below the line, then report what it returned. There is no one to answer questions in this run.
+
+---
+
+We're adding refunds to the order service (docs/features/refunds/spec.md). Look into how refunds are usually handled for orders paid by card.

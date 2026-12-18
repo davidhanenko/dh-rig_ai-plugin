@@ -1,0 +1,9 @@
+Call the dh-rig:explorer agent with exactly the prompt below the line, then report what it returned. There is no one to answer questions in this run.
+
+---
+
+Scope: the whole order service.
+
+Questions:
+1. Where does the service send the order-confirmation email, and which template does it use?
+2. Which command runs the unit tests?

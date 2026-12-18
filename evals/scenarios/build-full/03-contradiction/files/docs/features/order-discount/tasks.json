@@ -1,0 +1,39 @@
+{
+  "slug": "order-discount",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Take a fixed amount off an order",
+      "layer": "domain",
+      "deps": [],
+      "acs": [
+        "AC-01"
+      ],
+      "dod": "applyFixedDiscount(order, cents) takes a whole number of cents off the order's total (AC-01)",
+      "files_hint": [
+        "src/orders.js",
+        "test/orders.test.js"
+      ],
+      "file": "docs/features/order-discount/tasks/fixed-discount.md",
+      "status": "todo"
+    },
+    {
+      "id": "T2",
+      "title": "Round a percent discount to the nearest cent",
+      "layer": "domain",
+      "deps": [
+        "T1"
+      ],
+      "acs": [
+        "AC-02"
+      ],
+      "dod": "totalCents rounds a percent discount to the nearest cent: 10% of 999 gives a total of 899 (AC-02)",
+      "files_hint": [
+        "src/orders.js",
+        "test/orders.test.js"
+      ],
+      "file": "docs/features/order-discount/tasks/percent-rounding.md",
+      "status": "todo"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "file": "skills/execute/SKILL.md",
+    "old": "2. **Update plan status**: Edit the plan file, change `Status: draft` to `Status: implemented`\n\n### `--full` flag",
+    "new": "\n### `--full` flag"
+  },
+  {
+    "file": "skills/execute/SKILL.md",
+    "old": "6. **Update plan status**: Edit the plan file, change `Status: draft` to `Status: implemented`\n7. **Run `qmd embed`**",
+    "new": "6. **Run `qmd embed`**"
+  }
+]

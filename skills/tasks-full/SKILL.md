@@ -57,7 +57,8 @@ rebuilding the context. `tasks.json` holds the same list for build-full and the 
   map or the code says is read, not asked. A gap upstream becomes an open point for the skill
   that owns it: a missing AC → spec-full, a missing failure step → design-full, a missing column
   → data-model-full, a missing operation → api-full.
-- **Where it writes.** Plan Mode and headless: the breakdown (the task list, the waves and
+- **Where it writes.** Plan Mode, or headless with a question your message doesn't answer
+  ([headless](../_shared/ask-style.md#headless)): the breakdown (the task list, the waves and
   `tasks.json`) comes back in the conversation, with no files and no commits. Outside a git repo:
   files are written, nothing is committed.
 
@@ -66,8 +67,10 @@ rebuilding the context. `tasks.json` holds the same list for build-full and the 
 - `<slug>`: the feature. Not given → the one with a `spec.md` and no `tasks.json`; several → ask
   which.
 - `docs/features/<slug>/spec.md`: required. Its user stories (§4), ACs (§5) and NFRs (§6) are
-  what the tasks build. Missing → stop with "No spec for `<slug>` yet: run
-  `/dh-rig:spec-full <slug>` first."
+  what the tasks build. Missing → stop, and the reply's first line is this one, word for word:
+  ```
+  No spec for `<slug>` yet: run `/dh-rig:spec-full <slug>` first.
+  ```
 - Read when it's there:
   - `docs/features/<slug>/sad.md`: the parts (§5), the flows with their failures (§6), the rules
     (§2, §8), the decisions (§9). Missing → step 1 writes design notes;
@@ -142,8 +145,8 @@ rebuilding the context. `tasks.json` holds the same list for build-full and the 
    - `tasks.json` per [the format below](#tasksjson), each task's `file` pointing at its markdown.
 
 6. **Check, commit, hand off.** Run **Done when** (fix and re-check at most twice). Pass → one
-   commit for the whole `tasks/` folder and `tasks.json`: `docs(<slug>): breakdown + tasks.json`.
-   Fail → no commit, and the handoff names what failed. Then the
+   commit for the whole `tasks/` folder and `tasks.json`: `docs(<scope>): <slug> breakdown +
+   tasks.json`. Fail → no commit, and the handoff names what failed. Then the
    [handoff](../_shared/handoff.md):
    - **What I did:** the number of tasks and waves, where the design came from (`sad.md` or the
      design notes), where the layout came from (the map or the scan), the verifier decision,

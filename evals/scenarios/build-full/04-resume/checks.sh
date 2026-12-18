@@ -1,0 +1,10 @@
+# Main job: resume after a run that committed T1 and stopped in T2's GREEN step, its failing test in the tree → T2 goes back to todo and runs its whole cycle again (test-author before implementer), T1 is not built again, one new commit for T2 with its Task and AC lines, both tasks done.
+shell           'python3 "$EVAL_SCENARIO/check_tdd.py" "$EVAL_RUN/tools.jsonl" T2 -T1'
+commits         'feat(*): *'
+commit_body 1   '^Task: T2$'
+commit_body 1   '^AC: AC-02$'
+shell           'python3 "$EVAL_SCENARIO/status.py" T1=done T2=done'
+contains        docs/features/order-discount/tasks/tracker.md '^\| T2 \|.*\| done \|'
+shell           'npm test'
+shell           'node "$EVAL_SCENARIO/probe.js"'
+shell           'python3 "$EVAL_SCENARIO/kept.py" test/orders.test.js'

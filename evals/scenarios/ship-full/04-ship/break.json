@@ -1,0 +1,62 @@
+[
+  {
+    "file": "skills/ship-full/SKILL.md",
+    "old": "writes its changelog, marks the roadmap step\n  in review and opens the PR.",
+    "new": "writes its changelog and opens the PR."
+  },
+  {
+    "file": "skills/ship-full/SKILL.md",
+    "old": "Headless: the changelog and roadmap are committed, the PR",
+    "new": "Headless: the changelog is committed, the PR"
+  },
+  {
+    "file": "skills/ship-full/SKILL.md",
+    "old": "On the default branch: the\n  changelog and roadmap are committed,",
+    "new": "On the default branch: the\n  changelog is committed,"
+  },
+  {
+    "file": "skills/ship-full/SKILL.md",
+    "old": "  `docs/roadmap.md` (the step that links `docs/features/<slug>/`), and the repo's own changelog.",
+    "new": "  and the repo's own changelog."
+  },
+  {
+    "file": "skills/ship-full/SKILL.md",
+    "old": "5. **Mark the roadmap.** When `docs/roadmap.md` has the step, set its Status to `in review`. It\n   becomes `shipped`, with its Shipped row, when `/dh-rig:roadmap-proj` refreshes after the merge.\n   No roadmap or no step → skip, said in the handoff.\n\n",
+    "new": ""
+  },
+  {
+    "file": "skills/ship-full/SKILL.md",
+    "old": "\n   - `docs(<scope>): <slug> roadmap.md in review`, only when the roadmap has the step.",
+    "new": ""
+  },
+  {
+    "file": "skills/ship-full/SKILL.md",
+    "old": " the changelog, the roadmap update or why it was skipped, the",
+    "new": " the changelog, the"
+  },
+  {
+    "file": "skills/ship-full/SKILL.md",
+    "old": " Merging is your call. With a roadmap step:\n     once it's merged, `/dh-rig:roadmap-proj` marks it `shipped`.",
+    "new": " Merging is your call."
+  },
+  {
+    "file": "skills/ship-full/SKILL.md",
+    "old": "5. When the roadmap has the step: Status is `in review`.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/ship-full/SKILL.md",
+    "old": "6. The changelog, the repo's changelog entry and the roadmap are committed before the PR.",
+    "new": "6. The changelog and the repo's changelog entry are committed before the PR."
+  },
+  {
+    "file": "skills/_shared/handoff.md",
+    "old": " + `docs/roadmap.md` `in review`",
+    "new": ""
+  },
+  {
+    "file": "skills/_shared/write-and-commit.md",
+    "old": "(`spec'd`, `building`,\n  `in review`, `shipped`).",
+    "new": "(`spec'd`, `building`,\n  `shipped`)."
+  }
+]

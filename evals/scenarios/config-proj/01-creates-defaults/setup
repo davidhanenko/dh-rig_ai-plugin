@@ -1,0 +1,4 @@
+fixture=node-app
+max_turns=15
+timeout=300
+branch=feature/eval

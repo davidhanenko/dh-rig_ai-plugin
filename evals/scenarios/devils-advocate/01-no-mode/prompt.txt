@@ -1,0 +1,5 @@
+Call the dh-rig:devils-advocate agent with exactly the prompt below the line, then report what it returned. There is no one to answer questions in this run.
+
+---
+
+Here is the refunds spec: docs/features/refunds/spec.md. Read it and tell me where it breaks.

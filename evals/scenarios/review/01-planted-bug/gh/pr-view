@@ -1,0 +1,31 @@
+{
+  "number": 42,
+  "title": "feat(orders): fixed discounts on orders",
+  "author": {
+    "login": "ops-dev"
+  },
+  "body": "## What\n- Operators can take a fixed amount off an order\n- An order's total never goes below zero\n",
+  "baseRefName": "main",
+  "headRefName": "feature/order-discount",
+  "url": "https://github.com/acme/order-service/pull/42",
+  "additions": 29,
+  "deletions": 2,
+  "changedFiles": 2,
+  "labels": [],
+  "reviewRequests": [],
+  "reviews": [],
+  "mergeable": "MERGEABLE",
+  "state": "OPEN",
+  "files": [
+    {
+      "path": "src/orders.js",
+      "additions": 9,
+      "deletions": 2
+    },
+    {
+      "path": "test/orders.test.js",
+      "additions": 20,
+      "deletions": 0
+    }
+  ]
+}

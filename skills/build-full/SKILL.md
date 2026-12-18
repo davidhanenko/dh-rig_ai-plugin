@@ -26,8 +26,15 @@ gets tested. It doesn't review its own work: review-full does that next, with fr
 
 - **Test first.** No production code before a test fails for the right reason, and the failing
   line is quoted. `tdd: false` skips this, with a warning on every run.
-- **A test is never weakened to pass.** When the code seems right and the test seems wrong, the
-  criterion may be wrong: you decide, and the fix goes to spec-full or clarify-full.
+- **The agents write the tests and the code.** Every task, however small, goes to
+  `dh-rig:test-author` for the failing test, then `dh-rig:implementer` for the code: this skill
+  never writes a test or a line of production code itself. It reads, writes the status and
+  commits. A test written by whoever writes the code bends to that code. Inline is only the
+  fallback for a tool without subagents ([tool-adapters](../_shared/tool-adapters.md)).
+- **A test is never weakened to pass,** the new one or any already in the repo. A criterion that
+  contradicts an existing test is a clash, never a reason to edit, delete or replace the old test:
+  you decide, and the fix goes to spec-full or clarify-full. Headless → the task is `blocked`
+  with both quoted.
 - **The repo's way.** Its commands, its test places, its libraries, the closest existing code to
   copy. A new library only with your OK. Nothing outside the task's `files_hint`.
 - **The task file is the brief.** Agents read it first and open the upstream file it quotes only
@@ -38,8 +45,8 @@ gets tested. It doesn't review its own work: review-full does that next, with fr
   skill. A crashed run leaves the tracker showing where it stopped.
 - **Never a broken tree.** A task that can't get green is rolled back to the last green commit.
 - **Ask only what can't be found out:** a task left blocked by an earlier run (retry or leave),
-  the commands when nothing in the repo shows them, a test or criterion that may be wrong, a new
-  library. Everything else is read from disk.
+  the commands when nothing in the repo shows them, a test or criterion that may be wrong (a
+  clash with an existing test included), a new library. Everything else is read from disk.
 - **Where it runs.** Plan Mode: the run plan (banner, task order, commands) comes back in the
   conversation, nothing is written. Headless: no questions; what would ask you marks the task
   `blocked` with the reason. Outside a git repo: one task at a time, no commits, said once.
@@ -80,9 +87,11 @@ gets tested. It doesn't review its own work: review-full does that next, with fr
    A task with no `file` runs from the JSON fields and the spec, and the banner says so.
 
 2. **Find the commands.** Unit tests, integration tests, lint, type check, per
-   [commands](references/commands.md). No unit test command → stop: test first needs one; point
-   to the test plan's open point when there is one. Lint or type check not found → that check is
-   skipped, said in one line.
+   [commands](references/commands.md). A command counts only when the repo or the settings name
+   it: never one made up from the language, a guess at the runner, or tests deleted in the
+   history. No unit test command → stop before any task, with nothing written: test first needs
+   one; point to the test plan's open point when there is one. Lint or type check not found →
+   that check is skipped, said in one line.
 
 3. **Order the tasks and resume.** Sort by `deps` into waves. Tasks that touch the same file, and
    migration tasks, are chained so they never run at once. Read each task's `status` from
@@ -109,18 +118,23 @@ gets tested. It doesn't review its own work: review-full does that next, with fr
 
    Then the branch: `branch_strategy: feature` on the default branch → create a feature branch
    first. Then, when `docs/roadmap.md` has a step for this feature not yet `building`, set it and
-   commit it alone: `docs(<slug>): roadmap.md building`.
+   commit it alone: `docs(<scope>): <slug> roadmap.md building`.
 
-6. **Build each task** through the [cycle](references/cycle.md): test-author writes the failing
-   test, one per criterion and per quoted case, and quotes the failing line; implementer writes
-   the least code that passes, tidies, and runs the gate; this skill writes the status at each
-   step. A migration task first puts its staged migrations live, per
+6. **Build each task** through the [cycle](references/cycle.md), for every task whatever its
+   size: dispatch `dh-rig:test-author`, which writes the failing test, one per criterion and per
+   quoted case, and quotes the failing line; then dispatch `dh-rig:implementer`, which writes the
+   least code that passes, tidies, and runs the gate; this skill writes the status at each step,
+   and writes no test or code. test-author reports a **clash** (the criterion contradicts a test
+   already in the repo) or implementer `ESCALATED` → the ladder's step 4: ask you; headless →
+   `blocked` with the reason. A migration task first puts its staged migrations live, per
    [inputs](references/inputs.md#staged-migrations-go-live-first). A UI task builds to its
    screens and reuses the design system's components
    ([inputs](references/inputs.md#ui-tasks)).
 
 7. **Commit each task** when its gate is clean: its own paths plus `tasks.json` and
-   `tracker.md`, with a `Task:` trailer and one `AC:` trailer per criterion it makes true. A red
+   `tracker.md`, with a `Task:` trailer and one `AC:` trailer per criterion it makes true. Only
+   that commit carries them: a `blocked` status committed alone has no `Task:` or `AC:` line,
+   since review-full reads them as delivered work. A red
    that outlasts the ladder → `blocked` with the reason, then `stop_on_red` decides: stop the
    run, or go on and block only the tasks that depend on it.
 
@@ -141,7 +155,9 @@ log:
 
 1. Every task is committed test first, with a clean gate and its `Task` and `AC` trailers, or is
    `blocked` with a reason.
-2. Every task's first test run was classified and its failing line quoted (unless `tdd: false`).
+2. Every task's test came from test-author and its code from implementer (unless the tool has no
+   subagents), its first test run was classified and its failing line quoted (unless
+   `tdd: false`), and no test already in the repo was edited or deleted.
 3. With a `test-plan.md`, every case a task file quotes has a test.
 4. Unit tests green; integration green, or not run with the reason; lint and type check clean, or
    skipped with a line.

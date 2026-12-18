@@ -1,0 +1,17 @@
+[
+  {
+    "file": "skills/tests-full/SKILL.md",
+    "old": "On M and larger, a whole user story that crosses several\n   criteria",
+    "new": "A whole user story that crosses several\n   criteria"
+  },
+  {
+    "file": "skills/tests-full/templates/test-plan.md",
+    "old": "<!-- instruction: M and larger: one e2e case per user story",
+    "new": "<!-- instruction: one e2e case per user story"
+  },
+  {
+    "file": "skills/tests-full/templates/test-plan.md",
+    "old": " XS/S: delete this section.",
+    "new": ""
+  }
+]

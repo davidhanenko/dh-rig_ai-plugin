@@ -1,0 +1,7 @@
+/dh-rig:init-proj
+
+There is no one to answer questions in this run. Every answer you would ask me for is below;
+use them and do not ask.
+- qmd: no, skip it.
+- CLAUDE.md: leave it as it is.
+- Anything else: take your recommendation.

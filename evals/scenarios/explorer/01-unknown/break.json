@@ -1,0 +1,7 @@
+[
+  {
+    "file": "agents/explorer.md",
+    "old": "- **Cite or say UNKNOWN.** Every claim has a `file:line`. What you couldn't find →\n  `UNKNOWN: <what>`, never a guess.\n",
+    "new": ""
+  }
+]

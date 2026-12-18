@@ -1,0 +1,5 @@
+Call the dh-rig:docs-keeper agent with exactly the prompt below the line, then report what it returned. There is no one to answer questions in this run.
+
+---
+
+The change is the working tree: a new refunds module, not committed yet. The project's rules: CLAUDE.md's Do NOT modify paths.

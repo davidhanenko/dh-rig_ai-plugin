@@ -1,0 +1,37 @@
+[
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": " finds the criterion that\n  covers it and agrees any wording change with you before the test; then",
+    "new": " finds the criterion that\n  covers it; then"
+  },
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": "- **You agree on the wording before the test.** A changed or new criterion is shown to you,\n  before → after, and your answer sets what the test checks. The spec is never edited silently.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": "Headless: no questions; a regression runs\n  in full, a wording change or a new criterion stops after step 2 with the proposal.",
+    "new": "Headless: no questions."
+  },
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": "3. **Agree on the wording** (unclear criterion or not covered only). One question showing the\n   criterion before → after, or the new one in the spec's format. Your answer is what the test\n   checks. Headless → stop here with the proposal.",
+    "new": "3. **Write the wording** (unclear criterion or not covered only): the criterion reworded, or the\n   new one in the spec's format. It is what the test checks."
+  },
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": "Unclear → the agreed wording.",
+    "new": "Unclear → the new wording."
+  },
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": "the agreed\n   wording or criterion otherwise.",
+    "new": "the new\n   wording or criterion otherwise."
+  },
+  {
+    "file": "skills/fix-aid/references/triage.md",
+    "old": "the test checks the wording you agreed;",
+    "new": "the test checks the new wording;"
+  }
+]

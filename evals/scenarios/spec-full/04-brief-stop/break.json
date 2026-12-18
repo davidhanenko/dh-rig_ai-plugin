@@ -1,0 +1,12 @@
+[
+  {
+    "file": "skills/spec-full/references/brief-reuse.md",
+    "old": "| `reframe` or `stop` | One question: proceed anyway, or go back to `/dh-rig:interview-full`. Proceed → record that choice in §1 ¶4. |",
+    "new": "| `reframe` or `stop` | Reuse what's settled; carry the reasons into §8. |"
+  },
+  {
+    "file": "skills/spec-full/references/brief-reuse.md",
+    "old": "- **Ready?** Read `outcome` in its frontmatter; §7 gives the reasons.\n",
+    "new": "- Read `outcome` in its frontmatter; §7 gives the reasons.\n"
+  }
+]

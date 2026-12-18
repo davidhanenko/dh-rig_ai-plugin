@@ -1,0 +1,27 @@
+[
+  {
+    "file": "skills/clarify-full/SKILL.md",
+    "old": "- **The devil's-advocate always runs,** from a clean context, at every depth. The sweep in this\n  conversation is shaped by the talk that wrote the spec and misses its blind spots. It hunts\n  readings that diverge; coherence between sections is spec-full's critic's job, not this one's.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/clarify-full/SKILL.md",
+    "old": "3. **Devil's-advocate.** Dispatch `dh-rig:devils-advocate` with the prompt in\n   [ambiguity-checks.md](references/ambiguity-checks.md#the-devils-advocate-prompt), at the model\n   and effort set in [agent-roster](../_shared/agent-roster.md). It reads the files itself; nothing\n   from this conversation goes into the prompt. Agent unavailable → a general-purpose agent with the\n   same prompt. `BLOCKED` → stop and say why.\n\n",
+    "new": ""
+  },
+  {
+    "file": "skills/clarify-full/SKILL.md",
+    "old": "2. The devil's-advocate (or its fallback) ran and read the spec itself.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/clarify-full/SKILL.md",
+    "old": " A\n  clean-context devil's advocate reads it fresh;",
+    "new": ""
+  },
+  {
+    "file": "skills/clarify-full/SKILL.md",
+    "old": "4. **Merge.** Join the two lists, drop duplicates (same § ref and type), and order them",
+    "new": "4. **Order.** Order the findings"
+  }
+]

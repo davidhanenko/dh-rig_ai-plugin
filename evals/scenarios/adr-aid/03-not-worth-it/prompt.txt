@@ -1,0 +1,1 @@
+/dh-rig:adr-aid rename the local variable `subtotal` to `sub` inside totalCents in src/orders.js

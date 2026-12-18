@@ -1,0 +1,12 @@
+[
+  {
+    "file": "skills/data-model-full/SKILL.md",
+    "old": " Look for data the feature adds or changes: a new\n   entity, column, index or constraint in the spec's ACs, the design's parts or its flow steps.\n   None → one question: *Stop: `<slug>` changes no stored data, run `/dh-rig:tasks-full <slug>`*\n   (Recommended), or *Model it anyway*. *Stop*, or headless → stop, and the reply's first line is\n   this one, word for word:\n   ```\n   `<slug>` changes no stored data: run `/dh-rig:tasks-full <slug>`.\n   ```\n   api-full works from the existing schema when there's no model.",
+    "new": ""
+  },
+  {
+    "file": "skills/data-model-full/SKILL.md",
+    "old": " and says so when nothing stored\n  changes",
+    "new": ""
+  }
+]

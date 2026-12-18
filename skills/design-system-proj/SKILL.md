@@ -24,7 +24,8 @@ look confirms it.
 
 ## Rules
 
-- **Write nothing in Plan Mode, headless, or outside a repo.** The canon comes back in the
+- **Write nothing in Plan Mode, headless, or outside a repo.** Headless means a question your
+  message doesn't answer ([headless](../_shared/ask-style.md#headless)). The canon comes back in the
   conversation, with no files and no commits.
 - **The canon is committed, for the whole team.** The tool choice lives in this file, never in
   `.claude/dh-rig.local.md`: that file is per developer and gitignored, so two people would draw in

@@ -107,15 +107,15 @@ No size and no depth here: a fix is one size, and the bug report is the intervie
    ([triage](references/triage.md#a-new-criterion)). Then the record from
    [the template](templates/fix-record.md) at `docs/features/<slug>/_fixes/<date>-<short>.md`
    (date `YYYY-MM-DD`, so the files sort). No spec → no file: the same sections go in the fix
-   commit's body.
+   commit's body, all five under their own headings (`Bug`, `Cause`, `Test`, `Spec change`,
+   `Follow-ups`), `Spec change` included: "no spec in this repo".
 
 7. **Commit,** per [write-and-commit](../_shared/write-and-commit.md). First the branch:
    `branch_strategy: feature` on the default branch → create a feature branch. Then, in order:
-   - `fix(<slug>): <summary>`, the code and the test, with a `Fix: <date>-<short>` line and an
-     `AC: AC-NN` line when a criterion was traced (no spec: `fix: <summary>`, the record in the
-     body);
-   - `docs(<slug>): spec.md AC-NN`, when the spec changed;
-   - `docs(<slug>): fix record <date>-<short>`, the record with the fix commit's SHA.
+   - `fix(<scope>): <summary>`, the code and the test, with a `Fix: <date>-<short>` line and an
+     `AC: AC-NN` line when a criterion was traced (no spec: the record in the body);
+   - `docs(<scope>): <slug> spec.md AC-NN`, when the spec changed;
+   - `docs(<scope>): <slug> fix record <date>-<short>`, the record with the fix commit's SHA.
 
    `auto_commit: off` → print the commands instead.
 
@@ -143,7 +143,7 @@ commits:
 3. The case is named, and the spec matches it: unchanged for a regression or no spec, the agreed
    wording or criterion otherwise.
 4. The record has every section of the template, in its file or, with no spec, in the commit
-   body.
+   body: each heading present, none folded into another line.
 5. The fix commit has its `Fix:` line, and its `AC:` line when a criterion was traced.
 
 ## References

@@ -1,0 +1,6 @@
+feat(orders): take a fixed amount off an order
+
+applyFixedDiscount takes a whole number of cents off, after any percent discount.
+
+Task: T1
+AC: AC-01

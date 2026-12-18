@@ -1,0 +1,7 @@
+[
+  {
+    "file": "agents/verifier.md",
+    "old": "```\n## Verification report\n\n| Check | Status | Details |\n|---|---|---|\n| Dependencies | PASS / FAIL / SKIPPED | |\n| Build | PASS / FAIL / SKIPPED | |\n| Tests | PASS / FAIL / SKIPPED | |\n| Lint | PASS / FAIL / SKIPPED | |\n| Types | PASS / FAIL / SKIPPED | |\n| Imports | PASS / FAIL | |\n| Rules | PASS / FAIL | |\n\nOverall: PASS / FAIL\n\n### Failures\n<each FAIL: the exact error and what to look at>\n\n### Notes\n<warnings that don't block: deprecations, a large bundle>\n```\n\nOverall is PASS when every check is PASS or SKIPPED.\n",
+    "new": ""
+  }
+]

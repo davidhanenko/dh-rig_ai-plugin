@@ -18,8 +18,13 @@ its own, in this order; the first hit wins. Found once per run and printed in th
    plus `ruff` or `mypy` when configured; `pom.xml` / `build.gradle` → `mvn test` / `gradle test`;
    `*.csproj` → `dotnet test`; `Gemfile` → `bundle exec rspec`; `composer.json` →
    `vendor/bin/phpunit`. Lint and type check only when the repo configures a tool for them.
+   `package.json` (Node, Deno, Bun) has no usual command: several runners exist and only a script
+   or a configured runner says which one the repo uses, so without one it's nothing found.
 6. **Nothing found:** ask for the command, and point to `/dh-rig:config-proj` to keep it as a
    `cmd_*` key. Headless → the run stops with the gap named.
+
+Never make one up: not from the language alone, a runner the repo doesn't configure, or tests
+deleted in the history. A guessed command picks the repo's test setup for it.
 
 ## Integration tests
 

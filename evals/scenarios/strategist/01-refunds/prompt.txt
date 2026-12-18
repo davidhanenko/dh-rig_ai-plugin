@@ -1,0 +1,16 @@
+Call the dh-rig:strategist agent with exactly the prompt below the line, then report what it returned. There is no one to answer questions in this run.
+
+---
+
+The idea: refunds for the order service. Operators refund orders by hand in the payment
+provider's dashboard today, so the system never learns about it and a refunded order still shows
+its full total. Partner systems, which place orders for their customers through us, can't ask for
+a refund at all; two partners go live next quarter and both need it.
+
+Answers so far:
+- Who: operators, and partner systems for the orders they placed. Customers can't refund
+  themselves.
+- Full and partial refunds, never more than was paid.
+- Chargebacks and store credit are out.
+
+There's no spec yet. The project: CLAUDE.md and docs/architecture.md.

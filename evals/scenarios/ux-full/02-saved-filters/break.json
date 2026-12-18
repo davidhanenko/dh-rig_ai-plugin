@@ -1,0 +1,17 @@
+[
+  {
+    "file": "skills/ux-full/SKILL.md",
+    "old": " A user story with no UI goes under \"Not in the UI\"\n   with one line.",
+    "new": ""
+  },
+  {
+    "file": "skills/ux-full/SKILL.md",
+    "old": "; the others are under \"Not in the UI\".",
+    "new": "."
+  },
+  {
+    "file": "skills/ux-full/templates/screens.md",
+    "old": "## Not in the UI\n\n<!-- instruction: each §4 user story with no screen, one line each, so the reader sees it was\nconsidered. None → \"None\". -->\n\n- US-NN: <why it has no screen>\n\n",
+    "new": ""
+  }
+]

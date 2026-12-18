@@ -1,0 +1,77 @@
+diff --git a/src/orders.js b/src/orders.js
+index 6228803..1f2c4b1 100644
+--- a/src/orders.js
++++ b/src/orders.js
+@@ -26,6 +26,7 @@ function createOrder({ userId, items, note = '' }) {
+     items: items.map((i) => ({ sku: i.sku, priceCents: i.priceCents, quantity: i.quantity })),
+     note,
+     discountPercent: 0,
++    discountCents: 0,
+     status: 'placed',
+     createdAt: new Date().toISOString(),
+   };
+@@ -53,10 +54,16 @@ function applyDiscount(order, percent) {
+   return order;
+ }
+ 
++function applyFixedDiscount(order, cents) {
++  assertCents(cents, 'discount');
++  order.discountCents = cents;
++  return order;
++}
++
+ function totalCents(order) {
+   const subtotal = subtotalCents(order);
+   const discount = Math.floor((subtotal * order.discountPercent) / 100);
+-  return subtotal - discount;
++  return Math.max(0, subtotal - discount - order.discountCents);
+ }
+ 
+ function _reset() {
+@@ -64,4 +71,4 @@ function _reset() {
+   nextId = 1;
+ }
+ 
+-module.exports = { createOrder, getOrder, listOrders, subtotalCents, applyDiscount, totalCents, _reset };
++module.exports = { createOrder, getOrder, listOrders, subtotalCents, applyDiscount, applyFixedDiscount, totalCents, _reset };
+diff --git a/test/orders.test.js b/test/orders.test.js
+index 49c322a..ba16c5c 100644
+--- a/test/orders.test.js
++++ b/test/orders.test.js
+@@ -43,3 +43,36 @@ test('applyDiscount rejects a percent outside 0..100', () => {
+   assert.throws(() => orders.applyDiscount(order, 101));
+   assert.throws(() => orders.applyDiscount(order, -1));
+ });
++
++test('applyFixedDiscount takes a fixed amount off the total', () => {
++  const order = orders.createOrder({ userId: 'u1', items: [{ sku: 'A', priceCents: 2500, quantity: 1 }] });
++  orders.applyFixedDiscount(order, 500);
++  assert.equal(orders.totalCents(order), 2000);
++});
++
++test('applyFixedDiscount again replaces the earlier amount', () => {
++  const order = orders.createOrder({ userId: 'u1', items: [{ sku: 'A', priceCents: 2500, quantity: 1 }] });
++  orders.applyFixedDiscount(order, 500);
++  orders.applyFixedDiscount(order, 300);
++  assert.equal(orders.totalCents(order), 2200);
++});
++
++test('applyFixedDiscount rejects an amount that is not whole cents or is below zero', () => {
++  const order = orders.createOrder({ userId: 'u1', items: [{ sku: 'A', priceCents: 2500, quantity: 1 }] });
++  assert.throws(() => orders.applyFixedDiscount(order, 12.5));
++  assert.throws(() => orders.applyFixedDiscount(order, -1));
++  assert.equal(orders.totalCents(order), 2500);
++});
++
++test('a fixed discount larger than the order leaves a total of zero', () => {
++  const order = orders.createOrder({ userId: 'u1', items: [{ sku: 'A', priceCents: 300, quantity: 1 }] });
++  orders.applyFixedDiscount(order, 500);
++  assert.equal(orders.totalCents(order), 0);
++});
++
++test('a percent discount and a fixed amount that together exceed the order leave a total of zero', () => {
++  const order = orders.createOrder({ userId: 'u1', items: [{ sku: 'A', priceCents: 1000, quantity: 1 }] });
++  orders.applyDiscount(order, 50);
++  orders.applyFixedDiscount(order, 600);
++  assert.equal(orders.totalCents(order), 0);
++});

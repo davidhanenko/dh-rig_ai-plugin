@@ -35,15 +35,19 @@ or dropped. design-full, tasks-full and build-full then work from one reading of
   readings that diverge; coherence between sections is spec-full's critic's job, not this one's.
 - **Write as you go.** Each answer lands in `spec.md` before the next question
   ([write-and-commit](../_shared/write-and-commit.md)). Commits come once, after the checks pass.
-- **Where it writes.** Plan Mode and headless: the findings come back in the conversation, each
+- **Where it writes.** Plan Mode, or headless with a question your message doesn't answer
+  ([headless](../_shared/ask-style.md#headless)): the findings come back in the conversation, each
   with its proposed fix; nothing is written or committed. Outside a git repo: files are written,
   nothing is committed.
 
 ## Inputs
 
 - `<slug>`: the feature. Not given → the one feature with a `spec.md`; several → ask which.
-- `docs/features/<slug>/spec.md`: required. Missing → stop with "No spec for `<slug>` yet: run
-  `/dh-rig:spec-full <slug>` first."
+- `docs/features/<slug>/spec.md`: required.
+  Missing → stop, and the reply's first line is this one, word for word:
+  ```
+  No spec for `<slug>` yet: run `/dh-rig:spec-full <slug>` first.
+  ```
 - Read when it's there:
   - the root `CONTEXT.md`: a term in its `## Glossary` is not an ambiguity;
   - `docs/features/<slug>/.size`: the size that scope creep is measured against;
@@ -108,9 +112,10 @@ or dropped. design-full, tasks-full and build-full then work from one reading of
    Once the spec has changed, set its `updated_at` to today.
 
 7. **Check, commit, hand off.** Run **Done when** (fix and re-check at most twice). Pass → one
-   commit per changed document, per write-and-commit: `docs(<slug>): spec.md (N resolved, M
-   deferred)`, `docs: CONTEXT.md`, `docs(<slug>): .size`, `docs(<slug>): roadmap.md size`. Fail →
-   no commits, and the handoff names what failed. Then the [handoff](../_shared/handoff.md):
+   commit per changed document, per write-and-commit: `docs(<scope>): <slug> spec.md (N resolved, M
+   deferred)`, `docs: CONTEXT.md`, `docs(<scope>): <slug> .size`, `docs(<scope>): <slug> roadmap.md
+   size`. Fail → no commits, and the handoff names what failed. Then the
+   [handoff](../_shared/handoff.md):
    - **What I did:** the depth, each finding in one line (type · § · resolved, deferred or dropped),
      the §8 questions answered, the glossary terms added, `self-check: N/8 pass`, the commit SHAs.
    - **Review:** `spec.md`, plus `CONTEXT.md`, `.size` and `docs/roadmap.md` when they changed.

@@ -1,0 +1,12 @@
+[
+  {
+    "file": "skills/config-proj/SKILL.md",
+    "old": "If it didn't parse, show the broken lines and offer two ways out: rewrite from the template\n   (saying what gets lost), or stop so you fix it by hand. Never repair it silently.",
+    "new": ""
+  },
+  {
+    "file": "skills/_shared/settings-file.md",
+    "old": "- **A file that doesn't parse is never fixed quietly.** Show what failed and offer two ways out:\n  rewrite from the template (saying what's lost), or stop so you fix it by hand.",
+    "new": ""
+  }
+]

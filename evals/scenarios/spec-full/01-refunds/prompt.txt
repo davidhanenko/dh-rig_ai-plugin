@@ -1,0 +1,35 @@
+/dh-rig:spec-full refunds
+
+There is no one to answer questions in this run. Every answer you would ask me for is below;
+use them and do not ask.
+
+The idea: operators can refund an order, fully or partly. Today a refund is done by hand in the
+payment provider's dashboard, so our system never learns about it: the order still shows the
+full total, and partner systems (other companies that place orders for their customers through
+us) have no way to ask for a refund at all. Every refund should be recorded against its order,
+sent to the payment provider, and partner systems should be able to request refunds for the
+orders they placed, through our outside API.
+
+My answers, for any question you would ask me:
+- Who it's for: operators (our staff) and partner systems. Customers cannot refund themselves.
+- Why now: two partners go live next quarter and both require refunds through the API.
+- Success: refunds stop being done by hand; partners can refund without contacting us.
+- Limits: the refunded amount can never exceed what was paid minus earlier refunds. Money is
+  integer cents. Orders are never deleted; a fully refunded order stays, marked refunded. A
+  partner may only refund orders it placed. If the payment provider fails, the refund is shown
+  as failed and can be retried; it is never shown as done before the provider confirms.
+- Non-goals: chargebacks and disputes, store credit, customer self-service refunds, refunding
+  orders that were never paid.
+- Approach: record the refund on our side first, then ask the provider, and show its state.
+  Confirm it as is.
+- NFRs: a refund request is answered within 2 s at p95; the provider call times out after 10 s;
+  99.9% of refund requests are recorded even when the provider is down.
+- KPIs: share of refunds done by hand, baseline 100%, target under 10% within 60 days of launch;
+  partner refund requests answered without a support ticket, baseline 0, target 95% within
+  90 days.
+- Security: no new personal data beyond an optional free-text reason; only operators and
+  authenticated partner systems can refund; a security review is needed.
+- Size: accept the one you propose.
+- Open questions: the owner is "order-service team", due "before tasks-full".
+- For every section review: Accept.
+- Anything else: take your recommendation.

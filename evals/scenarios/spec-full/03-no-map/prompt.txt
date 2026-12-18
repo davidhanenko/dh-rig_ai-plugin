@@ -1,0 +1,5 @@
+/dh-rig:spec-full order-note-limit
+
+There is no one to answer questions in this run, and I have given you no answers.
+
+The idea: cap order notes at 500 characters; a longer note is refused when the order is placed.

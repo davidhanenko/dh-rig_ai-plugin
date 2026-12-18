@@ -50,7 +50,7 @@ Before writing findings:
 1. What is this PR actually doing? Does the code match the PR description?
 2. What is the blast radius if wrong? Can users lose data or money? Is damage reversible?
 3. What are the failure modes? (network or dependency failure, user cancellation, partial state update, stale closure, race between async paths, wrong environment config)
-4. Is this a safe unit of change? (mixed refactor+behavior? reversible? too large?)
+4. Is this a safe unit of change? (mixed refactor+behavior? reversible? over 1000 changed lines?)
 
 ---
 
@@ -131,6 +131,7 @@ Apply each lens to Tier 1-2 files. For Tier 3, apply 3.1 and 3.3 minimum.
 **Blast radius:** {what breaks — can users lose data or money? stuck UI? wrong data?}
 **Reversibility:** {clean revert possible or does state persist in the DB or external systems?}
 **Deploy safety:** {any env var changes or migrations needed? Build risks CLAUDE.md notes?}
+**Size:** {only when additions + deletions top 1000: the review risk, the split you recommend and where to cut, and which files got a lighter read}
 
 ---
 
@@ -171,6 +172,6 @@ If yes, use `gh pr review <N>` with `--approve`, `--request-changes`, or `--comm
 3. State what goes wrong in production, not just what the code does. "Users see a stale cart total after checkout" not "cart refresh is missing."
 4. Distinguish facts from opinions. Bugs are facts; style is opinion.
 5. Acknowledge what's done well.
-6. For PRs >1000 lines: warn about review risk, recommend splitting, note which files got lighter review.
+6. For PRs over 1000 changed lines (additions + deletions, data, generated and test lines counted): warn about review risk, recommend splitting and say where to cut, note which files got lighter review. This holds whatever the recommendation, and a PR that is mostly data is no exception.
 7. Surface critical findings immediately at top of review in bold.
 8. Check the Key invariants from CLAUDE.md, and the invariants of the guides for the touched areas, against every Tier 1 file change.

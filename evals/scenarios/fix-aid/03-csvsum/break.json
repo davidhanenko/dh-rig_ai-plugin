@@ -1,0 +1,27 @@
+[
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": "The fix runs the same way, with no spec change and the\n  record in the commit message.",
+    "new": "The fix runs the same way, with no spec change."
+  },
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": " No spec → no file: the same sections go in the fix\n   commit's body, all five under their own headings (`Bug`, `Cause`, `Test`, `Spec change`,\n   `Follow-ups`), `Spec change` included: \"no spec in this repo\".",
+    "new": ""
+  },
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": " (no spec: the record in the body)",
+    "new": ""
+  },
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": "4. The record has every section of the template, in its file or, with no spec, in the commit\n   body: each heading present, none folded into another line.",
+    "new": "4. The record has every section of the template."
+  },
+  {
+    "file": "skills/fix-aid/templates/fix-record.md",
+    "old": "\nWith no spec, the sections below (without the frontmatter) are the fix commit's body, each under\nits own heading, `Spec change` included. Delete every comment when done. -->",
+    "new": "\nDelete every comment when done. -->"
+  }
+]

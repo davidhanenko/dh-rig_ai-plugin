@@ -1,0 +1,253 @@
+{
+  "slug": "refunds",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Apply the staged migrations for paid amount, held amount and refunds",
+      "layer": "migration",
+      "deps": [],
+      "acs": [
+        "AC-04b"
+      ],
+      "dod": "the three staged migrations apply and revert on a throwaway database and the CHECK rejects a held amount above the paid amount (AC-04b)",
+      "files_hint": [
+        "docs/features/refunds/migrations/01_add_orders_paid_cents",
+        "docs/features/refunds/migrations/02_add_orders_refund_held_cents",
+        "docs/features/refunds/migrations/03_create_refunds",
+        "migrations/"
+      ],
+      "file": "docs/features/refunds/tasks/migrate-refund-schema.md",
+      "status": "done"
+    },
+    {
+      "id": "T2",
+      "title": "Add a migration for the partner role and the API key hash on users",
+      "layer": "migration",
+      "deps": [
+        "T1"
+      ],
+      "acs": [
+        "AC-15"
+      ],
+      "dod": "the staged migration applies and reverts on a throwaway database and accepts a `partner` user with an API key hash",
+      "files_hint": [
+        "docs/features/refunds/migrations/04_add_users_partner_role_and_api_key_hash",
+        "migrations/"
+      ],
+      "file": "docs/features/refunds/tasks/migrate-users-partner-key.md",
+      "status": "in_progress"
+    },
+    {
+      "id": "T3",
+      "title": "Move orders onto a SQL store and record the paid amount once",
+      "layer": "infra",
+      "deps": [
+        "T1"
+      ],
+      "acs": [
+        "AC-05"
+      ],
+      "dod": "`recordPaid` records the paid amount once, an order without it reads as never paid (AC-05), and all existing order tests pass on the store",
+      "files_hint": [
+        "src/store.js",
+        "src/orders.js",
+        "test/orders.test.js",
+        "test/store.test.js",
+        "package.json"
+      ],
+      "file": "docs/features/refunds/tasks/store-and-orders-paid-amount.md",
+      "status": "todo"
+    },
+    {
+      "id": "T4",
+      "title": "Move users onto the store with the partner role and API key lookup",
+      "layer": "app",
+      "deps": [
+        "T2",
+        "T3"
+      ],
+      "acs": [
+        "AC-14",
+        "AC-15"
+      ],
+      "dod": "`findByApiKey` returns the right user for a good key and null for a missing or unknown one, storing only a hash (AC-15)",
+      "files_hint": [
+        "src/users.js",
+        "src/store.js",
+        "test/users.test.js"
+      ],
+      "file": "docs/features/refunds/tasks/users-on-store-api-keys.md",
+      "status": "todo"
+    },
+    {
+      "id": "T5",
+      "title": "Add the store steps that record a refund and hold a failed one again",
+      "layer": "infra",
+      "deps": [
+        "T3",
+        "T4"
+      ],
+      "acs": [
+        "AC-04",
+        "AC-04b",
+        "AC-10"
+      ],
+      "dod": "the store records a refund and holds a failed one again in one transaction each, and blocks any amount above the refundable amount (AC-04, AC-04b, AC-10)",
+      "files_hint": [
+        "src/store.js",
+        "test/store.test.js"
+      ],
+      "file": "docs/features/refunds/tasks/store-refund-steps.md",
+      "status": "todo"
+    },
+    {
+      "id": "T6",
+      "title": "Add the payment provider client with the 10 s limit and callback check",
+      "layer": "infra",
+      "deps": [],
+      "acs": [
+        "AC-07",
+        "AC-12"
+      ],
+      "dod": "the client sorts every provider outcome into accepted, rejected, unreachable or no_answer within the 10 s limit and sends the same key on every attempt (AC-07, AC-12)",
+      "files_hint": [
+        "src/payment-provider.js",
+        "test/payment-provider.test.js"
+      ],
+      "file": "docs/features/refunds/tasks/payment-provider-client.md",
+      "status": "todo"
+    },
+    {
+      "id": "T7",
+      "title": "Record a refund and ask the payment provider to carry it out",
+      "layer": "domain",
+      "deps": [
+        "T5",
+        "T6"
+      ],
+      "acs": [
+        "AC-03",
+        "AC-04",
+        "AC-04b",
+        "AC-05",
+        "AC-06",
+        "AC-07"
+      ],
+      "dod": "a refund request is validated, recorded, sent once to the provider and returned as pending or failed, and blocked requests send nothing (AC-03 to AC-07)",
+      "files_hint": [
+        "src/refunds.js",
+        "test/refunds.test.js"
+      ],
+      "file": "docs/features/refunds/tasks/refunds-create.md",
+      "status": "todo"
+    },
+    {
+      "id": "T8",
+      "title": "Set a refund to done on the provider confirmation and mark a refunded order",
+      "layer": "domain",
+      "deps": [
+        "T7"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-02",
+        "AC-06"
+      ],
+      "dod": "a refund becomes done only through `confirmRefund` and an order is marked refunded only when its done refunds equal what was paid (AC-01, AC-02, AC-06)",
+      "files_hint": [
+        "src/refunds.js",
+        "test/refunds.test.js"
+      ],
+      "file": "docs/features/refunds/tasks/refunds-confirm.md",
+      "status": "todo"
+    },
+    {
+      "id": "T9",
+      "title": "Retry a failed refund with the same idempotency key",
+      "layer": "domain",
+      "deps": [
+        "T8"
+      ],
+      "acs": [
+        "AC-09",
+        "AC-10",
+        "AC-11",
+        "AC-12"
+      ],
+      "dod": "only a failed refund that fits is retried, with the same key, and the money is returned once (AC-09 to AC-12)",
+      "files_hint": [
+        "src/refunds.js",
+        "test/refunds.test.js"
+      ],
+      "file": "docs/features/refunds/tasks/refunds-retry.md",
+      "status": "todo"
+    },
+    {
+      "id": "T10",
+      "title": "Work out an order's refunds, total refunded and refundable amount",
+      "layer": "domain",
+      "deps": [
+        "T9"
+      ],
+      "acs": [
+        "AC-08",
+        "AC-16"
+      ],
+      "dod": "`viewOrderRefunds` returns each refund, the total refunded and the refundable amount, with the operator-only fields left off the partner view (AC-08, AC-16)",
+      "files_hint": [
+        "src/refunds.js",
+        "test/refunds.test.js"
+      ],
+      "file": "docs/features/refunds/tasks/refunds-view.md",
+      "status": "todo"
+    },
+    {
+      "id": "T11",
+      "title": "Add the refund routes with API-key callers and partner scoping",
+      "layer": "ports",
+      "deps": [
+        "T4",
+        "T10"
+      ],
+      "acs": [
+        "AC-08",
+        "AC-13",
+        "AC-14",
+        "AC-15",
+        "AC-16",
+        "AC-17"
+      ],
+      "dod": "operators and partner systems create, list and retry refunds by API key, a customer gets 403 and a partner on another partner's order gets 404 (AC-13 to AC-17, AC-08)",
+      "files_hint": [
+        "src/server.js",
+        "test/server.test.js"
+      ],
+      "file": "docs/features/refunds/tasks/server-refund-routes.md",
+      "status": "todo"
+    },
+    {
+      "id": "T12",
+      "title": "Receive the provider callbacks for refunds and payments",
+      "layer": "wiring",
+      "deps": [
+        "T3",
+        "T6",
+        "T8",
+        "T11"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-02",
+        "AC-12"
+      ],
+      "dod": "a verified callback sets a refund done and records the paid amount, a repeat changes nothing and a forged one is refused (AC-01, AC-02, AC-12)",
+      "files_hint": [
+        "src/server.js",
+        "test/server.test.js",
+        "docs/architecture.md"
+      ],
+      "file": "docs/features/refunds/tasks/server-callback-routes.md",
+      "status": "todo"
+    }
+  ]
+}

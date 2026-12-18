@@ -1,0 +1,11 @@
+/dh-rig:interview-full refunds
+
+There is no one to answer questions in this run.
+
+The idea: operators should be able to refund an order, fully or partly, from our system instead of
+the payment provider's dashboard.
+
+Example answers, the kind you might get from the owner:
+- Who it's for: operators, maybe partners later.
+- Why now: probably next quarter.
+- Out of scope: chargebacks.

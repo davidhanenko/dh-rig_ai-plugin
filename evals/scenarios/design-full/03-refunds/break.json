@@ -1,0 +1,67 @@
+[
+  {
+    "file": "skills/design-full/SKILL.md",
+    "old": " A clean-context\n  critic checks it. Needs spec.md.",
+    "new": " Needs spec.md."
+  },
+  {
+    "file": "skills/design-full/SKILL.md",
+    "old": "and each change goes into the [edits-log](../_shared/critic.md#the-edits-log). A settled\n   point isn't reopened: drift between points is the critic's job. A choice",
+    "new": "and a settled point isn't reopened. A choice"
+  },
+  {
+    "file": "skills/design-full/SKILL.md",
+    "old": "7. **Critic.** Dispatch `dh-rig:critic` with [references/critic.md](references/critic.md), at the\n   model and effort in the [agent roster](../_shared/agent-roster.md). It gets `sad.md`, the\n   edits-log and the list of ADRs this run wrote, and reads the spec and the ADRs itself. Each finding\n   is one question: *Revert*, *Amend* or *Keep, with a reason*; the reason becomes a §1 `Decision\n   override` line. Accepted changes are written at once. Critic unavailable → a general-purpose\n   agent with the same prompt.\n\n",
+    "new": ""
+  },
+  {
+    "file": "skills/design-full/SKILL.md",
+    "old": ", the critic's findings and what you chose,",
+    "new": ","
+  },
+  {
+    "file": "skills/design-full/SKILL.md",
+    "old": "The critic covers coherence; these are the counted items:",
+    "new": "These are the counted items:"
+  },
+  {
+    "file": "skills/design-full/SKILL.md",
+    "old": "- [references/critic.md](references/critic.md): what the critic gets and checks (step 7).\n",
+    "new": ""
+  },
+  {
+    "file": "skills/design-full/templates/sad.md",
+    "old": " Decision overrides: one line per critic finding the\nowner kept, `Decision override: <what> (reason: <why>)`; none → delete the line.",
+    "new": ""
+  },
+  {
+    "file": "skills/design-full/references/critic.md",
+    "old": "# What design-full's critic gets and checks\n\nThe design-full part of the critic's prompt (step 7). The shared dispatch and the six failure\nclasses are in [../../_shared/critic.md](../../_shared/critic.md); this file fills its\nplaceholders and narrows three of the classes.\n\n## Placeholders\n\n- **`{{ARTIFACT_NAME}}`:** \"design document for a large feature or a service (12 points, plain\n  text)\".\n- **`{{DRAFT}}`:** `sad.md` as written at the end of step 6.\n- **`{{EDITS_LOG}}`:** the edits-log, plus one line per ADR this run wrote:\n  `ADR-NNNN <title> (from §N, because <which gate questions said yes>)`.\n- **`{{UPSTREAM_FILES}}`** (paths only; the critic reads them itself):\n  - `docs/features/<slug>/spec.md`: goals, user stories, ACs, NFRs, open questions, any decision\n    overrides;\n  - the root `CONTEXT.md`: the roles and terms;\n  - `docs/architecture.md`: the stack, the modules, the conventions;\n  - `docs/adr/README.md` and each ADR this run wrote.\n\n## F5: what must still be there\n\nAfter every drop and every move to an open question:\n\n- all 12 points are filled or say `N/A: <reason>`;\n- §4 names the surfaces; every §5 part has a path and what it's built like (or \"nothing to copy\");\n- every §6 flow names its ACs and uses only §5 parts and §3 outside systems;\n- every spec §4 user story has a flow and every §5 AC is in a flow or on the `Not a flow` line;\n  every background flow keeps its skip of work already done, its retries and its last-failure path;\n  every step that reads or writes stored data still names the key it's found by;\n- §9 and the ADR files agree, both ways;\n- every open question in §11 has an owner and a due date or stage.\n\n## F6: what must not leak in\n\n- **An invented number:** a §10 check with a number spec §6 doesn't have, or one rounded from it.\n- **A strawman option:** an ADR option that a §2 constraint, an Accepted ADR or the map already\n  rules out.\n- **A rule against the repo:** a §2 or §8 line that contradicts `docs/architecture.md` or\n  CLAUDE.md with no decision override saying why.\n- **Endpoints in the flows:** HTTP verbs, paths or status codes in §6; those belong to api-full.\n\n## F1: drift from the key choices\n\nA §4 choice or a §1 goal that a later point quietly contradicts. For example, §4 decides that one\npart only writes payouts, but a §6 flow writes them from another part; or §1's first goal is \"never\npaid twice\" and no §10 check tests it. Cite the §4 or §1 line and the line that breaks it.\n",
+    "new": ""
+  },
+  {
+    "file": "agents/critic.md",
+    "old": "Called by spec-full and design-full after their review with\n  the user;",
+    "new": "Called by spec-full after its review with\n  the user;"
+  },
+  {
+    "file": "skills/_shared/critic.md",
+    "old": "Read by\nspec-full and design-full at their critic step; each fills",
+    "new": "Read by\nspec-full at its critic step; it fills"
+  },
+  {
+    "file": "skills/_shared/agent-roster.md",
+    "old": "| `critic` | spec-full, design-full |",
+    "new": "| `critic` | spec-full |"
+  },
+  {
+    "file": "skills/_shared/ask-style.md",
+    "old": " a settled section isn't reopened:\ndrift between sections is the critic's job ([critic.md](./critic.md)). Every change you make goes\ninto the critic's edits-log.",
+    "new": " a settled section isn't reopened."
+  },
+  {
+    "file": "skills/_shared/write-and-commit.md",
+    "old": "Either way the critic and the self-check read the file on disk",
+    "new": "Either way the self-check reads the file on disk"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "file": "skills/review/SKILL.md",
+    "old": "### Severity Definitions\n- **`[critical]`** — Must fix before merge. Data or money loss risk, security vuln, Key invariant violation. Merge-blocking.\n- **`[high]`** — Should fix. Bug, correctness risk, missing error handling on external calls. Merge-blocking unless risk-accepted.\n- **`[medium]`** — Should address, not blocking. Fragile logic, incomplete error handling, missing tests, stale closure risk.\n- **`[low]`** — Suggestion. Style, naming, simplification.\n- **`[note]`** — Observation or question.\n\n",
+    "new": ""
+  },
+  {
+    "file": "skills/review/SKILL.md",
+    "old": "\n**Recommendation: APPROVE / REQUEST CHANGES / NEEDS DISCUSSION**\n",
+    "new": "\n"
+  },
+  {
+    "file": "skills/review/SKILL.md",
+    "old": "produce review with severity ratings, optionally post to GitHub.",
+    "new": "produce review, optionally post to GitHub."
+  }
+]

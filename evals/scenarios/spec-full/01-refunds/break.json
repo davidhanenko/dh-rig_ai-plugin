@@ -1,0 +1,77 @@
+[
+  {
+    "file": "skills/spec-full/SKILL.md",
+    "old": "7. **Critic.** Dispatch `dh-rig:critic` with [critic.md](references/critic.md), at the model and\n   effort set in [agent-roster](../_shared/agent-roster.md). It reads `spec.md` from disk. Each\n   finding is one question: *Revert*, *Amend* or *Keep, with a reason*; the reason becomes a §1 ¶4\n   override line. Accepted changes are patched in at once. Critic unavailable → a general-purpose\n   agent with the same prompt.\n\n",
+    "new": ""
+  },
+  {
+    "file": "skills/spec-full/SKILL.md",
+    "old": ", and has a clean-context critic check it.",
+    "new": "."
+  },
+  {
+    "file": "skills/spec-full/SKILL.md",
+    "old": "The critic covers coherence; these are the counted items:",
+    "new": "These are the counted items:"
+  },
+  {
+    "file": "skills/spec-full/SKILL.md",
+    "old": "- [references/critic.md](references/critic.md): what the critic gets and checks (step 7).\n",
+    "new": ""
+  },
+  {
+    "file": "agents/critic.md",
+    "old": "Called by spec-full and design-full after their review with\n  the user;",
+    "new": "Called by design-full after its review with\n  the user;"
+  },
+  {
+    "file": "skills/spec-full/SKILL.md",
+    "old": " (the critic's input; [critic](../_shared/critic.md#the-edits-log))",
+    "new": ""
+  },
+  {
+    "file": "skills/spec-full/references/brief-reuse.md",
+    "old": " The critic\ngets the brief path and your corrections.",
+    "new": ""
+  },
+  {
+    "file": "skills/spec-full/references/spec-rules.md",
+    "old": "the\ntemplate, the critic and clarify-full point here.",
+    "new": "the\ntemplate and clarify-full point here."
+  },
+  {
+    "file": "skills/spec-full/references/spec-rules.md",
+    "old": ", and the override lines from the critic step",
+    "new": ""
+  },
+  {
+    "file": "skills/spec-full/references/spec-rules.md",
+    "old": "The Done when scan and the critic look for these",
+    "new": "The Done when scan looks for these"
+  },
+  {
+    "file": "skills/_shared/critic.md",
+    "old": "Read by\nspec-full and design-full at their critic step; each fills",
+    "new": "Read by\ndesign-full at its critic step; it fills"
+  },
+  {
+    "file": "skills/_shared/agent-roster.md",
+    "old": "| `critic` | spec-full, design-full |",
+    "new": "| `critic` | design-full |"
+  },
+  {
+    "file": "skills/_shared/ask-style.md",
+    "old": " a settled section isn't reopened:\ndrift between sections is the critic's job ([critic.md](./critic.md)). Every change you make goes\ninto the critic's edits-log.",
+    "new": " a settled section isn't reopened."
+  },
+  {
+    "file": "skills/_shared/write-and-commit.md",
+    "old": "Either way the critic and the self-check read the file on disk",
+    "new": "Either way the self-check reads the file on disk"
+  },
+  {
+    "file": "skills/spec-full/references/critic.md",
+    "old": "# The spec critic (step 7)\n\nWhat spec-full puts into the shared critic prompt. Read in step 7. The prompt, its F1–F6 classes\nand the output format are in [../../_shared/critic.md](../../_shared/critic.md); fill its\nplaceholders with the values below and dispatch `dh-rig:critic`.\n\n## Placeholders\n\n- **`{{ARTIFACT_NAME}}`:** \"Feature spec (context, goals, user stories, acceptance criteria, NFRs,\n  KPIs)\".\n- **`{{DRAFT}}`:** the path `docs/features/<slug>/spec.md`. The critic reads it from disk.\n- **`{{EDITS_LOG}}`:** the step-6 edits-log, plus your corrections to the brief.\n- **`{{UPSTREAM_FILES}}`**, which the critic reads itself:\n  - the root `CONTEXT.md`, for roles and terms;\n  - the idea brief, when one was reused ([brief-reuse.md](brief-reuse.md));\n  - the files you named in your message (paths only).\n\n## F5: what the spec must hold\n\n- §4 has a user story for each role this feature involves and for each §2 goal.\n- Both AC floors in [spec-rules.md](spec-rules.md): every kept user story has an AC, and each of\n  the five types has an AC or an `N/A` line. An AC moved to §8 doesn't count. Also check that each\n  `N/A` reason is true for this feature: \"authorization: N/A\" on a feature with owners and roles is\n  a finding.\n- Every §6 row has a number and a measurement.\n- Every §8 question has an owner and a due date or stage.\n\n## F6: details that leaked\n\nList every forbidden token in §5 ([spec-rules.md](spec-rules.md)), one bullet per AC:\n\n```\n- **[F6] AC-NN has forbidden tokens:** \"<snippet>\"; hits: <token>, <token>; suggested: say what the actor observes, and leave the detail to api-full.\n```\n\nAlso flag a technology name in §1–§3 that isn't a constraint the owner set.\n\n## F1: the approach drifted\n\nAn edit or drop that touched a user story or AC tied to §1 ¶3 → check that §1 ¶3 still describes\nthe spec as it now stands.\n\n## The brief\n\nWhen a brief was reused, check the spec against its accepted scope and constraints, its rejected\noptions, the limits of its evidence and your corrections. Flag:\n- a claim promoted from assumption to fact;\n- a blocking unknown answered by a guess;\n- a constraint lost while it was reworded.\n\nDon't ask for competitor tables or RICE scores the brief already made unnecessary.\n",
+    "new": ""
+  }
+]

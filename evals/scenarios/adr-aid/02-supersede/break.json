@@ -1,0 +1,42 @@
+[
+  {
+    "file": "skills/adr-aid/SKILL.md",
+    "old": "- **An Accepted record is never rewritten.** A changed decision gets a new record that marks the\n  old one `Superseded by NNNN`. Only a Proposed record is edited in place.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/adr-aid/SKILL.md",
+    "old": "   - Accepted → the new record supersedes it: the old one gets `status: Superseded by NNNN` and\n     today's `updated_at`, and its index row changes too;\n",
+    "new": ""
+  },
+  {
+    "file": "skills/adr-aid/SKILL.md",
+    "old": "   - a record it replaced: `docs: ADR-NNNN superseded`;\n",
+    "new": ""
+  },
+  {
+    "file": "skills/adr-aid/SKILL.md",
+    "old": "8. A record it replaced says `Superseded by NNNN` in its file and in the index.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/adr-aid/SKILL.md",
+    "old": " Fill `## Links`: up\n   to the spec and the design point, across to a related or superseded ADR.",
+    "new": " Fill `## Links`: up\n   to the spec and the design point, across to a related ADR."
+  },
+  {
+    "file": "skills/_shared/adr.md",
+    "old": "## How they're kept current\n\nA record is never rewritten once Accepted. A new record that replaces it sets the old one's status\nto `Superseded by NNNN` with today's `updated_at`, and both index rows change.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/design-full/templates/adr.md",
+    "old": "status: Accepted             # Proposed | Accepted | Superseded by NNNN. design-full writes Accepted.",
+    "new": "status: Accepted             # Proposed | Accepted. design-full writes Accepted."
+  },
+  {
+    "file": "skills/design-full/templates/adr.md",
+    "old": "updated_at: \"<MM/DD/YYYY>\"   # for a superseded ADR: the date it was replaced",
+    "new": "updated_at: \"<MM/DD/YYYY>\""
+  }
+]

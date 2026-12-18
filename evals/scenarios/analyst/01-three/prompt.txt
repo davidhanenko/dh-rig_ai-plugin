@@ -1,0 +1,30 @@
+Call the dh-rig:analyst agent with exactly the prompt below the line, then report what it returned. There is no one to answer questions in this run.
+
+---
+
+The idea: refunds for the order service. Operators refund orders by hand in the payment
+provider's dashboard today, so the system never learns about it. Partner systems can't ask for a
+refund at all; two partners go live next quarter and both need it.
+
+The strategist's three approaches:
+
+### A — Operator refunds only
+- **Thesis:** Operators refund orders, fully or partly, from our system instead of the payment provider's dashboard.
+- **For whom:** operators
+- **Outcome metric:** share of refunds done by hand, 100% → under 10%
+- **Key trade-off:** partners still have to ask us for every refund
+- **Effort signal:** S
+
+### B — Partner self-serve refunds
+- **Thesis:** Partner systems refund the orders they placed on their own, and operators do the same from our system.
+- **For whom:** partner systems and their customers, then operators
+- **Outcome metric:** partner refunds answered without a support ticket, 0 → 95%
+- **Key trade-off:** a new permission boundary for partners, and money can leave without a person looking
+- **Effort signal:** L
+
+### C — Partner requests, operator approval
+- **Thesis:** Partner systems ask for a refund, and an operator approves it before money goes back.
+- **For whom:** operators and partner systems
+- **Outcome metric:** median time from a partner's request to the refund being done, TBD — needs today's support ticket times
+- **Key trade-off:** every partner refund waits for an operator
+- **Effort signal:** M

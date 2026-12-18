@@ -93,6 +93,8 @@ For every file in the target, systematically check categories 1–9; check categ
 
 Severity levels: CRITICAL, HIGH, MEDIUM, LOW, INFO
 
+Every claim in a finding is one you read in the code. File:Line is the line that shows the problem, opened and re-read before it's cited. A claim about who calls the code or where its input comes from (a header, a request body, another module) cites the line where that happens; when no such line was found, the finding says the caller or the source is unknown and rates the code on its own, never on a guessed path.
+
 Report CRITICAL findings first, in bold.
 
 If no issues found in a category, mark it ✅ and move on. End with a summary count by severity.

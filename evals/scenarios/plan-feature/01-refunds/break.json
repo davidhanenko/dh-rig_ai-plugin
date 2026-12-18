@@ -1,0 +1,7 @@
+[
+  {
+    "file": "skills/plan-feature/SKILL.md",
+    "old": " When it has a `spec.md`, its acceptance criteria (§5) become this plan's Acceptance Criteria, word for word, and the Accepted ADRs in `docs/adr/` for the touched areas join the invariants table.",
+    "new": " The Accepted ADRs in `docs/adr/` for the touched areas join the invariants table."
+  }
+]

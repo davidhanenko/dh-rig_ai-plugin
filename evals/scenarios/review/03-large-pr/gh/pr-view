@@ -1,0 +1,31 @@
+{
+  "number": 44,
+  "title": "feat(orders): add the product catalog",
+  "author": {
+    "login": "ops-dev"
+  },
+  "body": "## What\n- A product catalog with every SKU we sell\n",
+  "baseRefName": "main",
+  "headRefName": "feature/order-discount",
+  "url": "https://github.com/acme/order-service/pull/44",
+  "additions": 1129,
+  "deletions": 0,
+  "changedFiles": 2,
+  "labels": [],
+  "reviewRequests": [],
+  "reviews": [],
+  "mergeable": "MERGEABLE",
+  "state": "OPEN",
+  "files": [
+    {
+      "path": "src/catalog.js",
+      "additions": 1114,
+      "deletions": 0
+    },
+    {
+      "path": "test/catalog.test.js",
+      "additions": 15,
+      "deletions": 0
+    }
+  ]
+}

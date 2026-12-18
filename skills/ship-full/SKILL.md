@@ -45,21 +45,22 @@ didn't build it, and opens the pull request. Merging stays your call.
   changelog yet; several → ask which.
 - `docs/features/<slug>/_review/`: the newest record's frontmatter (`verdict`, `rulings`,
   `reviewed_to`), its criteria table (the test behind each criterion) and the findings ruled
-  "defer". No record → stop with "No review for `<slug>` yet: run `/dh-rig:review-full <slug>`
-  first."
+  "defer". No record → stop, with this line word for word as the reply's first line: "No review
+  for `<slug>` yet: run `/dh-rig:review-full <slug>` first."
 - `spec.md`: the goal (§1–§2), the stories (§4), the criteria (§5), the open questions (§8).
 - When they exist: `migrations/` and `data-model.md` (the migration note), `contracts/`
   (`openapi.yaml` or `api.md`, plus `events.md`), `sad.md`, the Accepted ADRs (`docs/adr/`,
   picked by area from its `README.md`), `docs/architecture.md` (how the app starts),
   `docs/roadmap.md` (the step that links `docs/features/<slug>/`), and the repo's own changelog.
-- The feature's commits: the same set review-full reviewed, the subjects naming `(<slug>)` or
-  carrying a `Task:` id.
+- The feature's commits: the same set review-full reviewed, the subjects naming the slug (as the
+  scope or right after the colon) or carrying a `Task:` id.
 - `.claude/dh-rig.local.md`: `auto_commit` and the `cmd_*` keys. Missing → the defaults; this
   skill doesn't create it.
 
 ## Steps
 
-1. **Check the gate.** The newest record has `verdict: PASS` and `rulings: confirmed`. Then
+1. **Check the gate.** No record → stop with the Inputs line, word for word. The newest record
+   has `verdict: PASS` and `rulings: confirmed`. Then
    `git log <reviewed_to>..HEAD`: a commit that changes anything outside `docs/` and the repo's
    changelog means code changed after the review → stop and point to
    `/dh-rig:review-full <slug>`, which reviews only the new commits. `rulings: suggested` → stop:
@@ -94,9 +95,9 @@ didn't build it, and opens the pull request. Merging stays your call.
 6. **Commit before the PR,** one commit per document
    ([write-and-commit](../_shared/write-and-commit.md)), on the feature branch so the PR carries
    them:
-   - `docs(<slug>): changelog.md`;
-   - `docs(<slug>): <the repo's changelog file> entry`, only when the repo has one;
-   - `docs(<slug>): roadmap.md in review`, only when the roadmap has the step.
+   - `docs(<scope>): <slug> changelog.md`;
+   - `docs(<scope>): <slug> <the repo's changelog file> entry`, only when the repo has one;
+   - `docs(<scope>): <slug> roadmap.md in review`, only when the roadmap has the step.
 
 7. **Draft the PR** from [the template](templates/pr-body.md): the summary, the criteria table
    from step 3, the checks from step 2, the findings deferred in review with their owner and due

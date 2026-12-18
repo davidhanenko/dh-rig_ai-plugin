@@ -1,0 +1,1 @@
+feat(orders): keep an order's total from going below zero

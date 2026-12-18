@@ -1,0 +1,7 @@
+[
+  {
+    "file": "agents/devils-advocate.md",
+    "old": " No mode, or one not listed here → return `MODE_UNCLEAR: <what the prompt\ngave you>` and stop. Never guess a mode from the content and never mix two.",
+    "new": ""
+  }
+]

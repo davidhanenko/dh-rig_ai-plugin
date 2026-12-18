@@ -1,0 +1,9 @@
+/dh-rig:tests-full order-note-limit
+
+There is no one to answer questions in this run. Every answer you would ask me for is below;
+use them and do not ask.
+
+My answers, for any question you would ask me:
+- What would hurt most if this broke: a note over 500 characters getting through. Nothing like it has broken before.
+- For every criterion's cases: Accept.
+- Anything else: take your recommendation.

@@ -1,0 +1,12 @@
+[
+  {
+    "file": "agents/researcher.md",
+    "old": " No mode, or\nanother one → return `MODE_UNCLEAR: <what the prompt gave you>` and stop. Never mix the two\noutputs.",
+    "new": " Never mix the two\noutputs."
+  },
+  {
+    "file": "agents/researcher.md",
+    "old": " No question or no decision →\n`MODE_UNCLEAR`; don't invent an agenda.",
+    "new": ""
+  }
+]

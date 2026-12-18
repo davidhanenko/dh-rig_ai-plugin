@@ -1,0 +1,12 @@
+[
+  {
+    "file": "skills/api-full/SKILL.md",
+    "old": "   - **No `data-model.md`, and the feature changes stored data** (a new entity, column or\n     constraint in the ACs or the design, or a staged `migrations/` folder) → stop, and the\n     reply's first line is this one, word for word:\n     ```\n     `<slug>` changes stored data: run `/dh-rig:data-model-full <slug>` first.\n     ```\n",
+    "new": ""
+  },
+  {
+    "file": "skills/api-full/SKILL.md",
+    "old": "   - **No `data-model.md`, no stored-data change**",
+    "new": "   - **No `data-model.md`**"
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "file": "skills/ship-full/SKILL.md",
+    "old": "Goes on only after a confirmed PASS from\n  review-full with no code committed since;",
+    "new": "Goes on only after a confirmed PASS from\n  review-full;"
+  },
+  {
+    "file": "skills/ship-full/SKILL.md",
+    "old": "its rulings were\n  confirmed by you, and no code was committed after it.",
+    "new": "its rulings were\n  confirmed by you."
+  },
+  {
+    "file": "skills/ship-full/SKILL.md",
+    "old": " Then\n   `git log <reviewed_to>..HEAD`: a commit that changes anything outside `docs/` and the repo's\n   changelog means code changed after the review → stop and point to\n   `/dh-rig:review-full <slug>`, which reviews only the new commits.",
+    "new": ""
+  },
+  {
+    "file": "skills/ship-full/SKILL.md",
+    "old": " · reviewed to e4f5a6b · nothing since",
+    "new": " · reviewed to e4f5a6b"
+  },
+  {
+    "file": "skills/ship-full/SKILL.md",
+    "old": "1. The gate held: the newest record is a confirmed PASS, and no code was committed after its\n   `reviewed_to`.",
+    "new": "1. The gate held: the newest record is a confirmed PASS."
+  }
+]

@@ -1,0 +1,16 @@
+/dh-rig:design-full refunds
+
+There is no one to answer questions in this run. Every answer you would ask me for is below;
+use them and do not ask.
+
+My answers, for any question you would ask me:
+- The payment provider: an outside HTTP service; we call it to refund and it confirms by calling us
+  back. Treat its exact interface as an open question for the order-service team, before tasks-full.
+- Where the refunds code lives: a new module next to orders, like src/orders.js.
+- How a repeat call to the payment provider is made safe: send the provider an idempotency key per
+  refund (recommended), not a check of our own refund id.
+- How partner systems are authenticated: an API key per partner system, checked by the server.
+- For every point review: Accept.
+- For every other decision: take the option you recommend.
+- When the ADR gate is borderline: Record as an ADR.
+- Open questions: owner "order-service team", due "before tasks-full".

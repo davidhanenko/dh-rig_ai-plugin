@@ -1,0 +1,27 @@
+[
+  {
+    "file": "skills/execute/SKILL.md",
+    "old": "Supports --code (fast),\n  --full (with agents + build), and default modes.",
+    "new": "Supports\n  --full (with agents + build) and default modes."
+  },
+  {
+    "file": "skills/execute/SKILL.md",
+    "old": "- **`--code`** — Code only. Skip pre-flight tests, skip post-implementation agents (reviewer, docs-keeper), skip `qmd embed`. Just implement the tasks with per-task validation. Use when iterating quickly.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/execute/SKILL.md",
+    "old": "> Skipped with `--code` flag.\n\n",
+    "new": ""
+  },
+  {
+    "file": "skills/execute/SKILL.md",
+    "old": "### `--code` flag\n\nAfter all tasks pass:\n\n1. Print summary (no test suite, no agents, no build/lint)\n\n",
+    "new": ""
+  },
+  {
+    "file": "skills/execute/SKILL.md",
+    "old": "**Mode:** code / default / full",
+    "new": "**Mode:** default / full"
+  }
+]

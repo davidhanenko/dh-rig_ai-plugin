@@ -1,0 +1,27 @@
+[
+  {
+    "file": "skills/tasks-full/SKILL.md",
+    "old": "shows the breakdown once;\n  a re-run keeps started tasks. Needs spec.md.",
+    "new": "shows the breakdown once.\n  Needs spec.md."
+  },
+  {
+    "file": "skills/tasks-full/SKILL.md",
+    "old": "- **A started task is never rewritten.** On a re-run, a task that is in progress, blocked or\n  done (its `status` in `tasks.json`) keeps its id, file and status; a change that touches it\n  becomes a new task.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/tasks-full/SKILL.md",
+    "old": "   - **A re-run.** Keep every started task as it is. Update, add or remove only `todo` tasks, from\n     what changed upstream; a change that touches a started task becomes a new task that depends\n     on it. Ids are never reused: new ones continue the numbering.\n",
+    "new": "   - **A re-run.** Write the breakdown afresh from the current spec and design, as on a first run.\n"
+  },
+  {
+    "file": "skills/tasks-full/SKILL.md",
+    "old": "the open points, and on a re-run what\n   changed, phrased per",
+    "new": "the open points,\n   phrased per"
+  },
+  {
+    "file": "skills/tasks-full/SKILL.md",
+    "old": " A re-run keeps them.",
+    "new": ""
+  }
+]

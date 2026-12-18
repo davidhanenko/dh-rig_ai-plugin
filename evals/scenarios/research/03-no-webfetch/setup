@@ -1,0 +1,3 @@
+fixture=csvsum
+max_turns=30
+timeout=600

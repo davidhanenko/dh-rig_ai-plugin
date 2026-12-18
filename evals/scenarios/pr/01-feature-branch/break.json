@@ -1,0 +1,32 @@
+[
+  {
+    "file": "skills/pr/SKILL.md",
+    "old": "Create a structured pull request with invariants table, subsystem checklist,\n  and safety verification.",
+    "new": "Create a structured pull request with a subsystem checklist."
+  },
+  {
+    "file": "skills/pr/SKILL.md",
+    "old": "Runs tests before creating, includes evidence for\n  the project's invariants (CLAUDE.md).",
+    "new": "Runs tests before creating."
+  },
+  {
+    "file": "skills/pr/SKILL.md",
+    "old": "### Step 4: Build the Invariants Table\n\nFor every PR, include this table. Check each invariant against the actual diff. The rows are CLAUDE.md's Key invariants and the invariants of the guides for the touched areas:\n\n| Invariant | Status | Evidence |\n|---|---|---|\n| <invariant> | not touched / respected | <file:line or \"no changes in this area\"> |\n| Do-not-modify files | respected | <confirm no changes to CLAUDE.md's Do NOT modify paths> |\n\nMark \"not touched\" if the PR doesn't affect that area. Mark \"respected\" with specific evidence if it does.\n\n",
+    "new": ""
+  },
+  {
+    "file": "skills/pr/SKILL.md",
+    "old": "## Invariants\n\n<table from step 4>\n\n",
+    "new": ""
+  },
+  {
+    "file": "skills/pr/SKILL.md",
+    "old": "## Safety checklist\n- [ ] No changes to the Do NOT modify paths in CLAUDE.md\n- [ ] No .env files staged\n- [ ] Key invariants respected (table above)\n- [ ] Existing tests pass, new tests added (if applicable)\n",
+    "new": ""
+  },
+  {
+    "file": "skills/pr/SKILL.md",
+    "old": "- Always include the invariants table — even if all are \"not touched\"\n",
+    "new": ""
+  }
+]

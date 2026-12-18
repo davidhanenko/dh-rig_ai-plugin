@@ -1,0 +1,67 @@
+[
+  {
+    "file": "skills/build-full/SKILL.md",
+    "old": "worktrees, records progress so a stopped run resumes, and never weakens a test. Needs",
+    "new": "worktrees, and records progress so a stopped run resumes. Needs"
+  },
+  {
+    "file": "skills/build-full/SKILL.md",
+    "old": "- **A test is never weakened to pass,** the new one or any already in the repo. A criterion that\n  contradicts an existing test is a clash, never a reason to edit, delete or replace the old test:\n  you decide, and the fix goes to spec-full or clarify-full. Headless → the task is `blocked`\n  with both quoted.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/build-full/SKILL.md",
+    "old": "the commands when nothing in the repo shows them, a test or criterion that may be wrong (a\n  clash with an existing test included), a new library.",
+    "new": "the commands when nothing in the repo shows them, a new library."
+  },
+  {
+    "file": "skills/build-full/SKILL.md",
+    "old": " test-author reports a **clash** (the criterion contradicts a test\n   already in the repo) or implementer `ESCALATED` → the ladder's step 4: ask you; headless →\n   `blocked` with the reason.",
+    "new": ""
+  },
+  {
+    "file": "skills/build-full/SKILL.md",
+    "old": ", and no test already in the repo was edited or deleted.",
+    "new": "."
+  },
+  {
+    "file": "skills/build-full/references/cycle.md",
+    "old": "In order, never skipping to a weaker test:",
+    "new": "In order:"
+  },
+  {
+    "file": "skills/build-full/references/cycle.md",
+    "old": "| **clash** | the criterion contradicts a test already in the repo: both can't pass | the ladder's step 4; the old test stays as it is |\n",
+    "new": ""
+  },
+  {
+    "file": "skills/build-full/references/cycle.md",
+    "old": "4. **Ask you** when the code looks right and the test, or the criterion behind it, looks wrong,\n   or the criterion contradicts a test already in the repo: show the failing line, the criterion\n   and why they clash. A wrong criterion is fixed in spec-full or clarify-full, never by\n   loosening, editing or deleting a test, old or new. Headless → `blocked` with that reason.\n5. **Roll back**",
+    "new": "4. **Roll back**"
+  },
+  {
+    "file": "agents/implementer.md",
+    "old": " Never weakens or edits the test\n  to get a pass.",
+    "new": ""
+  },
+  {
+    "file": "agents/implementer.md",
+    "old": "- **Never touch a test to get green,** the new one or any already in the repo. The code looks\n  right and a test or its criterion looks wrong, or the new code turns an existing test red\n  because the criterion contradicts it → stop with `Status: ESCALATED`, quoting the failing line,\n  the criterion and the clash. A wrong criterion is the user's call.\n",
+    "new": ""
+  },
+  {
+    "file": "agents/test-author.md",
+    "old": "- **Tests already in the repo aren't yours to change.** Never edit, delete or loosen one. A\n  criterion that contradicts one (both can't pass) → write nothing around it: hand over\n  `Classification: clash`, quoting the existing test (`file:line`, its assertion) and the\n  criterion. Which one is wrong is the user's call.\n",
+    "new": ""
+  },
+  {
+    "file": "agents/test-author.md",
+    "old": "   - **clash:** the criterion contradicts a test already in the repo. Leave that test as it is\n     and hand over (see Rules).\n",
+    "new": ""
+  },
+  {
+    "file": "agents/test-author.md",
+    "old": "`NON-red`, `clash`, exactly these\n  strings), then the quoted failing line, or for a clash the existing test and the criterion.",
+    "new": "`NON-red`, exactly these\n  strings), then the quoted failing line."
+  }
+]

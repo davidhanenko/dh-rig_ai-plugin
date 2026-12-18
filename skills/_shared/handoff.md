@@ -56,6 +56,9 @@ content; the shape and the next commands live here.
 - **Called by another skill:** no block; one line, and control goes back to the caller.
 - **The end** (ship-full): Run next is **Done**: the PR link or command, and the merge is
   yours. No `/clear`.
+- **Stopped for a missing input** (a skill's `stop with "…"` line): no block. That line, word for
+  word with the real slug, is the reply's first line; at most a few lines after it say what was
+  looked at.
 
 ## Each skill's handoff
 

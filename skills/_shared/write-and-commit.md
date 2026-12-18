@@ -1,8 +1,9 @@
 # Writing and committing
 
 When a skill's documents land on disk, which commits it makes and how. Read by every skill that
-writes a file, at its write step and its commit step. What a skill does in Plan Mode, headless or
-outside a git repo is in its own Rules; this file covers everything else.
+writes a file, at its write step and its commit step. What a skill does in Plan Mode, headless
+([what counts](./ask-style.md#headless)) or outside a git repo is in its own Rules; this file
+covers everything else.
 
 **Contents:** [Dates](#dates) · [Writing](#writing) · [Who commits what](#who-commits-what) ·
 [Messages](#messages) · [How to commit](#how-to-commit) ·
@@ -49,22 +50,31 @@ stay on disk for you to look at, and the handoff says why.
 
 ## Messages
 
-English, conventional, the scope being the feature's slug:
+English, conventional. **`<scope>` is the repo's own:**
 
-- **A feature's document:** `docs(<slug>): <file>`, e.g. `docs(checkout-v2): spec.md`,
-  `docs(checkout-v2): migrations`.
-- **A roadmap status:** `docs(<slug>): roadmap.md <status>` (`spec'd`, `building`, `in review`,
-  `shipped`).
+- CLAUDE.md has a Commit scopes section (the one commit reads) → the listed scope that fits the
+  change best, and a feature document's subject names the slug right after the colon, so the
+  feature's commits stay easy to find: `docs(orders): checkout-v2 spec.md`.
+- No such section → the slug is the scope, not repeated after the colon:
+  `docs(checkout-v2): spec.md`. No slug either (a fix with no spec) → no scope.
+
+The subjects:
+
+- **A feature's document:** `docs(<scope>): <slug> <file>`, e.g.
+  `docs(orders): checkout-v2 spec.md`, `docs(orders): checkout-v2 migrations`.
+- **A roadmap status:** `docs(<scope>): <slug> roadmap.md <status>` (`spec'd`, `building`,
+  `in review`, `shipped`).
 - **A project document:** no scope: `docs: architecture.md`, `docs: CONTEXT.md`,
   `docs: ADR-0004 <title>`.
-- **Code:** its own type (`feat`, `fix`, `refactor`, `test`), per build-full and fix-aid.
+- **Code:** its own type (`feat`, `fix`, `refactor`, `test`) and the same `<scope>`, per
+  build-full and fix-aid: `feat(orders): <task title>`. Its `Task:` line ties it to the feature.
 
 ## How to commit
 
 ```bash
 git status --porcelain -- <paths>      # empty → nothing changed: skip this commit
 git add -- <paths>
-git commit -m "docs(<slug>): <file>" -- <paths>
+git commit -m "docs(<scope>): <slug> <file>" -- <paths>
 ```
 
 - `-- <paths>` commits only those paths; anything else you've staged stays staged and out.

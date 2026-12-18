@@ -1,0 +1,32 @@
+[
+  {
+    "file": "skills/ship-full/SKILL.md",
+    "old": "Goes on only after a confirmed PASS from\n  review-full",
+    "new": "Goes on only after a PASS from\n  review-full"
+  },
+  {
+    "file": "skills/ship-full/SKILL.md",
+    "old": "- **Only after a confirmed review.** The newest review record says PASS, its rulings were\n  confirmed by you, and no code",
+    "new": "- **Only after a passing review.** The newest review record says PASS, and no code"
+  },
+  {
+    "file": "skills/ship-full/SKILL.md",
+    "old": "the newest record's frontmatter (`verdict`, `rulings`,\n  `reviewed_to`)",
+    "new": "the newest record's frontmatter (`verdict`,\n  `reviewed_to`)"
+  },
+  {
+    "file": "skills/ship-full/SKILL.md",
+    "old": "has `verdict: PASS` and `rulings: confirmed`. Then",
+    "new": "has `verdict: PASS`. Then"
+  },
+  {
+    "file": "skills/ship-full/SKILL.md",
+    "old": " `rulings: suggested` → stop:\n   rerun review-full with you there to confirm the rulings.",
+    "new": ""
+  },
+  {
+    "file": "skills/ship-full/SKILL.md",
+    "old": "the newest record is a confirmed PASS, and no code",
+    "new": "the newest record is a PASS, and no code"
+  }
+]

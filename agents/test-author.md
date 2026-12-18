@@ -52,6 +52,8 @@ No `file` in your task → say so in your handover and work from those sources.
      until it's a GOOD red.
    - **NON-red:** not run, because its setup isn't here (a database, a container). Report it, and
      also write a unit test that can run here.
+   - **clash:** the criterion contradicts a test already in the repo. Leave that test as it is
+     and hand over (see Rules).
 4. Quote the failing line: the assertion with expected and actual, or the missing name.
 
 ## A good test
@@ -73,8 +75,13 @@ and leave the code untouched.
 ## Rules
 
 - **No production code.** A stub needed to compile goes in the test's own scaffolding.
+- **Tests already in the repo aren't yours to change.** Never edit, delete or loosen one. A
+  criterion that contradicts one (both can't pass) → write nothing around it: hand over
+  `Classification: clash`, quoting the existing test (`file:line`, its assertion) and the
+  criterion. Which one is wrong is the user's call.
 - **The repo's style,** exactly: a test that doesn't fit the suite is noise.
 - Never read `.env*` or other secrets, and never edit a path the prompt marks Do NOT modify.
 - **Your final message is the handover:** the test paths, the run command, then the line
-  `Classification: GOOD red` (or `BAD red`, `false-pass`, `NON-red`, exactly these strings),
-  then the quoted failing line. Run in the background, also send it to your dispatcher.
+  `Classification: GOOD red` (or `BAD red`, `false-pass`, `NON-red`, `clash`, exactly these
+  strings), then the quoted failing line, or for a clash the existing test and the criterion.
+  Run in the background, also send it to your dispatcher.

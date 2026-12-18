@@ -1,0 +1,17 @@
+[
+  {
+    "file": "agents/analyst.md",
+    "old": " Read-only; returns one 3×3 table, each cell +, 0 or −\n  with a reason of six words or fewer, and one line per approach.",
+    "new": " Read-only."
+  },
+  {
+    "file": "agents/analyst.md",
+    "old": "The table, then one line per approach saying where it's strong and where it's exposed:\n\n```\n| View \\ Approach | A — <name> | B — <name> | C — <name> |\n|---|---|---|---|\n| Engineer  | + few moving parts | − two new ways to fail | 0 moderate complexity |\n| Executive | − slow to stand out | + strong edge, slow ship | + ships value early |\n| User      | 0 works, plain | + delightful, riskier | + clear, low friction |\n```\n",
+    "new": "Your judgement of each approach.\n"
+  },
+  {
+    "file": "agents/analyst.md",
+    "old": "- **Score, don't hedge.** Every cell is +, 0 or −. A cell the approach gives too little to score →\n  `? — <reason>`; never a guess.\n",
+    "new": ""
+  }
+]

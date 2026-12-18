@@ -43,15 +43,19 @@ existing design; one hard-to-undo choice on its own goes to `adr-aid`.
   not asked. A choice with real alternatives is yours, never invented. Headless runs don't guess.
 - **Write as you go.** Each point lands in `sad.md` as soon as it's settled
   ([write-and-commit](../_shared/write-and-commit.md)). Commits come once, after the checks.
-- **Where it writes.** Plan Mode and headless: the design comes back in the conversation, with no
+- **Where it writes.** Plan Mode, or headless with a question your message doesn't answer
+  ([headless](../_shared/ask-style.md#headless)): the design comes back in the conversation, with no
   files and no commits. Outside a git repo: files are written, nothing is committed.
 
 ## Inputs
 
 - `<slug>`: the feature or the service. Not given → the one with a `spec.md` and no `sad.md`;
   several → ask which.
-- `docs/features/<slug>/spec.md`: required. Missing → stop with "No spec for `<slug>` yet: run
-  `/dh-rig:spec-full <slug>` first."
+- `docs/features/<slug>/spec.md`: required.
+  Missing → stop, and the reply's first line is this one, word for word:
+  ```
+  No spec for `<slug>` yet: run `/dh-rig:spec-full <slug>` first.
+  ```
 - Read when it's there:
   - `docs/architecture.md`: the stack, the modules, the conventions, the UI foundation, the
     constraints. Missing → one line suggesting `/dh-rig:init-proj`; step 2 scans instead;
@@ -69,8 +73,12 @@ existing design; one hard-to-undo choice on its own goes to `adr-aid`.
 1. **Read, check it's needed, set the depth.** Read the inputs. From the spec and the map, look
    for a new part, a new outside service or a hard-to-undo choice. None → one question: *Stop:
    it fits the existing design, run `/dh-rig:tasks-full <slug>`* (Recommended), or *Design it
-   anyway*. Headless → stop with that line. Then the depth: `--depth=`, else `interview_depth`,
-   else `medium`, said in one line with what it does on this run; you can change it at any point
+   anyway*. *Stop*, or headless → stop, and the reply's first line is this one, word for word:
+   ```
+   `<slug>` fits the existing design: run `/dh-rig:tasks-full <slug>`.
+   ```
+   Then the depth: `--depth=`, else `interview_depth`, else `medium`, said in one line with what
+   it does on this run; you can change it at any point
    ([interview-depth](../_shared/interview-depth.md)).
    - **easy:** choices that can be changed later get a default, listed with one veto question;
      a choice the ADR gate would fire on is asked as at medium.
@@ -126,7 +134,7 @@ existing design; one hard-to-undo choice on its own goes to `adr-aid`.
 
 8. **Check, commit, hand off.** Run **Done when** (fix and re-check at most twice). Pass → one
    commit per document, per write-and-commit: each ADR with its index row
-   (`docs: ADR-NNNN <title>`), then `docs(<slug>): sad.md`, then `docs: CONTEXT.md`.
+   (`docs: ADR-NNNN <title>`), then `docs(<scope>): <slug> sad.md`, then `docs: CONTEXT.md`.
    Fail → no commits, and the handoff names what failed. Then the
    [handoff](../_shared/handoff.md):
    - **What I did:** the depth, the surfaces and where they came from, whether the code was

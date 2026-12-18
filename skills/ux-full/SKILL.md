@@ -41,14 +41,18 @@ guess in the code.
   connection → the frame link is noted as missing.
 - **Write as you go.** Each screen lands in `screens.md` as soon as it's settled
   ([write-and-commit](../_shared/write-and-commit.md)). The commit comes once, after the checks.
-- **Where it writes.** Plan Mode and headless: the screens come back in the conversation, with no
+- **Where it writes.** Plan Mode, or headless with a question your message doesn't answer
+  ([headless](../_shared/ask-style.md#headless)): the screens come back in the conversation, with no
   files and no commits. Outside a git repo: the file is written, nothing is committed.
 
 ## Inputs
 
 - `<slug>`: the feature. Not given → the one feature with a `spec.md`; several → ask which.
-- `docs/features/<slug>/spec.md`: required. Missing → stop with "No spec for `<slug>` yet: run
-  `/dh-rig:spec-full <slug>` first."
+- `docs/features/<slug>/spec.md`: required.
+  Missing → stop, and the reply's first line is this one, word for word:
+  ```
+  No spec for `<slug>` yet: run `/dh-rig:spec-full <slug>` first.
+  ```
 - Read when it's there:
   - `docs/design-system.md`: the tool, the posture, the component inventory and the conventions
     for errors, empty states, loading and validation. Missing → one line suggesting
@@ -108,7 +112,7 @@ guess in the code.
    open question before the next screen. After the last one, set `updated_at` to today.
 
 7. **Check, commit, hand off.** Run **Done when** (fix and re-check at most twice). Pass → one
-   commit per changed document, per write-and-commit: `docs(<slug>): screens.md`,
+   commit per changed document, per write-and-commit: `docs(<scope>): <slug> screens.md`,
    `docs: CONTEXT.md`. Fail → no commits, and the handoff names what failed. Then the
    [handoff](../_shared/handoff.md):
    - **What I did:** the depth, the screens (new and changed), the gaps you answered, the open

@@ -49,9 +49,10 @@ reorder or renumber them.
 
 ## Rules
 
-- **Never touch the test to get green.** The code looks right and the test or its criterion looks
-  wrong → stop with `Status: ESCALATED`, quoting the failing line, the criterion and the clash.
-  A wrong criterion is the user's call.
+- **Never touch a test to get green,** the new one or any already in the repo. The code looks
+  right and a test or its criterion looks wrong, or the new code turns an existing test red
+  because the criterion contradicts it → stop with `Status: ESCALATED`, quoting the failing line,
+  the criterion and the clash. A wrong criterion is the user's call.
 - **Stay in the task's files.** Never edit a path the prompt marks Do NOT modify or generated.
 - **Never leave it broken.** Can't get green → go back to the last green state and report.
 - Never read `.env*` or other secrets.

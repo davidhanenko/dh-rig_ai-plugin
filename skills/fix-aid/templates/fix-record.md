@@ -8,8 +8,8 @@ recurrence_of: <none | _fixes/<date>-<short>.md>
 ---
 
 <!-- instruction: written in step 6 to docs/features/<slug>/_fixes/<YYYY-MM-DD>-<short>.md.
-With no spec, the sections below (without the frontmatter) are the fix commit's body. Delete
-every comment when done. -->
+With no spec, the sections below (without the frontmatter) are the fix commit's body, each under
+its own heading, `Spec change` included. Delete every comment when done. -->
 
 # Fix: <the bug in one line>
 

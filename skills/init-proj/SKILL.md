@@ -25,8 +25,9 @@ foundation.
 ## Rules
 
 - **Write nothing outside a repo, in Plan Mode, or headless.** Outside a git repo, stop and say why:
-  the map records the commit it reflects. In Plan Mode or headless, the scan still runs read-only
-  and the map comes back in the conversation, with no files and no commits.
+  the map records the commit it reflects. In Plan Mode, or headless with a question your message
+  doesn't answer ([headless](../_shared/ask-style.md#headless)), the scan still runs read-only and
+  the map comes back in the conversation, with no files and no commits.
 - **Scan once.** The map exists so later skills don't scan again. A stale map is refreshed where the
   code changed, not rebuilt.
 - **Cite it or leave it empty.** Every convention cites a `file:line` that exists. A key with no

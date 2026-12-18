@@ -49,7 +49,8 @@ model.
   migration.
 - **Ask only what can't be found out.** What the spec, the design document, the map or the code
   says is read, not asked. Headless runs don't guess.
-- **Where it writes.** Plan Mode and headless: the model and the migrations come back in the
+- **Where it writes.** Plan Mode, or headless with a question your message doesn't answer
+  ([headless](../_shared/ask-style.md#headless)): the model and the migrations come back in the
   conversation, with no files and no commits. Outside a git repo: files are written, nothing is
   committed.
 
@@ -58,7 +59,10 @@ model.
 - `<slug>`: the feature. Not given → the one with a `spec.md` and no `data-model.md`; several →
   ask which.
 - `docs/features/<slug>/spec.md`: required; its ACs name the data and its validation limits.
-  Missing → stop with "No spec for `<slug>` yet: run `/dh-rig:spec-full <slug>` first."
+  Missing → stop, and the reply's first line is this one, word for word:
+  ```
+  No spec for `<slug>` yet: run `/dh-rig:spec-full <slug>` first.
+  ```
 - Read when it's there:
   - `docs/features/<slug>/sad.md`: the parts that store data, the flow steps that read or write it
     with the key they find it by, and the shared rules. Missing → the spec and the existing schema
@@ -77,8 +81,12 @@ model.
 1. **Read, check it's needed.** Read the inputs. Look for data the feature adds or changes: a new
    entity, column, index or constraint in the spec's ACs, the design's parts or its flow steps.
    None → one question: *Stop: `<slug>` changes no stored data, run `/dh-rig:tasks-full <slug>`*
-   (Recommended), or *Model it anyway*. Headless → stop with that line. api-full works from the
-   existing schema when there's no model.
+   (Recommended), or *Model it anyway*. *Stop*, or headless → stop, and the reply's first line is
+   this one, word for word:
+   ```
+   `<slug>` changes no stored data: run `/dh-rig:tasks-full <slug>`.
+   ```
+   api-full works from the existing schema when there's no model.
 
 2. **Know the repo.** A map whose `reflects_commit` is HEAD, or whose changes since don't touch
    storage, gives the tool and the habits: no scan. Absent or stale → the
@@ -124,9 +132,9 @@ model.
    be rewritten, a live one gets a new migration.
 
 6. **Check, commit, hand off.** Run **Done when** (fix and re-check at most twice). Pass → two
-   commits per write-and-commit: `docs(<slug>): data-model.md`, then `docs(<slug>): migrations`
-   (every staged folder together). Fail → no commits, and the handoff names what failed. Then the
-   [handoff](../_shared/handoff.md):
+   commits per write-and-commit: `docs(<scope>): <slug> data-model.md`, then `docs(<scope>): <slug>
+   migrations` (every staged folder together). Fail → no commits, and the handoff names what failed.
+   Then the [handoff](../_shared/handoff.md):
    - **What I did:** the size used, the tool and the format, the tables added or changed, the
      migrations staged, the code-against-database findings, `self-check: N/9 pass`, the commit
      SHAs.

@@ -52,8 +52,11 @@ step is caught here or not at all.
 - `<slug>`: the feature. Not given → the one whose tasks are all `done` and that has no review
   record after its last commit; several → ask which.
 - `--all`: review every commit of the feature again, not only the new ones.
-- What was built: the feature's commits (step 1). Nothing built → stop with "Nothing built for
-  `<slug>` yet: run `/dh-rig:build-full <slug>` first."
+- What was built: the feature's commits (step 1). Nothing built → stop, and the reply's first
+  line is this one, word for word:
+  ```
+  Nothing built for `<slug>` yet: run `/dh-rig:build-full <slug>` first.
+  ```
 - `docs/features/<slug>/spec.md`: the user stories (§4) and the criteria (§5). Missing → the
   criteria in `plan.md` when it lists them; otherwise only the code check runs, said in the
   banner.
@@ -71,11 +74,13 @@ step is caught here or not at all.
 
 ## Steps
 
-1. **Find what to review.** The commits whose subject names `(<slug>)` or that carry a `Task:`
-   id from this feature's `tasks.json`. None → the commits since the branch left the default
+1. **Find what to review.** The commits whose subject names the slug, as its scope or right after
+   the colon ([write-and-commit](../_shared/write-and-commit.md#messages)), or that carry a
+   `Task:` id from this feature's `tasks.json`. None → the commits since the branch left the default
    branch, or a range you name. With `auto_commit: off`, the uncommitted changes in the tasks'
-   `files_hint` count too. A re-run starts after the last record's `reviewed_to` and adds each
-   earlier "fix now" finding; `--all` starts from the first commit. Print the banner:
+   `files_hint` count too. Still nothing built for this feature → stop with the Inputs line,
+   word for word. A re-run starts after the last record's `reviewed_to` and adds each earlier
+   "fix now" finding; `--all` starts from the first commit. Print the banner:
 
    ```
    review-full — <slug>
@@ -106,10 +111,10 @@ step is caught here or not at all.
 6. **Verdict and commits.** PASS when nothing is left to fix now and no spec change is waiting;
    otherwise CHANGES REQUESTED. Set it and `reviewed_to` in the record. Then, one commit per
    document ([write-and-commit](../_shared/write-and-commit.md)):
-   - `docs(<slug>): review-<date>.md`;
-   - `docs(<slug>): spec.md deferred findings`, only when something was deferred;
-   - `docs(<slug>): review fix tasks` (`tasks.json`, `tasks/tracker.md`, the `R` task files),
-     only when something is fixed now.
+   - `docs(<scope>): <slug> review-<date>.md`;
+   - `docs(<scope>): <slug> spec.md deferred findings`, only when something was deferred;
+   - `docs(<scope>): <slug> review fix tasks` (`tasks.json`, `tasks/tracker.md`, the `R` task
+     files), only when something is fixed now.
 
 7. **Check and hand off.** Run **Done when** on the files on disk, then the
    [handoff](../_shared/handoff.md):

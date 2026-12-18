@@ -86,7 +86,7 @@ Generated with [Claude Code](https://claude.com/claude-code)
 
 ### Step 6: Create the PR
 
-1. Roadmap: if `docs/roadmap.md` has a step for this feature (found per roadmap-proj's [Sync hooks](../roadmap-proj/SKILL.md#sync-hooks)), set its Status to `in review` and commit only that file on this branch: `docs(<slug>): roadmap.md in review`
+1. Roadmap: if `docs/roadmap.md` has a step for this feature (found per roadmap-proj's [Sync hooks](../roadmap-proj/SKILL.md#sync-hooks)), set its Status to `in review` and commit only that file on this branch: `docs(<scope>): <slug> roadmap.md in review`
 2. Push branch if not already pushed: `git push -u origin <branch>`
 3. Create PR: `gh pr create --title "<title>" --body "<body>"`
    - Title: under 70 characters, describes the change

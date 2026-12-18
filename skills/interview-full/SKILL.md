@@ -121,8 +121,8 @@ which idea is meant.
    unconfirmed.
 
 7. **Check, commit, hand off.** Finish the sections not yet on disk and run **Done when** (fix and
-   re-check at most twice). Pass → one commit, `docs(<slug>): idea-brief.md`, holding only the
-   brief, per write-and-commit. Fail → no commit, and say what failed. Then the
+   re-check at most twice). Pass → one commit, `docs(<scope>): <slug> idea-brief.md`, holding only
+   the brief, per write-and-commit. Fail → no commit, and say what failed. Then the
    [handoff](../_shared/handoff.md), one line each:
    - **What I did:** the brief path, the outcome, the weakest assumption, the commit SHA,
      `self-check: 5/5 pass` (or the failing items).

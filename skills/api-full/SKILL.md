@@ -49,16 +49,19 @@ as a question instead of a guess. tasks-full, build-full, review-full and ship-f
 - **The sources aren't edited here.** A gap upstream becomes an open point for the skill that owns
   it: a missing AC → spec-full, a missing failure step → design-full, a missing column →
   data-model-full.
-- **Where it writes.** Plan Mode and headless: the contract comes back in the conversation, with no
-  files and no commits. Outside a git repo: files are written, nothing is committed.
+- **Where it writes.** Plan Mode, or headless with a question your message doesn't answer
+  ([headless](../_shared/ask-style.md#headless)): the contract comes back in the conversation, with
+  no files and no commits. Outside a git repo: files are written, nothing is committed.
 
 ## Inputs
 
 - `<slug>`: the feature. Not given → the one with a `spec.md` and no `contracts/`; several → ask
   which.
 - `docs/features/<slug>/spec.md`: required; its user stories give the operations, its ACs the
-  outcomes and the limits. Missing → stop with "No spec for `<slug>` yet: run
-  `/dh-rig:spec-full <slug>` first."
+  outcomes and the limits. Missing → stop, and the reply's first line is this one, word for word:
+  ```
+  No spec for `<slug>` yet: run `/dh-rig:spec-full <slug>` first.
+  ```
 - `docs/features/<slug>/data-model.md` and its staged `migrations/`: the fields and their
   constraints. Missing → see step 1.
 - Read when it's there:
@@ -82,11 +85,17 @@ as a question instead of a guess. tasks-full, build-full, review-full and ship-f
 1. **Read, check it's needed.** Read the inputs. Then:
    - **No server surface**: pure internal logic, or a UI that only calls operations that exist
      already. One question: *Stop: `<slug>` adds or changes no operation, run
-     `/dh-rig:tasks-full <slug>`* (Recommended), or *Write it anyway*. Headless → stop with that
-     line.
+     `/dh-rig:tasks-full <slug>`* (Recommended), or *Write it anyway*. *Stop*, or headless → stop,
+     and the reply's first line is this one, word for word:
+     ```
+     `<slug>` adds or changes no operation: run `/dh-rig:tasks-full <slug>`.
+     ```
    - **No `data-model.md`, and the feature changes stored data** (a new entity, column or
-     constraint in the ACs or the design, or a staged `migrations/` folder) → stop with "`<slug>`
-     changes stored data: run `/dh-rig:data-model-full <slug>` first."
+     constraint in the ACs or the design, or a staged `migrations/` folder) → stop, and the
+     reply's first line is this one, word for word:
+     ```
+     `<slug>` changes stored data: run `/dh-rig:data-model-full <slug>` first.
+     ```
    - **No `data-model.md`, no stored-data change** → the fields come from the existing schema:
      the model file when the repo's tool generates from one (`prisma/schema.prisma`, `models.py`,
      a Drizzle schema), else the live migrations. The handoff says so.
@@ -139,9 +148,9 @@ as a question instead of a guess. tasks-full, build-full, review-full and ship-f
    re-run updates the files in place: it keeps what's settled, works only on what the spec, the
    design or the model changed since, and shows what changed in the review. When the repo
    already lints its contracts (e.g. Spectral for OpenAPI), run it. Run **Done when** (fix and
-   re-check at most twice). Pass → one commit per document: `docs(<slug>): api contract`, then
-   `docs(<slug>): events.md` when there is one. Fail → no commits, and the handoff names what
-   failed. Then the [handoff](../_shared/handoff.md):
+   re-check at most twice). Pass → one commit per document: `docs(<scope>): <slug> api contract`,
+   then `docs(<scope>): <slug> events.md` when there is one. Fail → no commits, and the handoff
+   names what failed. Then the [handoff](../_shared/handoff.md):
    - **What I did:** the size used, the form and why, where the fields came from (the model or
      the existing schema), the operations and events, the habits copied, `self-check: N/8 pass`,
      the commit SHAs.

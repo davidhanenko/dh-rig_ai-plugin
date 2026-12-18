@@ -22,9 +22,10 @@ or plan-feature. You decided the foundation in init-proj; this skill only builds
 
 ## Rules
 
-- **Write nothing outside a repo, in Plan Mode, or headless.** Outside a git repo, stop and say
-  why. In Plan Mode or headless, list the files each task would create and the smoke test it would
-  run, and write nothing.
+- **Write nothing outside a repo, in Plan Mode, or headless.** Outside a git repo, stop and say why.
+  In Plan Mode, or headless with a question your message doesn't answer
+  ([headless](../_shared/ask-style.md#headless)), list the files each task would create and the
+  smoke test it would run, and write nothing.
 - **Build what was decided, never decide.** The map and its ADRs are the only source of the stack,
   the structure and the conventions. When the map leaves something the tasks need open, stop, name
   it, and point to init-proj. Don't fill it in here.

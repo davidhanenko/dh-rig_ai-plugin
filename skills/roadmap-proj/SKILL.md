@@ -24,8 +24,9 @@ or one feature: a small request gets a short roadmap, never a refusal and never 
 
 ## Rules
 
-- **Write nothing in Plan Mode, headless, or outside a repo.** The roadmap comes back in the
-  conversation, with no files and no commits.
+- **Write nothing in Plan Mode, headless, or outside a repo.** Headless means a question your
+  message doesn't answer ([headless](../_shared/ask-style.md#headless)). The roadmap comes back in
+  the conversation, with no files and no commits.
 - **No source, no step.** Every step cites the section of the brief or PRD it comes from, and the
   cite has to resolve. Scope the source doesn't support isn't added.
 - **One destination sentence:** what is true once the last step ships. It's written before the

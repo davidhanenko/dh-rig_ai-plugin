@@ -55,6 +55,7 @@ spec flow leaves in two places only:
   both flows ([roadmap-proj's Sync hooks](../roadmap-proj/SKILL.md)):
   - `spec'd`: spec-full;
   - `building`: build-full or execute, at the start, committed as
-    `docs(<slug>): roadmap.md building`;
-  - `in review`: ship-full or pr, committed before the PR as `docs(<slug>): roadmap.md in review`;
+    `docs(<scope>): <slug> roadmap.md building`;
+  - `in review`: ship-full or pr, committed before the PR as `docs(<scope>): <slug> roadmap.md in
+    review`;
   - `shipped`: roadmap-proj, when it refreshes and finds the PR merged.

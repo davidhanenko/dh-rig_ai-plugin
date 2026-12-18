@@ -35,8 +35,10 @@ the answers; the skill drafts, checks and asks only what it can't find out.
 - **Write as you go.** Each section lands in `spec.md` as soon as it's settled
   ([write-and-commit](../_shared/write-and-commit.md)). Commits come once, after the checks pass.
 - **Where it writes.** Plan Mode: the spec comes back in the conversation, with no files and no
-  commits. Headless: stop before the first question only you can answer, and say what it is.
-  Outside a git repo: files are written, nothing is committed.
+  commits. Headless ([what counts](../_shared/ask-style.md#headless)): stop before the first
+  question only you can answer, and say what it is; with no `docs/architecture.md`, the stop also
+  repeats the `/dh-rig:init-proj` line. Outside a git repo: files are written, nothing is
+  committed.
 
 ## Inputs
 
@@ -122,9 +124,9 @@ the answers; the skill drafts, checks and asks only what it can't find out.
    skip.
 
 9. **Check, commit, hand off.** Run **Done when** (fix and re-check at most twice). Pass → one
-   commit per changed document, per write-and-commit: `docs(<slug>): spec.md`,
-   `docs(<slug>): .size`, `docs: CONTEXT.md`, `docs(<slug>): roadmap.md spec'd`. Fail → no commits,
-   and the handoff names what failed. Then the [handoff](../_shared/handoff.md):
+   commit per changed document, per write-and-commit: `docs(<scope>): <slug> spec.md`,
+   `docs(<scope>): <slug> .size`, `docs: CONTEXT.md`, `docs(<scope>): <slug> roadmap.md spec'd`.
+   Fail → no commits, and the handoff names what failed. Then the [handoff](../_shared/handoff.md):
    - **What I did:** the spec, the depth, the size and where it came from, the agents that ran, the
      glossary terms added, `self-check: N/9 pass`, the commit SHAs.
    - **Review:** `spec.md`, `.size`, plus `CONTEXT.md` and `docs/roadmap.md` when they changed.
@@ -133,7 +135,8 @@ the answers; the skill drafts, checks and asks only what it can't find out.
      `clarify-full` (§8 open questions or a vague AC), `ux-full` (complex UX), `design-full` (a new
      module or integration, or a decision that's hard to undo), `data-model-full` (a schema change),
      `api-full` (a contract change), `tests-full` (L/XL), `roadmap-proj` (XL that splits into
-     several features). L/XL → the long path in one line.
+     several features). L/XL → the long path in one line. No `docs/architecture.md` → also
+     `/dh-rig:init-proj`, which writes the map the next skills read.
 
 ## Done when
 

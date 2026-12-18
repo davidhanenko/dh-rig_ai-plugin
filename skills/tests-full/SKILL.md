@@ -48,7 +48,8 @@ it; the test-author agent and review-full read the plan.
   steps are read, not asked. A gap upstream becomes an open point for the skill that owns it:
   a missing AC → spec-full, a missing failure step → design-full, a missing error code →
   api-full.
-- **Where it writes.** Plan Mode and headless: the plan comes back in the conversation, with no
+- **Where it writes.** Plan Mode, or headless with a question your message doesn't answer
+  ([headless](../_shared/ask-style.md#headless)): the plan comes back in the conversation, with no
   files and no commits. Outside a git repo: the file is written, nothing is committed.
 
 ## Inputs
@@ -56,8 +57,11 @@ it; the test-author agent and review-full read the plan.
 - `<slug>`: the feature. Not given → the one with a `spec.md` and no `test-plan.md`; several →
   ask which.
 - `docs/features/<slug>/spec.md`: required. Its user stories (§4) give the flows, its ACs (§5)
-  the criteria, its NFRs (§6) the load targets. Missing → stop with "No spec for `<slug>` yet:
-  run `/dh-rig:spec-full <slug>` first."
+  the criteria, its NFRs (§6) the load targets.
+  Missing → stop, and the reply's first line is this one, word for word:
+  ```
+  No spec for `<slug>` yet: run `/dh-rig:spec-full <slug>` first.
+  ```
 - Read when it's there:
   - `docs/features/<slug>/contracts/` (`openapi.yaml` or `api.md`, and `events.md`): the error
     codes, the fields and their limits, the shapes a contract test checks;
@@ -125,8 +129,8 @@ it; the test-author agent and review-full read the plan.
    load section and the open points, and set `updated_at` to today.
 
 7. **Check, commit, hand off.** Run **Done when** (fix and re-check at most twice). Pass → one
-   commit: `docs(<slug>): test plan`. Fail → no commit, and the handoff names what failed. Then
-   the [handoff](../_shared/handoff.md):
+   commit: `docs(<scope>): <slug> test plan`. Fail → no commit, and the handoff names what failed.
+   Then the [handoff](../_shared/handoff.md):
    - **What I did:** the depth and size used, where the setup came from (the map or the scan),
      the number of cases by kind, what you added and left out, the open points,
      `self-check: N/8 pass`, the commit SHA.

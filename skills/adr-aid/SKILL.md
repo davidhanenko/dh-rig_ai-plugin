@@ -38,7 +38,8 @@ skill is for everything else.
   old one `Superseded by NNNN`. Only a Proposed record is edited in place.
 - **Ask only what can't be found out.** What the conversation, the code, the diff or the design
   document says is read, not asked.
-- **Where it writes.** Plan Mode and headless: the draft comes back in the conversation, with no
+- **Where it writes.** Plan Mode, or headless with a question your message doesn't answer
+  ([headless](../_shared/ask-style.md#headless)): the draft comes back in the conversation, with no
   files and no commits. Outside a git repo: files are written, nothing is committed.
 
 ## Inputs
@@ -101,7 +102,7 @@ skill is for everything else.
    per [write-and-commit](../_shared/write-and-commit.md), one commit per document:
    - the record with its index row: `docs: ADR-NNNN <title>`;
    - a record it replaced: `docs: ADR-NNNN superseded`;
-   - the design document: `docs(<slug>): sad.md`.
+   - the design document: `docs(<scope>): <slug> sad.md`.
 
    Fail → no commits, and the output names what failed. Then:
    - **called by another skill** ("Record now"): one line with the file, the status and the

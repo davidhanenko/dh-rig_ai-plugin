@@ -32,6 +32,7 @@ Before writing any code, run these checks. If any fail, STOP and report. The tes
 1. **Clean git state**: `git status --short` — warn if there are uncommitted changes (proceed only if user confirms)
 2. **Baseline tests pass**: the project's test command — if tests fail before we start, STOP. Do not implement on a broken baseline.
 3. **Plan file exists and has tasks**: Read the plan, confirm it has ordered tasks with validation commands.
+4. **Every validation command can run**: each part of each task's validation command (`npm test && npm run lint` has two) is a script or tool the repo already has, or one an earlier task of the plan adds. A part that isn't → STOP before any code, with the BLOCKED block below for that task (`Attempts: 0`, the missing script or tool as the Error).
 
 ### Guide Pre-flight (only if the plan touches files that a guide in CLAUDE.md covers)
 
@@ -41,19 +42,19 @@ Run these additional checks:
 
 ## Implementation
 
-Before the first task: if `docs/roadmap.md` has a step for this feature (found per roadmap-proj's [Sync hooks](../roadmap-proj/SKILL.md#sync-hooks)), set its Status to `building` and commit only that file: `docs(<slug>): roadmap.md building`.
+Before the first task: if `docs/roadmap.md` has a step for this feature (found per roadmap-proj's [Sync hooks](../roadmap-proj/SKILL.md#sync-hooks)), set its Status to `building` and commit only that file: `docs(<scope>): <slug> roadmap.md building`.
 
 For each task in the plan, in order:
 
 1. **Announce**: Print `## Task N: <title>` before starting
 2. **Implement**: Make the code changes described in the task
-3. **Validate**: Run the task's validation command
+3. **Validate**: Run the task's validation command exactly as the plan writes it, every part of it. It passes only when the whole command succeeds. A part that can't run (a missing script, a tool that isn't installed) is a failure like any other: never drop, trim or swap a part of the command, even with a note in the summary.
 4. **Report**: Print pass/fail result
 
 ### On Task Failure
 
 - Read the error output carefully
-- Attempt a fix (max 2 attempts per task)
+- Attempt a fix (max 2 attempts per task), inside the plan's changes: never by editing the validation command, or by adding a script, tool or config the plan doesn't name
 - If still failing after 2 attempts, STOP and print:
   ```
   BLOCKED on Task N: <title>
@@ -113,4 +114,5 @@ Next: Run /dh-rig:commit to create a conventional commit, or /dh-rig:pr to open 
 - If the plan says "follow X pattern" or "mirrors Y component", read the referenced code and confirm with the user which specific behaviors to replicate BEFORE writing code
 - If the plan is missing critical detail for a task, ask the user before guessing
 - Always validate after each task — do not batch implementations without checking
+- A validation command runs as the plan writes it; only the plan's author changes it, so one that can't run ends in BLOCKED
 - Use `qmd embed` after all changes are complete to update search vectors (only in `--full` mode, and only if qmd is installed)

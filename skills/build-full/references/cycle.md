@@ -11,7 +11,8 @@ task file first: before anything is written, know which result the test will che
 
 ## RED: the failing test, by test-author
 
-Dispatch `dh-rig:test-author` (model per
+Always dispatched, however small the task: this skill never writes the test itself. Dispatch
+`dh-rig:test-author` (model per
 [agent-roster](../../_shared/agent-roster.md#override-precedence-highest-wins)) with the task's
 `id`, `title`, `acs`, `dod`, `files_hint`, `file` and the commands. It writes a test for each
 criterion and for each case the task file quotes, at the kind the case names, where the repo
@@ -23,6 +24,7 @@ keeps tests of that kind; runs them; and classifies the first run, in its handov
 | **BAD red** | the test won't compile or import, or calls a wrong name | fix the test, run again |
 | **false-pass** | green before any code | the test checks nothing real: make it stricter |
 | **NON-red** | not run: its setup isn't available | neither; `require_integration` decides |
+| **clash** | the criterion contradicts a test already in the repo: both can't pass | the ladder's step 4; the old test stays as it is |
 
 Its handover quotes the failing line (the assertion with expected and actual, or the missing
 name). No quote → no GREEN. A task whose only test can't run here also gets a unit test that can,
@@ -30,7 +32,8 @@ and the integration test runs where its setup is (CI).
 
 ## GREEN, REFACTOR and GATE, by implementer
 
-Dispatch `dh-rig:implementer` with the same task and the red handover. It:
+Always dispatched, after a GOOD red: this skill never writes the code itself. Dispatch
+`dh-rig:implementer` with the same task and the red handover. It:
 
 1. writes the least code that turns the quoted line green, inside `files_hint` only;
 2. tidies while green, undoing any tidy-up that turns red;
@@ -49,9 +52,10 @@ In order, never skipping to a weaker test:
 2. **A stronger model** for the implementer on this task, or more effort on the same one.
 3. **Split the task** when it turns out to hold two things: two tasks with a dep between them,
    each with its own RED, written to `tasks.json` and `tracker.md`.
-4. **Ask you** when the code looks right and the test, or the criterion behind it, looks wrong:
-   show the failing line, the criterion and why they clash. A wrong criterion is fixed in
-   spec-full or clarify-full, never by loosening the test. Headless → `blocked` with that reason.
+4. **Ask you** when the code looks right and the test, or the criterion behind it, looks wrong,
+   or the criterion contradicts a test already in the repo: show the failing line, the criterion
+   and why they clash. A wrong criterion is fixed in spec-full or clarify-full, never by
+   loosening, editing or deleting a test, old or new. Headless → `blocked` with that reason.
 5. **Roll back** the task's changes to the last green commit.
 
 Still red → `blocked` / `<step> — <reason>`, then `stop_on_red`: `true` stops the run, with
@@ -64,7 +68,7 @@ With `auto_commit: per_task`, one commit per task, its own paths plus `tasks.jso
 `tasks/tracker.md`, via `git commit -- <paths>`:
 
 ```
-<type>(<slug>): <task title>
+<type>(<scope>): <task title>
 
 <one line: what and why>
 
@@ -108,6 +112,10 @@ Written at each step, not at the end, by this skill only (agents never touch it)
 | a task it depends on is blocked | `blocked` / `dep T<n> blocked` |
 
 `tdd: false` skips the RED and GREEN rows.
+
+A `blocked` status that gets committed, alone or with another task, carries no `Task:` or `AC:`
+trailer for the blocked task: those lines mark delivered work, and review-full traces a task's
+commits by them.
 
 **Resuming.** `done` is skipped; `in_progress` goes back to `todo` (never committed: say which,
 and whether its changes are still in the tree); `blocked` is asked: retry, or leave it and its

@@ -24,7 +24,7 @@ row() {
   rm -rf "$repo"
   local ok=yes
   [ "$rc" = "$want_rc" ] || ok=no
-  if [ -n "$want_out" ]; then printf '%s' "$out" | grep -qE "$want_out" || ok=no
+  if [ -n "$want_out" ]; then grep -qE "$want_out" <<<"$out" || ok=no
   elif [ -n "$out" ]; then ok=no; fi
   local label="$name: [$cmd] on $branch"
   if [ $ok = yes ] && [ -n "$is_known" ]; then echo "FIXED $label (was known to fail; drop the mark)"; fixed=$((fixed+1)); pass=$((pass+1))

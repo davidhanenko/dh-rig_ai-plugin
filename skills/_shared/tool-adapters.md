@@ -8,13 +8,14 @@ tools' docs on 11/30/2026.
 
 - **Claude Code:** the plugin, or `.claude/skills/` and `.claude/agents/` in the project.
 - **Cursor:** reads `.claude/skills/` as it is ([its docs](https://cursor.com/docs/skills)), so
-  nothing is copied. It's reported to read `.claude/agents/` too; not confirmed in its docs.
+  nothing is copied. Its agents go in `.cursor/agents/`: `python3 scripts/adapt-agents.py cursor
+  <project>` writes them there as `dh-rig-<name>`.
 - **Codex:** reads skills only from `.agents/skills/` (project) or `~/.agents/skills/`
   ([its docs](https://developers.openai.com/codex/skills)), so the skill folders, `_shared/`
   included, are copied there. Its custom agents are TOML files in `.codex/agents/`
-  ([its docs](https://developers.openai.com/codex/subagents)); dh-rig's agents aren't converted
-  yet, so the fallback below applies. There's no install script yet: it comes when dh-rig moves to
-  its own repo.
+  ([its docs](https://developers.openai.com/codex/subagents)): `python3 scripts/adapt-agents.py
+  codex <project>` writes dh-rig's agents there as `dh-rig-<name>`. There's no install script for
+  the skills yet.
 
 ## The mapping
 
@@ -22,7 +23,7 @@ tools' docs on 11/30/2026.
 |---|---|---|---|
 | Run a skill | `/dh-rig:spec-full <slug>` | `$spec-full <slug>` | `/spec-full <slug>` |
 | Ask you (`AskUserQuestion`) | the tool | numbered options in plain text, then stop and wait for the answer | same as Codex |
-| Dispatch an agent | `dh-rig:<name>` | the built-in `explorer` (lookups) or `default` with the agent file's rules in the prompt; else inline | the agent by name if it's loaded; else inline |
+| Dispatch an agent | `dh-rig:<name>` | `dh-rig-<name>` when adapt-agents.py wrote it; else the built-in `explorer` (lookups) or `default` with the agent file's rules in the prompt; else inline | `dh-rig-<name>` when adapt-agents.py wrote it; else inline |
 | Parallel tasks in worktrees (build-full) | yes | one task at a time | one task at a time |
 | Fresh context before the next skill | `/clear` | `/new` | a new chat |
 | Agent `model` / `effort` | used | agents run on the session's model | same as Codex |

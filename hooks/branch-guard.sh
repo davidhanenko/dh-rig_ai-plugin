@@ -14,7 +14,7 @@ input=$(cat)
 cmd=$(printf '%s' "$input" | python3 -c "import sys, json; d = json.load(sys.stdin); print(d.get('tool_input', {}).get('command', ''))" 2>/dev/null || true)
 
 # Only inspect git commit invocations. Tolerate leading whitespace, env vars, and `git -C <path>`.
-if printf '%s' "$cmd" | grep -qE '(^|[;&|`(])[[:space:]]*git([[:space:]]+-[CcP][[:space:]]*[^[:space:]]+)*[[:space:]]+commit([[:space:]]|$)'; then
+if grep -qE '(^|[;&|`(])[[:space:]]*git([[:space:]]+-[CcP][[:space:]]*[^[:space:]]+)*[[:space:]]+commit([[:space:]]|$)' <<<"$cmd"; then
   root="${CLAUDE_PROJECT_DIR:-.}"
   branch=$(git -C "$root" branch --show-current 2>/dev/null || echo "")
   [ -n "$branch" ] || exit 0
@@ -50,7 +50,7 @@ PY
     off) exit 0 ;;
   esac
 
-  if printf '%s' "$protected" | grep -qF " $branch "; then
+  if grep -qF " $branch " <<<"$protected"; then
     if [ "$mode" = "suggest" ]; then
       msg="Committing on protected branch '$branch' (branch_guard: suggest). Suggest the user move this work to a feature branch (git checkout -b <name>)."
       python3 -c 'import json, sys; print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": sys.argv[1]}}))' "$msg"

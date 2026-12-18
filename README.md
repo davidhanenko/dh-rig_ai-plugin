@@ -119,7 +119,14 @@ it off.
 The skills are written to run there too, with fewer features: no hook, no parallel build, and
 agents on the session's model. Cursor reads skills from `.claude/skills/`; Codex reads them from
 `.agents/skills/`. There's no install script for either yet: copy the `skills/` folder, `_shared/`
-included. See [skills/_shared/tool-adapters.md](skills/_shared/tool-adapters.md).
+included. For the agents, run from this repo:
+
+```sh
+python3 scripts/adapt-agents.py codex  /path/to/project   # → .codex/agents/dh-rig-<name>.toml
+python3 scripts/adapt-agents.py cursor /path/to/project   # → .cursor/agents/dh-rig-<name>.md
+```
+
+See [skills/_shared/tool-adapters.md](skills/_shared/tool-adapters.md).
 
 ## Evals
 

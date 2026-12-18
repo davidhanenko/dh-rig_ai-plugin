@@ -1,0 +1,2 @@
+# The evals are test scaffolding (sample apps, scripts): keep them out of GitHub's language bar.
+evals/** linguist-vendored

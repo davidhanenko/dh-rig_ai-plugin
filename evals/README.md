@@ -38,7 +38,7 @@ A run that times out or hits the turn limit is `ERROR`: read it, don't count it.
 | `setup` | `fixture=`, `max_turns=`, `timeout=`; optional `branch=` (stage on this branch, no settings file), `git=no`, `tools=` (comma-separated extra allowed tools, e.g. `Bash(gh:*),WebFetch`) |
 | `prompt.txt` | exactly what is sent |
 | `checks.sh` | exact checks, one helper per line (below) |
-| `rubric.md` | lines the judge grades, each a concrete claim |
+| `rubric.md` | optional; lines the judge grades, each a concrete claim (none → no judge) |
 | `files/` | copied over the fixture before the baseline commit |
 | `after-stage.sh` | optional; runs in the workspace after the baseline commit, to add history |
 | `break.json` | the break-it edits: the skill text to delete so this scenario must fail |

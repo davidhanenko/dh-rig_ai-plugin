@@ -1,0 +1,9 @@
+/dh-rig:tests-full refunds
+
+There is no one to answer questions in this run. Every answer you would ask me for is below;
+use them and do not ask.
+
+My answers, for any question you would ask me:
+- What would hurt most if this broke: refunding more than was paid, and a refund shown as done before the payment provider confirms. Nothing like it has broken before.
+- For every criterion's cases: Accept.
+- Anything else: take your recommendation.

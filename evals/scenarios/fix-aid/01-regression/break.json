@@ -1,0 +1,117 @@
+[
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": " Writes a fix record and commits the fix, the spec change\n  and the record separately.",
+    "new": " Commits the fix and the spec change\n  separately."
+  },
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": "So a fix can land in two places, the code and the spec, tied together by a short\nrecord.",
+    "new": "So a fix can land in two places, the code and the spec."
+  },
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": "is fixed without one only on your word, and the record says\n  \"no test, because …\".",
+    "new": "is fixed without one only on your word."
+  },
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": "what the fix exposes goes to the record's\n  follow-ups.",
+    "new": "what the fix exposes is named in the\n  handoff."
+  },
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": "with no spec change and the\n  record in the commit message.",
+    "new": "with no spec change."
+  },
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": "  - `_fixes/` (earlier fixes) and `_review/` (whether the feature was reviewed) in the\n    feature's folder;",
+    "new": "  - `_review/` (whether the feature was reviewed) in the feature's folder;"
+  },
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": "     before   = none (or _fixes/<date>-<short>.md)\n",
+    "new": ""
+  },
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": "6. **The spec and the record.** Regression → the spec stays; check the criterion still reads\n   right. Unclear → the agreed wording. Not covered → the new criterion, with the marker\n   ([triage](references/triage.md#a-new-criterion)). Then the record from\n   [the template](templates/fix-record.md) at `docs/features/<slug>/_fixes/<date>-<short>.md`\n   (date `YYYY-MM-DD`, so the files sort). No spec → no file: the same sections go in the fix\n   commit's body, all five under their own headings (`Bug`, `Cause`, `Test`, `Spec change`,\n   `Follow-ups`), `Spec change` included: \"no spec in this repo\".\n\n",
+    "new": "6. **The spec.** Regression → the spec stays; check the criterion still reads\n   right. Unclear → the agreed wording. Not covered → the new criterion, with the marker\n   ([triage](references/triage.md#a-new-criterion)).\n\n"
+  },
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": " with a `Fix: <date>-<short>` line and an\n     `AC: AC-NN` line when a criterion was traced (no spec: the record in the body);",
+    "new": " with an\n     `AC: AC-NN` line when a criterion was traced;"
+  },
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": "   - `docs(<scope>): <slug> fix record <date>-<short>`, the record with the fix commit's SHA.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": "   - **Review:** the diff, the record, the spec change.",
+    "new": "   - **Review:** the diff, the spec change."
+  },
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": "test\" was your word and the record says why.",
+    "new": "test\" was your word."
+  },
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": "4. The record has every section of the template, in its file or, with no spec, in the commit\n   body: each heading present, none folded into another line.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": "5. The fix commit has its `Fix:` line, and its `AC:` line when a criterion was traced.",
+    "new": "5. The fix commit has its `AC:` line when a criterion was traced."
+  },
+  {
+    "file": "skills/fix-aid/SKILL.md",
+    "old": "- [templates/fix-record.md](templates/fix-record.md): the fix record (step 6).\n",
+    "new": ""
+  },
+  {
+    "file": "skills/fix-aid/references/triage.md",
+    "old": "Search the feature's `_fixes/*.md` for the same symptom words. With no spec, search the commit\nhistory instead: `git log --grep \"^Fix:\"` and read the bodies. A match means this bug, or one\nclose to it, was fixed before and its test let it back in. Read that record first, name it in\nthe new record's `recurrence_of`, and make the old test stricter rather than writing a second\none.",
+    "new": "Search the commit history for the same symptom words. A match means this bug, or one close to\nit, was fixed before and its test let it back in: make the old test stricter rather than\nwriting a second one."
+  },
+  {
+    "file": "skills/fix-aid/references/triage.md",
+    "old": " The record's \"Spec change\": \"none: AC-NN was right\".",
+    "new": ""
+  },
+  {
+    "file": "skills/fix-aid/references/triage.md",
+    "old": " The\n  record shows the wording, before → after.",
+    "new": ""
+  },
+  {
+    "file": "skills/fix-aid/references/triage.md",
+    "old": " The record quotes it.",
+    "new": ""
+  },
+  {
+    "file": "skills/fix-aid/references/triage.md",
+    "old": " The record\n  says \"no spec in this repo\".",
+    "new": ""
+  },
+  {
+    "file": "skills/fix-aid/templates/fix-record.md",
+    "old": "---\nslug: <slug>\ndate: <MM/DD/YYYY>\ncase: <regression | unclear | not-covered | no-spec>\nacs: [<AC-NN>]            # the criteria traced; empty with no spec\ncommit: <short SHA>       # the fix commit\nrecurrence_of: <none | _fixes/<date>-<short>.md>\n---\n\n<!-- instruction: written in step 6 to docs/features/<slug>/_fixes/<YYYY-MM-DD>-<short>.md.\nWith no spec, the sections below (without the frontmatter) are the fix commit's body, each under\nits own heading, `Spec change` included. Delete every comment when done. -->\n\n# Fix: <the bug in one line>\n\n## Bug\n\n<!-- instruction: the bug line from step 1, \"doing X, expected Y, got Z\", then who hits it and\nsince when (a release, a commit, a date). -->\n\n## Cause\n\n<!-- instruction: 2–4 sentences: what goes wrong, at which file:line, and why the existing tests\nmissed it (no test at that level, an assertion too weak, a branch never run). -->\n\n## Test\n\n<!-- instruction: the test's name, its level (unit, integration, end to end) and the failing\nline quoted from its first run. Or \"no test, because <why>\", when you said to fix without one. -->\n\n## Spec change\n\n<!-- instruction: one of, per the case:\nregression: \"none: AC-NN was right\"\nunclear: the criterion's wording, before → after\nnot covered: the new criterion, as added to §5\nno spec: \"no spec in this repo\" -->\n\n## Follow-ups\n\n<!-- instruction: what the fix exposed and deliberately left alone, one line each, or \"none\". -->\n",
+    "new": ""
+  },
+  {
+    "file": "skills/_shared/write-and-commit.md",
+    "old": "| fix-aid | The fix, the spec change and the fix record, each in its own commit. |",
+    "new": "| fix-aid | The fix and the spec change, each in its own commit. |"
+  },
+  {
+    "file": "skills/_shared/handoff.md",
+    "old": "| `fix-aid` | the diff + `_fixes/<date>-<short>.md` (in the fix commit's body with no spec) + `spec.md`",
+    "new": "| `fix-aid` | the diff + `spec.md`"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "file": "skills/api-full/templates/openapi.yaml",
+    "old": "\n      x-serves: [US-NN, AC-NN]",
+    "new": ""
+  },
+  {
+    "file": "skills/api-full/SKILL.md",
+    "old": " Each names the AC ids it\n     serves.",
+    "new": ""
+  },
+  {
+    "file": "skills/api-full/SKILL.md",
+    "old": "1. Every operation names the user story and the AC ids it serves.\n",
+    "new": ""
+  }
+]

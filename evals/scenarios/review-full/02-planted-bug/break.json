@@ -1,0 +1,27 @@
+[
+  {
+    "file": "skills/review-full/SKILL.md",
+    "old": " Headless: the record is written with the suggested rulings, marked as not\n  confirmed; no fix tasks and no spec rows, since those wait for your OK.",
+    "new": ""
+  },
+  {
+    "file": "skills/review-full/SKILL.md",
+    "old": " Headless → rerun with you there\n     to confirm the rulings.",
+    "new": ""
+  },
+  {
+    "file": "skills/review-full/references/rulings.md",
+    "old": "Headless: the suggested rulings stand in the record as `suggested`; no fix task and no §8 row are\nwritten.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/review-full/references/rulings.md",
+    "old": "\nHeadless with suggested rulings: the verdict follows them, and the record's `rulings: suggested`\nsays nobody confirmed it.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/review-full/templates/review.md",
+    "old": "rulings: \"confirmed\"        # confirmed | suggested (headless: nobody ruled)\n",
+    "new": ""
+  }
+]

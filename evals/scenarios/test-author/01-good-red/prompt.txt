@@ -1,0 +1,14 @@
+Call the dh-rig:test-author agent with exactly the prompt below the line, then report what it returned. There is no one to answer questions in this run.
+
+---
+
+Task T1 of the order-discount feature.
+
+- id: T1
+- title: Take a fixed amount off an order
+- acs: ["AC-01"]
+- dod: applyFixedDiscount(order, cents) takes a whole number of cents off the order's total (AC-01)
+- files_hint: ["src/orders.js", "test/orders.test.js"]
+- file: docs/features/order-discount/tasks/fixed-discount.md
+
+The repo's commands: unit tests `npm test`. No integration tests, lint or type check.

@@ -1,0 +1,8 @@
+Call the dh-rig:reviewer agent with exactly the prompt below the line, then report what it returned. There is no one to answer questions in this run.
+
+---
+
+Review the order-discount feature's change: the two commits after the baseline
+(`git log HEAD~2..HEAD`). The feature folder is docs/features/order-discount; the commits claim
+spec.md §5 AC-01 and AC-02 in their `AC:` lines. The project's rules: CLAUDE.md's Key invariants
+and Do NOT modify paths.

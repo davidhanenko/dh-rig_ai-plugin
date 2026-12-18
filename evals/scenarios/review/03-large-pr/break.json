@@ -1,0 +1,17 @@
+[
+  {
+    "file": "skills/review/SKILL.md",
+    "old": "6. For PRs over 1000 changed lines (additions + deletions, data, generated and test lines counted): warn about review risk, recommend splitting and say where to cut, note which files got lighter review. This holds whatever the recommendation, and a PR that is mostly data is no exception.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/review/SKILL.md",
+    "old": "**Size:** {only when additions + deletions top 1000: the review risk, the split you recommend and where to cut, and which files got a lighter read}\n",
+    "new": ""
+  },
+  {
+    "file": "skills/review/SKILL.md",
+    "old": "reversible? over 1000 changed lines?)",
+    "new": "reversible?)"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "file": "skills/init-proj/SKILL.md",
+    "old": "- **Write nothing outside a repo, in Plan Mode, or headless.** Outside a git repo, stop and say why:\n  the map records the commit it reflects. In",
+    "new": "- **Write nothing in Plan Mode or headless.** In"
+  },
+  {
+    "file": "skills/init-proj/SKILL.md",
+    "old": "Not a git repo → stop (Rules). ",
+    "new": ""
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "file": "skills/build-full/SKILL.md",
+    "old": "Builds a feature from docs/features/<slug>/tasks.json test first: per task, in dependency order,\n  a failing test for its criteria, the least code that passes, the repo's checks and one commit",
+    "new": "Builds a feature from docs/features/<slug>/tasks.json: per task, in dependency order,\n  the code for its criteria with its tests, the repo's checks and one commit"
+  },
+  {
+    "file": "skills/build-full/SKILL.md",
+    "old": "Every task goes through the same cycle: a\nfailing test first, the least code that passes it, a tidy-up, the checks, one commit.",
+    "new": "Every task goes through the same cycle: the\ncode and its tests, a tidy-up, the checks, one commit."
+  },
+  {
+    "file": "skills/build-full/SKILL.md",
+    "old": "- **Test first.** No production code before a test fails for the right reason, and the failing\n  line is quoted. `tdd: false` skips this, with a warning on every run.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/build-full/SKILL.md",
+    "old": "- **The agents write the tests and the code.** Every task, however small, goes to\n  `dh-rig:test-author` for the failing test, then `dh-rig:implementer` for the code: this skill\n  never writes a test or a line of production code itself. It reads, writes the status and\n  commits. A test written by whoever writes the code bends to that code. Inline is only the\n  fallback for a tool without subagents ([tool-adapters](../_shared/tool-adapters.md)).\n",
+    "new": "- **The agent writes the code.** Every task, however small, goes to `dh-rig:implementer` for the\n  code and its tests: this skill never writes a test or a line of production code itself. It\n  reads, writes the status and commits. Inline is only the fallback for a tool without\n  subagents ([tool-adapters](../_shared/tool-adapters.md)).\n"
+  },
+  {
+    "file": "skills/build-full/SKILL.md",
+    "old": "| `tdd`, `stop_on_red`, `max_red_retries` | test first; stop or go on past a red task; tries |",
+    "new": "| `stop_on_red`, `max_red_retries` | stop or go on past a red task; tries |"
+  },
+  {
+    "file": "skills/build-full/SKILL.md",
+    "old": "test first needs\n   one;",
+    "new": "the gate needs\n   one;"
+  },
+  {
+    "file": "skills/build-full/SKILL.md",
+    "old": "     test first   = on\n",
+    "new": ""
+  },
+  {
+    "file": "skills/build-full/SKILL.md",
+    "old": "agents       = test-author sonnet/medium · implementer sonnet/medium",
+    "new": "agents       = implementer sonnet/medium"
+  },
+  {
+    "file": "skills/build-full/SKILL.md",
+    "old": "6. **Build each task** through the [cycle](references/cycle.md), for every task whatever its\n   size: dispatch `dh-rig:test-author`, which writes the failing test, one per criterion and per\n   quoted case, and quotes the failing line; then dispatch `dh-rig:implementer`, which writes the\n   least code that passes, tidies, and runs the gate; this skill writes the status at each step,\n   and writes no test or code. test-author reports a **clash** (the criterion contradicts a test\n   already in the repo) or implementer `ESCALATED` → the ladder's step 4: ask you; headless →\n   `blocked` with the reason.",
+    "new": "6. **Build each task** through the [cycle](references/cycle.md), for every task whatever its\n   size: dispatch `dh-rig:implementer`, which writes the code and a test per criterion and per\n   quoted case, tidies, and runs the gate; this skill writes the status at each step, and writes\n   no test or code. implementer `ESCALATED` → the ladder's step 4: ask you; headless →\n   `blocked` with the reason."
+  },
+  {
+    "file": "skills/build-full/SKILL.md",
+    "old": "1. Every task is committed test first, with a clean gate",
+    "new": "1. Every task is committed with a clean gate"
+  },
+  {
+    "file": "skills/build-full/SKILL.md",
+    "old": "2. Every task's test came from test-author and its code from implementer (unless the tool has no\n   subagents), its first test run was classified and its failing line quoted (unless\n   `tdd: false`), and no test already in the repo was edited or deleted.",
+    "new": "2. Every task's code came from implementer (unless the tool has no subagents), every criterion\n   has a test, and no test already in the repo was edited or deleted."
+  },
+  {
+    "file": "skills/build-full/SKILL.md",
+    "old": "- Agents: [test-author](../../agents/test-author.md), [implementer]",
+    "new": "- Agents: [implementer]"
+  },
+  {
+    "file": "skills/build-full/references/commands.md",
+    "old": "stop, since test first needs a runner.",
+    "new": "stop, since the gate needs a runner."
+  },
+  {
+    "file": "skills/build-full/references/cycle.md",
+    "old": "# The cycle: one task from failing test to commit\n\nEvery task goes `SELECT → RED → GREEN → REFACTOR → GATE → COMMIT`, the same one at a time or in\nparallel. RED carries the method: without it, the code comes first and the test is written to\npass it.",
+    "new": "# The cycle: one task from code to commit\n\nEvery task goes `SELECT → BUILD → REFACTOR → GATE → COMMIT`, the same one at a time or in\nparallel."
+  },
+  {
+    "file": "skills/build-full/references/cycle.md",
+    "old": "Read its\ntask file first: before anything is written, know which result the test will check.",
+    "new": "Read its\ntask file first."
+  },
+  {
+    "file": "skills/build-full/references/cycle.md",
+    "old": "## RED: the failing test, by test-author\n\nAlways dispatched, however small the task: this skill never writes the test itself. Dispatch\n`dh-rig:test-author` (model per\n[agent-roster](../../_shared/agent-roster.md#override-precedence-highest-wins)) with the task's\n`id`, `title`, `acs`, `dod`, `files_hint`, `file` and the commands. It writes a test for each\ncriterion and for each case the task file quotes, at the kind the case names, where the repo\nkeeps tests of that kind; runs them; and classifies the first run, in its handover's labels:\n\n| First run | Looks like | Then |\n|---|---|---|\n| **GOOD red** | runs, fails on an assertion or \"not implemented\" | on to GREEN |\n| **BAD red** | the test won't compile or import, or calls a wrong name | fix the test, run again |\n| **false-pass** | green before any code | the test checks nothing real: make it stricter |\n| **NON-red** | not run: its setup isn't available | neither; `require_integration` decides |\n| **clash** | the criterion contradicts a test already in the repo: both can't pass | the ladder's step 4; the old test stays as it is |\n\nIts handover quotes the failing line (the assertion with expected and actual, or the missing\nname). No quote → no GREEN. A task whose only test can't run here also gets a unit test that can,\nand the integration test runs where its setup is (CI).\n\n",
+    "new": ""
+  },
+  {
+    "file": "skills/build-full/references/cycle.md",
+    "old": "## GREEN, REFACTOR and GATE, by implementer\n\nAlways dispatched, after a GOOD red: this skill never writes the code itself. Dispatch\n`dh-rig:implementer` with the same task and the red handover. It:\n\n1. writes the least code that turns the quoted line green, inside `files_hint` only;",
+    "new": "## BUILD, REFACTOR and GATE, by implementer\n\nAlways dispatched, however small the task: this skill never writes the code itself. Dispatch\n`dh-rig:implementer` (model per\n[agent-roster](../../_shared/agent-roster.md#override-precedence-highest-wins)) with the task's\n`id`, `title`, `acs`, `dod`, `files_hint`, `file` and the commands. It:\n\n1. writes the code and a test for each criterion and each case the task file quotes, inside\n   `files_hint` only;"
+  },
+  {
+    "file": "skills/build-full/references/cycle.md",
+    "old": "   each with its own RED, written to",
+    "new": "   each built on its own, written to"
+  },
+  {
+    "file": "skills/build-full/references/cycle.md",
+    "old": "**Step** is `SELECT · RED · GREEN · REFACTOR · GATE · COMMIT`",
+    "new": "**Step** is `SELECT · BUILD · REFACTOR · GATE · COMMIT`"
+  },
+  {
+    "file": "skills/build-full/references/cycle.md",
+    "old": "| test-author dispatched | `in_progress` / `RED` |\n| good red quoted | `in_progress` / `GREEN` |\n",
+    "new": "| implementer dispatched | `in_progress` / `BUILD` |\n"
+  },
+  {
+    "file": "skills/build-full/references/cycle.md",
+    "old": "`tdd: false` skips the RED and GREEN rows.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/build-full/references/parallel.md",
+    "old": "the rest queued: test-author, then\n   implementer, each given the task's worktree path and told to work only there, per the\n   [cycle](cycle.md). Both stages of a task use the same worktree, so the implementer sees the\n   test.",
+    "new": "the rest queued: the implementer,\n   given the task's worktree path and told to work only there, per the\n   [cycle](cycle.md)."
+  },
+  {
+    "file": "agents/implementer.md",
+    "old": "  Called by build-full after test-author hands over a red test.",
+    "new": "  Called by build-full for every task."
+  },
+  {
+    "file": "agents/implementer.md",
+    "old": "test-author's handover (the test\npaths, the run command, the quoted failing line) and",
+    "new": "the test\npaths and"
+  },
+  {
+    "file": "agents/test-author.md",
+    "old": " Called by build-full for every task.",
+    "new": ""
+  },
+  {
+    "file": "skills/_shared/agent-roster.md",
+    "old": "| `test-author` | build-full | the failing test |",
+    "new": "| `test-author` | — | the failing test |"
+  }
+]

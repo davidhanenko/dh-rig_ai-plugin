@@ -1,0 +1,12 @@
+[
+  {
+    "file": "agents/docs-keeper.md",
+    "old": " Edits docs only, never code; flags a decision that needs an ADR.",
+    "new": " Edits docs only, never code."
+  },
+  {
+    "file": "agents/docs-keeper.md",
+    "old": "The files you changed, one line each on what and why. Then, when the change makes a decision\nthat's hard to undo, spans modules or had real alternatives (two of the three), and no row in\n`docs/adr/README.md` covers it, end with one line per decision:\n\n`ADR candidate: <title> — <why, in one line>`\n\nThe user decides whether to record it ([adr.md](../skills/_shared/adr.md)); you never write an ADR.\n",
+    "new": "The files you changed, one line each on what and why.\n"
+  }
+]

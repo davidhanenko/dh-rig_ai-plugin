@@ -1,0 +1,7 @@
+/dh-rig:design-system-proj
+
+There is no one to answer questions in this run. Every answer you would ask me for is below;
+use them and do not ask.
+- The set you propose (tool, posture, tokens, conventions): confirmed as is.
+- Figma: we don't use it; screens are described in text.
+- It's an admin tool for our operators, used on desktop.

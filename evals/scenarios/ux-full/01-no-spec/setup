@@ -1,0 +1,3 @@
+fixture=node-web
+max_turns=15
+timeout=300

@@ -1,0 +1,7 @@
+[
+  {
+    "file": "skills/scaffold-proj/SKILL.md",
+    "old": "   Pass → commit per [write-and-commit](../_shared/write-and-commit.md):\n   - the skeleton as one commit, `chore: materialize the skeleton` (roadmap-proj looks for this\n     message);\n   - then the map: `mode: current`, `reflects_commit` = the skeleton commit's short SHA,\n     `updated_at` today, as one commit, `docs: architecture.md (reflects <sha>)`. Then check item 5.",
+    "new": ""
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "file": "skills/design-system-proj/SKILL.md",
+    "old": "- **Cite the code, don't copy it.** `architecture.md` §Frontend is the inventory of the code; the\n  canon cites it and adds the design side. Every inventory row cites `file:line` or a Figma node,\n  or it's left out.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/design-system-proj/SKILL.md",
+    "old": " Each inventory row names a component screens can\n   reuse, its source and the states it supports.",
+    "new": ""
+  },
+  {
+    "file": "skills/design-system-proj/SKILL.md",
+    "old": "3. Every inventory row cites `file:line` or a Figma node, or the inventory holds only the\n   \"None yet\" line.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/design-system-proj/SKILL.md",
+    "old": "     code with a cite, else",
+    "new": "     code, else"
+  },
+  {
+    "file": "skills/design-system-proj/templates/design-system.md",
+    "old": " Each row cites `file:line`, or the\nFigma node too when the library is drawn there; a row that cites nothing is left out.",
+    "new": ""
+  },
+  {
+    "file": "skills/design-system-proj/templates/design-system.md",
+    "old": "| <Button> | `<path>:<line>` |",
+    "new": "| <Button> | <path> |"
+  }
+]

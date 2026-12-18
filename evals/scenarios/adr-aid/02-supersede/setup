@@ -1,0 +1,3 @@
+fixture=node-app
+max_turns=30
+timeout=600

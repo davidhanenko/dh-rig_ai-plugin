@@ -1,0 +1,7 @@
+[
+  {
+    "file": "skills/research/SKILL.md",
+    "old": "- If WebFetch fails or returns insufficient data, report what was found and suggest the user check the docs manually\n- Do NOT fabricate API details — if the docs don't clearly state something, say so\n",
+    "new": ""
+  }
+]

@@ -1,0 +1,7 @@
+[
+  {
+    "file": "skills/init-proj/SKILL.md",
+    "old": "8. **ADRs and the scaffold plan.** One ADR in `docs/adr/` for each pick that's hard to undo\n   ([which](references/foundation.md#foundational-adrs)), per [adr.md](../_shared/adr.md), with\n   `Status: Accepted`, each written as it's decided. Then write `docs/features/_scaffold/tasks.json`\n   per [the contract](references/foundation.md#scaffold-tasksjson).",
+    "new": ""
+  }
+]

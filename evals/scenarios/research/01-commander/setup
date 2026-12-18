@@ -1,0 +1,4 @@
+fixture=csvsum
+max_turns=30
+timeout=900
+tools=WebFetch, WebSearch

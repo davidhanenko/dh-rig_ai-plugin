@@ -1,0 +1,12 @@
+[
+  {
+    "file": "skills/build-full/SKILL.md",
+    "old": "`done` → skipped; `in_progress` → back to `todo` (never committed; say which);\n   `blocked`",
+    "new": "`done` → skipped;\n   `blocked`"
+  },
+  {
+    "file": "skills/build-full/references/cycle.md",
+    "old": "`done` is skipped; `in_progress` goes back to `todo` (never committed: say which,\nand whether its changes are still in the tree); `blocked` is asked",
+    "new": "`done` is skipped; `blocked` is asked"
+  }
+]

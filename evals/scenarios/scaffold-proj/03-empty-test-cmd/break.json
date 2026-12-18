@@ -1,0 +1,12 @@
+[
+  {
+    "file": "skills/scaffold-proj/SKILL.md",
+    "old": "When the map leaves something the tasks need open, stop, name\n  it, and point to init-proj. Don't fill it in here.",
+    "new": ""
+  },
+  {
+    "file": "skills/scaffold-proj/SKILL.md",
+    "old": "   - Something a task needs is open in the map, such as an empty `test_cmd` or a datastore with no\n     `migration_tool` → stop (Rules).\n",
+    "new": ""
+  }
+]

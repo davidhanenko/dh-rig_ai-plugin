@@ -1,0 +1,22 @@
+[
+  {
+    "file": "skills/config-proj/SKILL.md",
+    "old": "Missing → create it from the template and add `.claude/*.local.md`\n   and `.worktrees/` to `.gitignore` (the procedure is in settings-file.md).",
+    "new": ""
+  },
+  {
+    "file": "skills/config-proj/SKILL.md",
+    "old": "Commit `.gitignore` only if it\n   changed: `chore: ignore the dh-rig settings file`, per [`write-and-commit.md`](../_shared/write-and-commit.md).",
+    "new": ""
+  },
+  {
+    "file": "skills/_shared/settings-file.md",
+    "old": "The settings file is never committed. The `.gitignore` change is: config-proj commits it as\n`chore: ignore the dh-rig settings file`, and build-full with its first commit.",
+    "new": ""
+  },
+  {
+    "file": "skills/_shared/settings-file.md",
+    "old": "3. **Patch `.gitignore`** (create it if needed) to hold `.claude/*.local.md` and `.worktrees/`. Add\n   neither when it's already there; the glob covers `dh-rig.local.md`.",
+    "new": ""
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "file": "skills/init-proj/SKILL.md",
+    "old": "- **Cite it or leave it empty.** Every convention cites a `file:line` that exists. A key with no\n  evidence stays `\"\"`. Nothing is guessed: a made-up map is worse than none.",
+    "new": ""
+  },
+  {
+    "file": "skills/init-proj/SKILL.md",
+    "old": "1. Every frontmatter key holds a value backed by the scan or the decided foundation, or `\"\"`.",
+    "new": ""
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "file": "skills/design-system-proj/SKILL.md",
+    "old": "- **Write nothing in Plan Mode, headless, or outside a repo.** Headless means a question your\n  message doesn't answer ([headless](../_shared/ask-style.md#headless)). The canon comes back in the\n  conversation, with no files and no commits.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/design-system-proj/SKILL.md",
+    "old": "1. **Check where you are.** Plan Mode, headless, or not a git repo → no-write mode for the rest of\n   the run.\n\n",
+    "new": ""
+  },
+  {
+    "file": "skills/design-system-proj/SKILL.md",
+    "old": "\n   No-write mode: the canon goes in the conversation, with no files and no commits.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/design-system-proj/SKILL.md",
+    "old": ", or\nthe conversation copy in no-write mode",
+    "new": ""
+  }
+]

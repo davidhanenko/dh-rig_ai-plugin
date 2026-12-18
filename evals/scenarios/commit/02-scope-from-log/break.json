@@ -1,0 +1,17 @@
+[
+  {
+    "file": "skills/commit/SKILL.md",
+    "old": "Create a conventional commit with the project's scopes (CLAUDE.md's\n  Commit scopes, else the git log).",
+    "new": "Create a conventional commit with the project's scopes (CLAUDE.md's\n  Commit scopes)."
+  },
+  {
+    "file": "skills/commit/SKILL.md",
+    "old": "- `git log --oneline -5` — see recent commit style\n",
+    "new": ""
+  },
+  {
+    "file": "skills/commit/SKILL.md",
+    "old": " If it has none, reuse the scopes in `git log --oneline -20`. If neither gives one, omit the scope.",
+    "new": " If it has none, omit the scope."
+  }
+]

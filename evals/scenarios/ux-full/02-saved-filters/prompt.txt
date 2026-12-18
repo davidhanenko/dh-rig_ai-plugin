@@ -1,0 +1,12 @@
+/dh-rig:ux-full saved-filters
+
+There is no one to answer questions in this run. Every answer you would ask me for is below;
+use them and do not ask.
+
+My answers, for any question you would ask me:
+- The page to build it like: there is no page yet; build on the List component.
+- Where the saved filters show: a list of names next to the orders list's filter controls.
+- Wording: use the spec's words; the save button reads "Save filter", the delete confirmation asks
+  "Delete this saved filter?".
+- Anything else: take your recommendation.
+- For every screen review: Accept.

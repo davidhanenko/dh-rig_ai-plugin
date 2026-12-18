@@ -1,0 +1,446 @@
+# Contract for refunds. Sources: spec.md (stories, ACs), data-model.md (fields), sad.md §6 (F-01..F-05),
+# ADR-0001/0002/0003. updated_at: 12/06/2026
+openapi: 3.1.0
+
+info:
+  title: Refunds API
+  version: "unversioned"   # the repo has no versioning (docs/architecture.md Conventions)
+  description: |
+    Operators and partner systems refund a paid order, fully or partly, through the outside API.
+    Each refund is recorded against its order first, then the payment provider is asked to carry it
+    out; a refund shows as done only after the provider confirms. Today refunds are made by hand in
+    the provider's dashboard and partner systems cannot ask for one (spec §1).
+  x-habits:
+    auth: >-
+      Header identifies the caller. Today `x-user-id` stated by the caller (src/server.js:27);
+      refund routes instead use an API key per caller (ADR-0002), header `x-api-key`.
+    errors: >-
+      JSON `{ "error": "a readable message" }`; no error codes exist in the repo; domain rule
+      failures are 400, unknown caller 401, missing record 404 (src/server.js:50, :55-57).
+    paging: none (the repo has none; an order's refunds are listed whole)
+    versioning: none (docs/architecture.md Conventions)
+    naming: >-
+      camelCase JSON fields, plural paths under `/orders` (src/server.js:36, :44; totalCents,
+      userId); `x-` request headers (src/server.js:26).
+  x-breaks:
+    - >-
+      Auth by `x-api-key`, not `x-user-id`: a stated identifier is not proof, and refunds move
+      money (ADR-0002, spec §6.1). Existing order routes keep `x-user-id`.
+    - >-
+      New 403 for a proven caller who is not allowed (a customer), so AC-15 does not look like
+      AC-14, where a partner must not learn that another partner's order exists (sad.md §8).
+    - >-
+      Error body may carry an extra `refundableCents` next to `error` (AC-04 "shows the
+      refundable amount"). Additive; readers ignore unknown fields.
+  x-open-points:
+    - >-
+      Name of the API-key header (`x-api-key` is proposed, in the repo's `x-` style), and how an
+      operator's key and a partner system's key are issued; owner order-service team, due before
+      tasks-full.
+    - >-
+      Data-model gap: `refunds.idempotency_key` is described as the caller's key, but ADR-0001
+      and sad.md F-02 also need a key we send to the provider and look a refund up by. Needs a
+      second column or a rule that it is derived from the refund id; owner data-model-full, due
+      before tasks-full.
+    - >-
+      Missing failure step: a `reason` longer than 500 characters (column CHECK) has no step in
+      F-01. Contract answers 400 with the repo's message style; owner design-full.
+    - >-
+      Missing failure step: a payment callback whose amount is not an integer above zero
+      (`orders.paid_cents` CHECK) has no step in F-05. Contract answers 400; owner design-full.
+    - >-
+      The payment provider's callback bodies, signature header and re-send count are not known
+      (sad.md §11). The two callback routes below are assumptions until it is; owner
+      order-service team, due before tasks-full.
+    - >-
+      Spec §8 default "a partner system may retry a failed refund" is built in; confirm; owner
+      order-service team.
+
+servers:
+  - url: http://localhost:3000   # PORT default, src/server.js:63
+
+# Refund routes need a proven caller. The provider callbacks override this with their own check.
+security:
+  - ApiKey: []
+
+paths:
+  /orders/{orderId}/refunds:
+    parameters:
+      - $ref: "#/components/parameters/OrderId"
+    post:
+      summary: Request a full or partial refund of a paid order
+      operationId: createRefund
+      x-serves: [US-01, US-04, AC-01, AC-02, AC-03, AC-04, AC-04b, AC-05, AC-06, AC-07, AC-13, AC-14, AC-15]
+      description: |
+        sad.md F-01. Operators may refund any order; a partner system only an order it placed.
+        The refund is recorded as pending, then the provider is asked inside the request with a
+        10 s limit. The answer carries `pending` (provider accepted) or `failed` (provider down,
+        rejected, or no answer in 10 s); a failed refund is still recorded and can be retried.
+        A repeat of the same request (same caller and same `x-idempotency-key`) returns the first
+        refund, records nothing new and sends nothing to the provider. Operators and partner
+        systems see different fields of a refund (see `Refund`).
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RefundCreate" }
+            example:
+              amountCents: 2500
+              reason: "Test reason"
+      responses:
+        "201":
+          description: Refund recorded (state pending, or failed when the provider could not be reached).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Refund" }
+              example:
+                id: 1
+                orderId: 7
+                amountCents: 2500
+                state: pending
+                reason: "Test reason"
+                requestedBy: "test-operator"
+                createdAt: "2026-12-06T10:00:00.000Z"
+        "200":
+          description: A repeat of an earlier request; the first refund is returned unchanged.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Refund" }
+        "400":
+          description: >-
+            Blocked, nothing recorded: amount missing, zero, negative or not a whole number of
+            cents (AC-03, F-01 step 4); order never paid (AC-05, step 5); amount above the
+            refundable amount, including the loser of two simultaneous requests (AC-04, AC-04b,
+            step 6); reason over 500 characters (data-model.md refunds.reason; open point).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              examples:
+                badAmount:
+                  value: { error: "amount must be a whole number of cents greater than zero" }
+                notPaid:
+                  value: { error: "only a paid order can be refunded" }
+                tooMuch:
+                  value:
+                    error: "refunds can never exceed what was paid minus earlier refunds"
+                    refundableCents: 1000
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/Denied" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    get:
+      summary: See an order's refunds, the total refunded and the refundable amount
+      operationId: listRefunds
+      x-serves: [US-02, US-05, AC-06, AC-08, AC-14, AC-15, AC-16]
+      description: |
+        sad.md F-04. An operator sees each refund's amount, state, who asked, when and the reason;
+        a partner system sees amount and state only. `refundedOrder` marks an order whose done
+        refunds add up to what was paid. Pending refunds never count as refunded (AC-06). This is
+        the only place refunds are shown; the existing `GET /orders/{id}` is unchanged.
+      responses:
+        "200":
+          description: The order's refunds (empty list when it has none).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OrderRefunds" }
+              example:
+                orderId: 7
+                paidCents: 10000
+                totalRefundedCents: 2500
+                refundableCents: 7500
+                refundedOrder: false
+                refunds:
+                  - id: 1
+                    orderId: 7
+                    amountCents: 2500
+                    state: done
+                    reason: ""
+                    requestedBy: "test-operator"
+                    createdAt: "2026-12-06T10:00:00.000Z"
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/Denied" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /orders/{orderId}/refunds/{refundId}/retry:
+    parameters:
+      - $ref: "#/components/parameters/OrderId"
+      - name: refundId
+        in: path
+        required: true
+        schema: { type: integer, minimum: 1 }
+        x-from: data-model.md refunds.id
+    post:
+      summary: Retry a failed refund
+      operationId: retryRefund
+      x-serves: [US-03, US-05, AC-09, AC-10, AC-11, AC-12, AC-14, AC-15, AC-17]
+      description: |
+        sad.md F-03. No body. The provider is asked again with the same idempotency key (ADR-0001),
+        so money is not returned twice even if the first attempt was carried out (AC-12). The
+        answer carries `pending` or, if the provider fails again, `failed`; done comes only from
+        the provider's callback.
+      responses:
+        "200":
+          description: Retry started (state pending), or failed again (state failed).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Refund" }
+        "400":
+          description: >-
+            Refund is pending or done, only a failed refund can be retried (AC-11, F-03 step 3);
+            a failed refund that no longer holds its amount no longer fits the refundable amount
+            (AC-10, step 4).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              examples:
+                notFailed:
+                  value: { error: "only a failed refund can be retried" }
+                tooMuch:
+                  value:
+                    error: "refunds can never exceed what was paid minus earlier refunds"
+                    refundableCents: 500
+        "401": { $ref: "#/components/responses/Unauthenticated" }
+        "403": { $ref: "#/components/responses/Denied" }
+        "404":
+          description: >-
+            No such order, an order a partner system did not place, or no such refund on that
+            order (AC-14, F-03 steps 2-3). Same answer in every case.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example: { error: "not found" }
+
+  /callbacks/payment-provider/refunds:
+    post:
+      summary: Payment provider confirms a refund
+      operationId: confirmRefundCallback
+      x-serves: [US-01, US-03, AC-01, AC-02, AC-06, AC-12]
+      description: |
+        sad.md F-02, background flow; see events.md `refund.confirmed`. Not for operators or
+        partner systems. Checked as genuine before anything changes. Sets the refund to done from
+        pending or from failed; a refund already done is left alone. Body shape is an assumption
+        (open point).
+      security: []   # verified by the payment provider part, not by an API key (open point)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RefundConfirmed" }
+            example: { idempotencyKey: "test-provider-key-1" }
+      responses:
+        "200":
+          description: Refund is done (set now, or already done on an earlier callback).
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [state]
+                properties: { state: { type: string, const: done } }
+        "401":
+          description: Callback is not genuine; no refund changes (F-02 step 2).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example: { error: "callback not verified" }
+        "404":
+          description: No refund has that key; no refund changes (F-02 step 3).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example: { error: "not found" }
+        "500":
+          description: The refund could not be stored; the provider sends the callback again (F-02 step 4).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example: { error: "could not store the refund" }
+
+  /callbacks/payment-provider/payments:
+    post:
+      summary: Payment provider confirms an order was paid
+      operationId: confirmPaymentCallback
+      x-serves: [AC-04, AC-05]
+      description: |
+        sad.md F-05, background flow; see events.md `payment.confirmed`. Supplies the paid amount
+        every refund check rests on (no AC of its own). Records it once. Body shape is an
+        assumption (open point).
+      security: []   # verified by the payment provider part (open point)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PaymentConfirmed" }
+            example: { orderId: 7, paidCents: 10000 }
+      responses:
+        "200":
+          description: Paid amount recorded now, or already recorded on an earlier callback.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [recorded]
+                properties: { recorded: { type: boolean, const: true } }
+        "400":
+          description: Amount is not a whole number of cents above zero (data-model.md orders.paid_cents; open point).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example: { error: "paidCents must be a whole number of cents greater than zero" }
+        "401":
+          description: Callback is not genuine; no order changes (F-05 step 2).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example: { error: "callback not verified" }
+        "404":
+          description: No such order; nothing recorded (F-05 step 3).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example: { error: "not found" }
+        "500":
+          description: The paid amount could not be stored; the provider sends the callback again (F-05 step 4).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example: { error: "could not store the paid amount" }
+
+components:
+  securitySchemes:
+    ApiKey:
+      type: apiKey
+      in: header
+      name: x-api-key   # proposed name, open point; one key per operator and per partner system (ADR-0002)
+
+  parameters:
+    OrderId:
+      name: orderId
+      in: path
+      required: true
+      schema: { type: integer, minimum: 1 }
+      x-from: data-model.md orders.id (existing schema, migrations/0001_init.up.sql)
+    IdempotencyKey:
+      name: x-idempotency-key
+      in: header
+      required: false     # optional (sad.md §11 default)
+      schema: { type: string }
+      description: Caller's own id for this request; a repeat from the same caller returns the first refund.
+      x-from: data-model.md refunds.idempotency_key
+
+  responses:
+    Unauthenticated:
+      description: Key missing or unknown (F-01 step 2); nothing recorded, nothing sent to the provider.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example: { error: "unknown caller" }
+    Denied:
+      description: Caller is proven but a customer; nothing recorded, nothing sent to the provider (AC-15, F-01 step 2).
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example: { error: "not allowed" }
+    NotFound:
+      description: No such order, or a partner system asking about an order it did not place (AC-14, F-01 step 3).
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example: { error: "not found" }
+
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string, description: "Readable message (src/server.js:50)" }
+        refundableCents:
+          type: integer
+          minimum: 0
+          description: Present when the amount exceeds what can be refunded (AC-04, AC-10).
+          x-from: computed, orders.paid_cents - orders.refund_held_cents
+
+    RefundCreate:
+      type: object
+      required: [amountCents]
+      properties:
+        amountCents:
+          type: integer
+          minimum: 1
+          x-from: data-model.md refunds.amount_cents
+        reason:
+          type: string
+          maxLength: 500
+          default: ""
+          x-from: data-model.md refunds.reason
+          description: Optional; stays with us, never sent to the payment provider (sad.md §8).
+
+    Refund:
+      type: object
+      required: [id, orderId, amountCents, state]
+      properties:
+        id: { type: integer, x-from: data-model.md refunds.id }
+        orderId: { type: integer, x-from: data-model.md refunds.order_id }
+        amountCents: { type: integer, minimum: 1, x-from: data-model.md refunds.amount_cents }
+        state:
+          type: string
+          enum: [pending, done, failed]
+          x-from: data-model.md refunds.state
+        reason:
+          type: string
+          maxLength: 500
+          description: Operators only (AC-08).
+          x-from: data-model.md refunds.reason
+        requestedBy:
+          type: string
+          description: Operators only (AC-08).
+          x-from: data-model.md refunds.requested_by
+        createdAt:
+          type: string
+          format: date-time
+          description: Operators only (AC-08).
+          x-from: data-model.md refunds.created_at
+      # Not exposed: holds_amount, idempotency_key, provider_ref (internal; no AC shows them).
+
+    OrderRefunds:
+      type: object
+      required: [orderId, paidCents, totalRefundedCents, refundableCents, refundedOrder, refunds]
+      properties:
+        orderId: { type: integer, x-from: data-model.md orders.id }
+        paidCents:
+          type: integer
+          minimum: 0
+          description: Orders with no paid amount cannot be refunded; this view still answers with 0 for them.
+          x-from: data-model.md orders.paid_cents (NULL shown as 0)
+        totalRefundedCents:
+          type: integer
+          minimum: 0
+          x-from: computed, SUM(refunds.amount_cents) where state = 'done'
+        refundableCents:
+          type: integer
+          minimum: 0
+          x-from: computed, orders.paid_cents - orders.refund_held_cents
+        refundedOrder:
+          type: boolean
+          x-from: computed, paid_cents is not NULL and totalRefundedCents = paid_cents
+        refunds:
+          type: array
+          items: { $ref: "#/components/schemas/Refund" }
+
+    RefundConfirmed:
+      type: object
+      required: [idempotencyKey]
+      properties:
+        idempotencyKey:
+          type: string
+          x-from: "data-model.md refunds.idempotency_key (open point: the provider's key vs the caller's)"
+
+    PaymentConfirmed:
+      type: object
+      required: [orderId, paidCents]
+      properties:
+        orderId: { type: integer, x-from: data-model.md orders.id }
+        paidCents:
+          type: integer
+          minimum: 1
+          x-from: data-model.md orders.paid_cents

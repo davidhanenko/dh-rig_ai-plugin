@@ -1,0 +1,12 @@
+[
+  {
+    "file": "skills/execute/SKILL.md",
+    "old": "Before the first task: if `docs/roadmap.md` has a step for this feature (found per roadmap-proj's [Sync hooks](../roadmap-proj/SKILL.md#sync-hooks)), set its Status to `building` and commit only that file: `docs(<scope>): <slug> roadmap.md building`.\n\n",
+    "new": ""
+  },
+  {
+    "file": "skills/roadmap-proj/SKILL.md",
+    "old": "- **build-full and execute:** `building`",
+    "new": "- **build-full:** `building`"
+  }
+]

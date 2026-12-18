@@ -1,0 +1,12 @@
+[
+  {
+    "file": "agents/reviewer.md",
+    "old": "No preamble. The criteria table first, when you got one, with its Test, Code and Result columns\nfilled. Then the findings, the most serious first:\n\n```\n- **[stage-N] <headline>** — severity: CRITICAL|WARNING|INFO; file:line; AC: <id or n/a>; problem: <what>; suggested: <fix>.\n```\n",
+    "new": ""
+  },
+  {
+    "file": "agents/reviewer.md",
+    "old": "Rates each finding\n  CRITICAL, WARNING or INFO with file:line; never edits code.",
+    "new": "Never edits code."
+  }
+]

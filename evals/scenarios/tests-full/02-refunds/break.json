@@ -1,0 +1,22 @@
+[
+  {
+    "file": "skills/tests-full/SKILL.md",
+    "old": "an id (`TC-01`, `TC-02` … across the feature, never reused), ",
+    "new": ""
+  },
+  {
+    "file": "skills/tests-full/templates/test-plan.md",
+    "old": "| TC-01 |",
+    "new": "| 1a |"
+  },
+  {
+    "file": "skills/tests-full/templates/test-plan.md",
+    "old": "| TC-02 |",
+    "new": "| 1b |"
+  },
+  {
+    "file": "skills/tests-full/templates/test-plan.md",
+    "old": "| TC-10 |",
+    "new": "| F1 |"
+  }
+]

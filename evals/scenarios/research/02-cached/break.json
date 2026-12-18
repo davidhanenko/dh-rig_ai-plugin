@@ -1,0 +1,12 @@
+[
+  {
+    "file": "skills/research/SKILL.md",
+    "old": "\nIf a relevant `docs/research/<topic>.md` file already exists and is recent, read it and ask if the user wants a fresh lookup or if the cached version is sufficient.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/research/SKILL.md",
+    "old": "Also check if a previous research file exists:\n```\nls docs/research/\n```\n",
+    "new": ""
+  }
+]

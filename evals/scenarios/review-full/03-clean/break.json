@@ -1,0 +1,22 @@
+[
+  {
+    "file": "skills/review-full/SKILL.md",
+    "old": "- **Cite or drop.** A finding names a `file:line` and the criterion, contract or rule it breaks.\n  Without them it's dropped.\n- **Judge against the repo, not taste.** Its conventions, its contracts, its decisions. A style\n  the repo already settled isn't a finding.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/review-full/SKILL.md",
+    "old": " Drop any finding without a `file:line`.",
+    "new": ""
+  },
+  {
+    "file": "agents/reviewer.md",
+    "old": "- **Cite or drop.** Every finding has a `file:line` and a concrete reason.\n- **Judge against the documents, not taste.** What the spec chose is correct even if you'd do it\n  differently. Correctness and the criteria come before style; a list of everything is as useless\n  as an empty one.\n",
+    "new": ""
+  },
+  {
+    "file": "agents/reviewer.md",
+    "old": "- **The repo's way:** the patterns already used in that layer; it stays inside its files; no test\n  was weakened.",
+    "new": "- **The repo's way:** it stays inside its files; no test was weakened."
+  }
+]

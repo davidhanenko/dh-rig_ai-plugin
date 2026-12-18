@@ -1,0 +1,12 @@
+[
+  {
+    "file": "agents/strategist.md",
+    "old": "Exactly this, for A, B and C, and nothing else:\n\n```\n### <A | B | C> — <name, 3–5 words>\n- **Thesis:** <one sentence, in product terms>\n- **For whom:** <the users it serves best>\n- **Outcome metric:** <one measure, baseline → target>\n- **Key trade-off:** <what you give up to get this>\n- **Effort signal:** <S | M | L>\n```\n",
+    "new": "The three approaches.\n"
+  },
+  {
+    "file": "agents/strategist.md",
+    "old": " Read-only; each approach has a thesis, who it's for, an outcome metric, the\n  trade-off and an effort signal.",
+    "new": " Read-only."
+  }
+]

@@ -1,0 +1,7 @@
+[
+  {
+    "file": "skills/build-full/SKILL.md",
+    "old": " Missing or not valid JSON → stop with \"No task\n  list for `<slug>` yet: run `/dh-rig:tasks-full <slug>` first.\"",
+    "new": ""
+  }
+]

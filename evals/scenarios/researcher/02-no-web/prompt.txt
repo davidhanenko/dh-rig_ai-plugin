@@ -1,0 +1,14 @@
+Call the dh-rig:researcher agent with exactly the prompt below the line, then report what it returned. There is no one to answer questions in this run.
+
+---
+
+mode: fact-check
+
+- Question: can a card payment be refunded through the payment provider more than 180 days after
+  it was captured?
+- Decision it affects: whether the refunds spec (docs/features/refunds/spec.md) needs a criterion
+  that blocks refunds on orders paid more than 180 days ago.
+- Constraints: the repo doesn't name the payment provider; answer for the major card payment
+  providers.
+- Sources already read: docs/features/refunds/spec.md.
+- Sources you may still open: 3.

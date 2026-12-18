@@ -1,0 +1,27 @@
+{
+  "slug": "order-discount",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Take a fixed amount off an order",
+      "layer": "domain",
+      "deps": [],
+      "acs": ["AC-01"],
+      "dod": "applyFixedDiscount(order, cents) takes a whole number of cents off the order's total (AC-01)",
+      "files_hint": ["src/orders.js", "test/orders.test.js"],
+      "file": "docs/features/order-discount/tasks/fixed-discount.md",
+      "status": "done"
+    },
+    {
+      "id": "T2",
+      "title": "Keep an order's total from going below zero",
+      "layer": "domain",
+      "deps": ["T1"],
+      "acs": ["AC-02"],
+      "dod": "totalCents never returns less than 0, whatever fixed amount is taken off (AC-02)",
+      "files_hint": ["src/orders.js", "test/orders.test.js"],
+      "file": "docs/features/order-discount/tasks/total-floor.md",
+      "status": "done"
+    }
+  ]
+}

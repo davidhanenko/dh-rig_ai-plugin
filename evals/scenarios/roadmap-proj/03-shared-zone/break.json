@@ -1,0 +1,27 @@
+[
+  {
+    "file": "skills/roadmap-proj/SKILL.md",
+    "old": "- **Steps in one wave don't share a zone,** so they can run as parallel lanes, for example in\n  worktrees. Zones come from the map; with no map, a zone that isn't a real path is marked `(new)`.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/roadmap-proj/SKILL.md",
+    "old": ", \"do these two steps touch the same files\"",
+    "new": ""
+  },
+  {
+    "file": "skills/roadmap-proj/SKILL.md",
+    "old": "4. Every zone in Execution path is a real path (`test -e`) or marked `(new)`.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/roadmap-proj/templates/roadmap.md",
+    "old": "\nSteps in one wave (`1 ∥ 4`) touch different zones, the modules or UI areas from\ndocs/architecture.md, so they can run as parallel lanes. With no map, a zone that isn't a real\npath is marked `(new)`.",
+    "new": ""
+  },
+  {
+    "file": "skills/roadmap-proj/templates/roadmap.md",
+    "old": "| 2 | 2 | <zone> (new) | — |",
+    "new": "| 2 | 2 | <zone> | — |"
+  }
+]

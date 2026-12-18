@@ -1,0 +1,47 @@
+[
+  {
+    "file": "skills/data-model-full/SKILL.md",
+    "old": "- **Migrations wait in the feature folder.** Each one goes in\n  `docs/features/<slug>/migrations/<NN>_<verb>_<entity>/`, where `NN` is its order within the\n  feature. Never in the repo's real migrations folder, never as an edit to the real model file\n  (`schema.prisma`, `models.py`, …), and nothing is run against a database. build-full gives it its\n  real number or timestamp when it puts it live, so two features never take the same one.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/data-model-full/SKILL.md",
+    "old": "4. Nothing was written to the repo's real migrations folder or its real model file.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/data-model-full/SKILL.md",
+    "old": ", staged until build-full applies them",
+    "new": ""
+  },
+  {
+    "file": "skills/data-model-full/SKILL.md",
+    "old": "   - **Review:** `data-model.md` and `docs/features/<slug>/migrations/`.",
+    "new": "   - **Review:** `data-model.md` and the migrations."
+  },
+  {
+    "file": "skills/data-model-full/SKILL.md",
+    "old": "`docs(<scope>): <slug>\n   migrations` (every staged folder together)",
+    "new": "`docs(<scope>): <slug> migrations`"
+  },
+  {
+    "file": "skills/data-model-full/SKILL.md",
+    "old": " but they\nwait in the feature folder: build-full puts them live when it builds the feature, so nobody can\nrun a half-designed schema by accident.",
+    "new": " and they\ngo in the repo's migrations folder."
+  },
+  {
+    "file": "skills/data-model-full/SKILL.md",
+    "old": "3. Every change has a staged migration in the repo's format,",
+    "new": "3. Every change has a migration in the repo's format,"
+  },
+  {
+    "file": "skills/data-model-full/references/migration-formats.md",
+    "old": "Each change gets `docs/features/<slug>/migrations/<NN>_<verb>_<entity>/`, `NN` in order within the\nfeature (`01_create_payout`, `02_add_payout_status`).",
+    "new": "Each change goes in the repo's migrations folder, with the repo's next free number."
+  },
+  {
+    "file": "skills/data-model-full/templates/data-model.md",
+    "old": "<each staged folder `migrations/<NN>_<verb>_<entity>/`, in order>",
+    "new": "<each migration written, in order>"
+  }
+]

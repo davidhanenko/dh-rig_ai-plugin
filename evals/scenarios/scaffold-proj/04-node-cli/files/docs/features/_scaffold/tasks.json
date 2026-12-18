@@ -1,0 +1,13 @@
+{
+  "slug": "_scaffold",
+  "tasks": [
+    { "id": "S1", "title": "Create the folder structure and the entry point", "layer": "scaffold", "deps": [],
+      "acs": [], "dod": "node --check bin/tally.js passes; tally --help prints usage and exits 0", "files_hint": ["bin/tally.js", "src/count.js", "package.json"] },
+    { "id": "S2", "title": "Set up the test harness and a smoke test", "layer": "scaffold", "deps": ["S1"],
+      "acs": [], "dod": "npm test runs node --test green; the smoke test runs tally --help", "files_hint": ["test/"] },
+    { "id": "S4", "title": "Add the CI workflow: build and test", "layer": "scaffold", "deps": ["S2"],
+      "acs": [], "dod": "the CI config is valid and runs build_cmd and test_cmd", "files_hint": [".github/workflows/"] },
+    { "id": "S5", "title": "Write CLAUDE.md from the foundation", "layer": "scaffold", "deps": ["S1"],
+      "acs": [], "dod": "CLAUDE.md matches the map and has the knowledge-layout sections", "files_hint": ["CLAUDE.md"] }
+  ]
+}

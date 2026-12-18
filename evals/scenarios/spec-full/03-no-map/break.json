@@ -1,0 +1,7 @@
+[
+  {
+    "file": "skills/spec-full/SKILL.md",
+    "old": "  - `docs/architecture.md`. Absent → one line suggesting `/dh-rig:init-proj`, then go on;\n",
+    "new": "  - `docs/architecture.md`;\n"
+  }
+]

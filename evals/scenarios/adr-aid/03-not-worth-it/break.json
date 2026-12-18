@@ -1,0 +1,22 @@
+[
+  {
+    "file": "skills/adr-aid/SKILL.md",
+    "old": "- **Worth a record.** The same [gate](../design-full/references/blast-radius.md) as design-full:\n  hard to undo, seen by more than one part, a real alternative.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/adr-aid/SKILL.md",
+    "old": "2. **Check it's worth a record**, against the [gate](../design-full/references/blast-radius.md):\n   - 2 or 3 yes → go on;\n   - 1 yes → one question, *Record it* or *Leave it*; recommend recording when the yes is \"hard to\n     undo\";\n   - 0 → say which questions said no, and one question: *Write it anyway* or *Don't*.\n\n",
+    "new": ""
+  },
+  {
+    "file": "skills/adr-aid/SKILL.md",
+    "old": " Checks the decision is worth a record and isn't recorded already, and shows the",
+    "new": " Checks the decision isn't recorded already, and shows the"
+  },
+  {
+    "file": "skills/adr-aid/SKILL.md",
+    "old": "What I did: the gate\n     result, the file,",
+    "new": "What I did: the file,"
+  }
+]

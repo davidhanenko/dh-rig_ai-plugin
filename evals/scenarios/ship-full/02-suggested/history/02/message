@@ -1,0 +1,6 @@
+feat(orders): keep an order's total from going below zero
+
+totalCents stops at zero when the discounts come to more than the items.
+
+Task: T2
+AC: AC-02

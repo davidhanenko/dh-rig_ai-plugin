@@ -1,0 +1,10 @@
+/dh-rig:data-model-full refunds
+
+Every answer you would ask me for is below; use them instead of asking me.
+
+My answers, for any question you would ask me:
+- Refund ids: incrementing integers, like orders.
+- What was paid for an order: store it on the order, in cents, as the payment provider confirmed it.
+- The free-text reason: optional, at most 500 characters.
+- For the draft review: Accept.
+- Anything else: take your recommendation.

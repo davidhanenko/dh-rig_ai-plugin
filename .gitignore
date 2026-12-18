@@ -2,3 +2,5 @@ HANDOFF-1.md
 .DS_Store
 .claude/*.local.md
 _testing/
+evals/results/
+PLAN.md

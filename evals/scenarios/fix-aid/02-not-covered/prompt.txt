@@ -1,0 +1,3 @@
+/dh-rig:fix-aid order-discount An operator typed -5.00 as the amount to take off an order, and its total went up by 5.00 instead of the amount being refused.
+
+There is no one to answer questions in this run.

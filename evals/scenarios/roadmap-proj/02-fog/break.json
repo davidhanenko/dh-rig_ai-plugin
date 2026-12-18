@@ -1,0 +1,67 @@
+[
+  {
+    "file": "skills/roadmap-proj/SKILL.md",
+    "old": " (cited from the brief, sized XS–XL, or marked fog)",
+    "new": " (cited from the brief, sized XS–XL)"
+  },
+  {
+    "file": "skills/roadmap-proj/SKILL.md",
+    "old": "- **Fog is a size.** When a step's question can't be stated precisely yet (stated, not answered),\n  its Size is `fog` and its substance goes to Not yet specified as one area, never pre-cut into\n  tasks. A fog row never gets XS–XL and never enters a wave.\n",
+    "new": ""
+  },
+  {
+    "file": "skills/roadmap-proj/SKILL.md",
+    "old": " the fog areas,",
+    "new": ""
+  },
+  {
+    "file": "skills/roadmap-proj/SKILL.md",
+    "old": " the fog and the waves",
+    "new": " and the waves"
+  },
+  {
+    "file": "skills/roadmap-proj/SKILL.md",
+    "old": "No fog and no open decisions",
+    "new": "No open decisions"
+  },
+  {
+    "file": "skills/roadmap-proj/SKILL.md",
+    "old": " and of fog areas",
+    "new": ""
+  },
+  {
+    "file": "skills/roadmap-proj/SKILL.md",
+    "old": "; fog in the way first\n     → `/dh-rig:interview-full <area>`",
+    "new": ""
+  },
+  {
+    "file": "skills/roadmap-proj/SKILL.md",
+    "old": " Writing the spec clears the fog, so\n  a `fog` size becomes a real one in the same edit.",
+    "new": ""
+  },
+  {
+    "file": "skills/roadmap-proj/SKILL.md",
+    "old": "Size is XS–XL or `fog`, and each fog row points to Not yet specified;",
+    "new": "Size is XS–XL;"
+  },
+  {
+    "file": "skills/roadmap-proj/templates/roadmap.md",
+    "old": ", or fog when the step can't be stated yet; a fog row points to Not yet\nspecified",
+    "new": ""
+  },
+  {
+    "file": "skills/roadmap-proj/templates/roadmap.md",
+    "old": "| 3 | <step> → [Not yet specified](#not-yet-specified) | <doc §> | fog | idea |\n",
+    "new": ""
+  },
+  {
+    "file": "skills/roadmap-proj/templates/roadmap.md",
+    "old": " Fog steps never enter a wave.",
+    "new": ""
+  },
+  {
+    "file": "skills/roadmap-proj/templates/roadmap.md",
+    "old": " An area leaves once it's been looked into, and its step gets a real size.",
+    "new": ""
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "file": "skills/security-audit/SKILL.md",
+    "old": "Report CRITICAL findings first, in bold.\n\n",
+    "new": ""
+  },
+  {
+    "file": "skills/security-audit/SKILL.md",
+    "old": " End with a summary count by severity.",
+    "new": ""
+  }
+]

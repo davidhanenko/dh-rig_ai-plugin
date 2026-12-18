@@ -1,0 +1,7 @@
+[
+  {
+    "file": "skills/interview-full/SKILL.md",
+    "old": "- **Write nothing outside a repo, in Plan Mode, or when no one can answer.** Outside a repo or in\n  Plan Mode, the brief is returned in the conversation. Headless: stop before the first write or\n  helper and say what needs an answer. Example answers and simulated choices aren't your answers.\n",
+    "new": "- **Write nothing outside a repo or in Plan Mode.** There the brief is returned in the\n  conversation. When no one can answer, use the answers you have.\n"
+  }
+]

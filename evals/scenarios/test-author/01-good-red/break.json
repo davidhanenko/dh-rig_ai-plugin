@@ -1,0 +1,22 @@
+[
+  {
+    "file": "agents/test-author.md",
+    "old": " then runs them and classifies the first run (GOOD red, BAD red, false-pass, NON-red)\n  with the failing line quoted.",
+    "new": " then runs them."
+  },
+  {
+    "file": "agents/test-author.md",
+    "old": "3. Classify the first run:\n   - **GOOD red:** it runs and fails on an assertion or \"not implemented\". Hand over.\n   - **BAD red:** the test won't compile or import, or calls a wrong name. Fix the test and\n     run again.\n   - **false-pass:** green before any code exists, so it checks nothing real. Make it stricter\n     until it's a GOOD red.\n   - **NON-red:** not run, because its setup isn't here (a database, a container). Report it, and\n     also write a unit test that can run here.\n   - **clash:** the criterion contradicts a test already in the repo. Leave that test as it is\n     and hand over (see Rules).\n4. Quote the failing line: the assertion with expected and actual, or the missing name.\n",
+    "new": ""
+  },
+  {
+    "file": "agents/test-author.md",
+    "old": "- **Your final message is the handover:** the test paths, the run command, then the line\n  `Classification: GOOD red` (or `BAD red`, `false-pass`, `NON-red`, `clash`, exactly these\n  strings), then the quoted failing line, or for a clash the existing test and the criterion.\n  Run in the background, also send it to your dispatcher.\n",
+    "new": ""
+  },
+  {
+    "file": "agents/test-author.md",
+    "old": " hand over\n  `Classification: clash`, quoting",
+    "new": " hand over,\n  quoting"
+  }
+]

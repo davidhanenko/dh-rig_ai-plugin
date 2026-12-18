@@ -1,0 +1,1 @@
+/dh-rig:data-model-full checkout-copy

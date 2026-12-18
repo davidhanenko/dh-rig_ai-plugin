@@ -1,0 +1,12 @@
+[
+  {
+    "file": "agents/implementer.md",
+    "old": "- **Your final message is the handover:** the files changed, the gate results, and as the last\n  line `Status: GREEN-and-gated` or `Status: ESCALATED — <reason>`, exactly these strings. Run in\n  the background, also send it to your dispatcher.\n",
+    "new": ""
+  },
+  {
+    "file": "agents/implementer.md",
+    "old": "stop with `Status: ESCALATED`, quoting",
+    "new": "stop, quoting"
+  }
+]

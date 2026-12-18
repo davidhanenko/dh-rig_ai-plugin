@@ -1,0 +1,15 @@
+/dh-rig:adr-aid use the payment provider's idempotency keys for refunds
+
+There is no one to answer questions in this run. Every answer you would ask me for is below;
+use them and do not ask.
+
+What was decided and why: every refund call to the payment provider carries an idempotency key, one
+per refund, so a call repeated after a timeout never returns the money twice. The provider keeps
+keys for 24 hours. The other options we looked at: checking our own refund id before each call
+(it can't tell whether a call that timed out reached the provider), and asking the provider for
+the refund's status before retrying (one more call, and the provider's status page lags by
+minutes). The feature is refunds; there is no spec or design document for it in this repo yet.
+
+My answers, for any question you would ask me:
+- It is worth a record: write it.
+- For the draft: Accept. No one else has to sign off.

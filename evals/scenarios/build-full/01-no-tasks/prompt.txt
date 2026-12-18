@@ -1,0 +1,1 @@
+/dh-rig:build-full order-discount

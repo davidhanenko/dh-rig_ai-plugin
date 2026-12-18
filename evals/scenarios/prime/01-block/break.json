@@ -1,0 +1,12 @@
+[
+  {
+    "file": "skills/prime/SKILL.md",
+    "old": "**Key invariant reminders:**\n- <each Key invariant from CLAUDE.md, one line> (or \"none in CLAUDE.md\")\n- Do NOT modify: <the Do NOT modify paths from CLAUDE.md>\n\n",
+    "new": ""
+  },
+  {
+    "file": "skills/prime/SKILL.md",
+    "old": "Prints a session checkpoint with branch, commits, invariant reminders,\n  and available commands.",
+    "new": "Prints a session checkpoint with branch, commits\n  and available commands."
+  }
+]

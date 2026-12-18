@@ -1,0 +1,22 @@
+[
+  {
+    "file": "skills/research/SKILL.md",
+    "old": "Checks installed version first, fetches docs,",
+    "new": "Fetches docs,"
+  },
+  {
+    "file": "skills/research/SKILL.md",
+    "old": "### Step 3: Check Installed Version\n\nRead the installed version from the project's package manager (e.g. `npm ls <package>`, `pip show <package>`, `go list -m <module>`, the lockfile). This ensures we fetch docs for the correct version.\n\n",
+    "new": ""
+  },
+  {
+    "file": "skills/research/SKILL.md",
+    "old": "Installed version: <version>\n",
+    "new": ""
+  },
+  {
+    "file": "skills/research/SKILL.md",
+    "old": "- Always check the installed version BEFORE fetching docs — don't assume latest\n",
+    "new": ""
+  }
+]

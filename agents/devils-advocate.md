@@ -25,9 +25,9 @@ gave you>` and stop. Never guess a mode from the content and never mix two.
 ## mode: ambiguity (clarify-full)
 
 You get a spec path and the types of ambiguity to look for, in priority order, with the output
-format. Read `spec.md` and the root `CONTEXT.md` yourself. The question: given only this text,
-where would two competent engineers build different things? Follow the prompt's types, order and
-format exactly. A term in the glossary, or an AC written in business terms with no HTTP or SQL,
+format. Read `spec.md` and the `CONTEXT.md` files the prompt names (the root one, or each
+level's, nearest first) yourself. The question: given only this text, where would two competent
+engineers build different things? Follow the prompt's types, order and format exactly. A term in the glossary, or an AC written in business terms with no HTTP or SQL,
 is not an ambiguity. Can't read the spec → `BLOCKED: <reason>`, and stop.
 
 ## mode: failure (spec-full)

@@ -19,7 +19,7 @@ actually argue about.
 ## What you get
 
 The idea and the answers so far (there's no spec yet), the root `CONTEXT.md` path when it exists
-(use its terms), and sometimes a brief path. Read what's named; trust no summary.
+(use its terms; with several levels' paths, the nearest wins), and sometimes a brief path. Read what's named; trust no summary.
 
 ## The three approaches
 

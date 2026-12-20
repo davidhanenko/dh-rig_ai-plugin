@@ -43,7 +43,8 @@ Agents open these themselves; build-full doesn't paste them into prompts.
 - `sad.md` and the Accepted ADRs (`docs/adr/`, chosen by area from its `README.md`): the parts,
   the flows with their failures, the decisions already made.
 - `docs/architecture.md`: the repo's conventions (wiring, errors, IDs, tests, migrations, the
-  frontend) and the closest existing code to copy.
+  frontend) and the closest existing code to copy. In a module, its map first, then the
+  project's.
 - `docs/design-system.md` and `screens.md`: for UI tasks (below).
 
 ## Staged migrations go live first
@@ -63,7 +64,9 @@ the repo's own tool format, so nothing touches a real database before the build.
 Then apply it and undo it on a throwaway database; the task's tests run against the result. The
 commit carries the live migration and the model file. The staged folder stays as the record and
 isn't edited. A migration task with no staged folder is a mismatch between tasks-full and
-data-model-full: report it, never write a migration to fill it.
+data-model-full: report it, never write a migration to fill it. In a module whose live migrations
+folder or model file is outside its writable paths, the task is `blocked` /
+`Needs project: put <slug>'s migrations live (<folder>)` before anything is written.
 
 ## UI tasks
 
@@ -81,6 +84,7 @@ screenshot when the repo has them), found like any other command.
 ## The branch and the working tree
 
 - `branch_strategy: feature` and the repo is on its default branch → create a feature branch
-  before the first commit.
+  before the first commit. In a module, it's `feat/<module>-<slug>`, so two modules' features with
+  one slug never share a branch.
 - Changes you already have in the tree are left alone: each task touches only its `files_hint`
   and commits only its own paths.

@@ -50,6 +50,7 @@ hand always runs.
 |---|---|---|
 | `interview-full` | the idea itself isn't settled: the problem, the outcome or the scope | spec-full, before it starts |
 | `roadmap-proj` | the work splits into several features, each with its own flow (XL) | interview-full, spec-full |
+| `init-proj --in <module>` | the idea is one module's whole direction: several features inside one module's folder ([wrappers.md](./wrappers.md#a-module-is-never-a-feature)); the module already has a map → `roadmap-proj --in <module>` instead | interview-full, spec-full |
 | `clarify-full` | the spec has §8 open questions, or an AC was flagged vague | spec-full |
 | `ux-full` | several screens, or UI criteria with branches | spec-full, clarify-full, design-full, data-model-full, api-full |
 | `design-full` | a new module or service, a new outside integration, or a decision that's hard to undo | spec-full, clarify-full, tasks-full (from its design notes) |

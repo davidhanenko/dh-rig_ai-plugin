@@ -14,6 +14,8 @@ Create a structured pull request for the current branch.
 
 ## Process
 
+**Where:** the wrapper per [wrappers](../_shared/wrappers.md#finding-the-wrapper): with module levels, the level the branch's feature lives in (`feat/<module>-<slug>` names it). Its `docs/roadmap.md` is the one to update, and the invariants come from every `CLAUDE.md` in its chain.
+
 ### Step 1: Gather Context
 
 `<base>` is the branch the user names, else the repo's default branch (`gh repo view --json defaultBranchRef --jq .defaultBranchRef.name`).

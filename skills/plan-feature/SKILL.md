@@ -50,6 +50,8 @@ When a task says "follow X pattern" or "like we have for Y":
 
 ## Process
 
+**Where:** the wrapper per [wrappers](../_shared/wrappers.md#finding-the-wrapper). Every `docs/…` path in this skill is in it, except `docs/research/`, which is at the git root for the whole repo. In a module, `CLAUDE.md` and the ADRs are read for each level in the chain, and nothing is planned outside the module's writable paths. A slug that names a module with its own level gets no plan ([wrappers](../_shared/wrappers.md#a-module-is-never-a-feature)).
+
 ### Step 1: Understand the Feature
 
 Restate what is being asked in 2-3 sentences. Identify:
@@ -72,7 +74,7 @@ Search for:
 
 ### Step 3: Identify Invariants at Risk
 
-Check each invariant against the proposed changes. Mark as "at risk" or "not affected". The rows come from CLAUDE.md's Key invariants and Do NOT modify list, the invariants in the guide for each touched area, and the Accepted ADRs found in Step 1:
+Check each invariant against the proposed changes. Mark as "at risk" or "not affected". The rows come from CLAUDE.md's Key invariants and Do NOT modify list, the invariants in the guide for each touched area, and the Accepted ADRs found in Step 1 (in a module, those of each level in the chain):
 
 | Invariant | Status | Notes |
 |---|---|---|
@@ -86,6 +88,8 @@ For each file that needs changes, specify:
 - **Why** the change is needed
 
 Organize changes into **ordered tasks** that can be implemented and validated independently.
+
+In a module with its own level, every file is inside the module's writable paths. A change needed elsewhere (the hub registering it, a root dependency) is no task: it's a `Needs <level>: <what> (<paths>)` line at the end of Affected Files, planned at that level with `/dh-rig:plan-feature <slug> --in <level>`.
 
 ### Step 5: Save the Plan
 
@@ -135,7 +139,7 @@ Status: draft
 
 ## Rules
 
-- **Never plan edits to** the paths in CLAUDE.md's Do NOT modify list, or `.env*`
+- **Never plan edits to** the paths in CLAUDE.md's Do NOT modify list, or `.env*`, or, in a module, anything outside its writable paths
 - **Always include** test changes in the plan — no feature without tests
 - **Always include** a validation command for each task
 - **If a guide names tests that must run** for the touched area, the plan MUST include them as a validation step
@@ -145,4 +149,4 @@ Status: draft
 - **ALWAYS save useful research** to `docs/research/` immediately after obtaining it — never let agent results vanish into context
 - **When referencing patterns** ("like the settings page", "same as the checkout modal"), read the actual component and list specific artifacts before planning
 
-After saving, print: `Plan saved to docs/features/<slug>/plan.md — review and run /dh-rig:execute <slug> to implement.`
+After saving, print: `Plan saved to docs/features/<slug>/plan.md — review and run /dh-rig:execute <slug> to implement.` In a module, the path starts at the git root and the command carries `--in <module>`; each `Needs <level>` line gets its own command.

@@ -19,15 +19,17 @@ Chain the tasks that must not run together, by adding a dep before the waves are
 
 1. **Ready tasks:** the wave's tasks whose deps are all `done`. A task whose dep is `blocked` is
    set `blocked` / `dep T<n> blocked` and doesn't start.
-2. **One worktree per task:** `git worktree add .worktrees/<slug>-<id> HEAD`. HEAD already holds
-   every earlier wave's commits.
+2. **One worktree per task:** `git worktree add .worktrees/<slug>-<id> HEAD` (in a module,
+   `.worktrees/<module>-<slug>-<id>`, at the git root). HEAD already holds every earlier wave's
+   commits.
 3. **Build them at once,** up to `max_parallel_agents`, the rest queued: test-author, then
    implementer, each given the task's worktree path and told to work only there, per the
    [cycle](cycle.md). Both stages of a task use the same worktree, so the implementer sees the
    test. Give each agent the worker preamble from
    [agent-roster](../../_shared/agent-roster.md#the-shared-agent-contract-every-spawned-agent).
 4. **Close the wave,** in the main checkout, task by task in dependency order:
-   - gate green → apply its changes (`git -C <worktree> diff --binary HEAD`, plus new files, with
+   - gate green, and in a module every changed path inside its writable paths (else `blocked`,
+     per the [cycle](cycle.md#commit)) → apply its changes (`git -C <worktree> diff --binary HEAD`, plus new files, with
      `git apply --3way`), set `done` / `COMMIT`, commit its paths with the status files and its
      trailers. A conflict means two tasks overlapped: stop and sort it out before anything else
      is committed;

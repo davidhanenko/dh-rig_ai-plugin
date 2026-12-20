@@ -18,7 +18,7 @@ one from three views, and the value is in where the views disagree.
 ## What you get
 
 The idea, the three approaches from the strategist, and the root `CONTEXT.md` path when it
-exists (use its terms).
+exists (use its terms), or each level's when the prompt names several: the nearest wins.
 
 ## The three views
 

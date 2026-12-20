@@ -61,7 +61,8 @@ line each, with the goal or constraint behind it and its ADR when the gate fired
 <!-- instruction: every file or folder this piece adds or changes: where it lives, new or changes,
 what it owns, what it calls or is called by, and the existing file it's built like. From the map
 and the code scan. Nothing like it in the repo → "nothing to copy". A part only one file may write
-says so. -->
+says so. In a module with its own level, every path is inside the module's writable paths; a change
+needed elsewhere goes in §11 as `Needs <level>: <what> (<paths>)`. -->
 
 - `<path>`, <new | changes>: <what it owns>. <Called by | Calls>: <part or SCR-NN>. Build like
   `<file>` | nothing to copy.
@@ -135,7 +136,7 @@ stage. -->
 
 ## 12. Words
 
-<!-- instruction: new terms go into the root CONTEXT.md; this point only lists them. None → "No new
-terms". -->
+<!-- instruction: new terms go into the root CONTEXT.md (in a module, the module's); this point
+only lists them. None → "No new terms". -->
 
 New terms, in `CONTEXT.md`: <term>, <term>

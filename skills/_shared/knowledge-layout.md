@@ -3,6 +3,10 @@
 Every path the skills read and write, who writes each file, and how the quick flow uses what the spec
 flow leaves. Read by every skill that looks for or writes project knowledge.
 
+Every path here is inside the wrapper the run works in: the repo root, or a module folder with a map
+of its own ([wrappers.md](./wrappers.md)). The rows marked *repo-wide* stay at the git root, whatever
+the wrapper.
+
 | What | Where |
 |---|---|
 | Rules for the agent | `CLAUDE.md`, ≤150 lines: What this is · Commands · Key invariants · Do NOT modify · Guides · Commit scopes · Working rules |
@@ -10,17 +14,32 @@ flow leaves. Read by every skill that looks for or writes project knowledge.
 | The design canon | `docs/design-system.md` (design-system-proj) |
 | Rules for one subsystem | `docs/guides/<area>.md`, or wherever CLAUDE.md's Guides table points, with the paths that trigger reading it |
 | The product | `docs/idea-brief.md` (interview-full), `docs/roadmap.md` (roadmap-proj) |
-| The glossary | `CONTEXT.md` at the root, one for the whole project; spec-full, clarify-full, ux-full and design-full add the terms they agree with you, one line each |
-| Decisions | `docs/adr/` + its `README.md` index ([adr.md](./adr.md)) |
+| The glossary | `CONTEXT.md` at the wrapper's root, one per wrapper, read nearest first (a feature folder's, the module's, the project's); spec-full, clarify-full, ux-full and design-full add the terms they agree with you to the wrapper's own file, one line each |
+| Decisions | `docs/adr/` + its `README.md` index, one numbering per wrapper ([adr.md](./adr.md)) |
 | A feature's work, both flows | `docs/features/<slug>/` (below) |
-| Research notes | `docs/research/<topic>.md` |
-| Enforcement | `.claude/settings.json` deny rules for Do NOT modify paths and `.env*` (Claude Code) |
-| dh-rig settings | `.claude/dh-rig.local.md`, not committed ([settings-file.md](./settings-file.md)) |
+| Research notes | `docs/research/<topic>.md`, *repo-wide* |
+| Enforcement | `.claude/settings.json` deny rules for Do NOT modify paths and `.env*` (Claude Code), *repo-wide* |
+| dh-rig settings | `.claude/dh-rig.local.md`, not committed, *repo-wide* ([settings-file.md](./settings-file.md)) |
 
 Rules:
 - One fact lives in one place; everything else links to it.
 - Enforce rules with deny rules and hooks where the tool has them.
 - Files the project already has are adopted where they are.
+- A run writes only inside its wrapper, and reads its parents' files too
+  ([wrappers.md](./wrappers.md#read-up-write-home)).
+
+## A module's own docs
+
+A module with its own level keeps the same layout inside its folder. What's different:
+
+| What | Where, inside the module's folder |
+|---|---|
+| The marker and the map | `docs/architecture.md`, with `level: module` and `owns:` in its frontmatter (init-proj) |
+| Rules for the agent | `CLAUDE.md`, ≤80 lines, only what the project's `CLAUDE.md` doesn't already say; both hold |
+| The glossary | `CONTEXT.md`, the module's own terms |
+| The module's direction | `docs/idea-brief.md` (interview-full), `docs/roadmap.md` (roadmap-proj) |
+| Decisions | `docs/adr/`, its own numbering |
+| Its features | `docs/features/<slug>/`, the same files as at the project level |
 
 ## Inside `docs/features/<slug>/`
 

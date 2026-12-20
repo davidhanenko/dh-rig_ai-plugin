@@ -23,7 +23,8 @@ outputs.
 
 ## mode: competitive (spec-full)
 
-You get the idea, the answers so far and the root `CONTEXT.md` path. Find how 3–5 products or
+You get the idea, the answers so far and the root `CONTEXT.md` path (or each level's, nearest
+first). Find how 3–5 products or
 adjacent tools already solve the problem: search the problem, not a product you assume exists,
 and open the page before you write down a feature. Describe what each does for the user, never
 how it's built.

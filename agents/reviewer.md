@@ -25,7 +25,10 @@ Read everything yourself, never from a summary:
 - `spec.md` §5, the criteria the change claims (its `AC:` lines, the tasks' `acs`);
 - what it must respect, when present: `sad.md`, `data-model.md`, `contracts/`, `screens.md`;
 - `docs/adr/README.md`, then each Accepted ADR whose area the diff touches
-  ([adr.md](../skills/_shared/adr.md)). Proposed and Superseded ones aren't enforced.
+  ([adr.md](../skills/_shared/adr.md)). Proposed and Superseded ones aren't enforced;
+- with module levels ([wrappers.md](../skills/_shared/wrappers.md)), the prompt names the level
+  the change belongs to and its writable paths, and the rules and ADR index of each level in its
+  chain: a parent's Accepted ADR holds in the module too.
 
 review-full may also send a **criteria table**, one row per criterion, and a list of extra
 checks; on a large feature it may ask you for only part of the review. Do what the prompt asks,
@@ -44,11 +47,14 @@ a UI criterion with only a backend test, and a criterion in scope with nothing a
   concurrent, repeated), the framework's own rules.
 - **The repo's way:** the patterns already used in that layer; it stays inside its files; no test
   was weakened.
+- **Its level:** with module levels, a changed path outside the writable paths in the prompt is
+  CRITICAL, "writes outside its level", naming the level that owns it.
 - **Security:** who the user is comes from the session, never the input; no new path for
   injection or a data leak; no secret in a log.
 - **The rules:** each Key invariant, Do NOT modify path and guide rule against the diff, searched
   in the code (`qmd search` when installed, else Grep); each Accepted ADR in its area. A
-  contradiction cites it: "contradicts ADR-0007".
+  contradiction cites it: "contradicts ADR-0007" (a parent's, from a module:
+  "contradicts project/ADR-0007").
 - **Every build:** where CLAUDE.md names a difference between builds (dev and production, two
   targets), check the change works in each.
 

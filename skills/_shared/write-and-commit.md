@@ -57,6 +57,10 @@ English, conventional. **`<scope>` is the repo's own:**
   feature's commits stay easy to find: `docs(orders): checkout-v2 spec.md`.
 - No such section → the slug is the scope, not repeated after the colon:
   `docs(checkout-v2): spec.md`. No slug either (a fix with no spec) → no scope.
+- **In a module with its own level** ([wrappers.md](./wrappers.md#names)): the module's scope,
+  always. A feature's document names the slug after the colon (`docs(billing): refunds spec.md`),
+  and a document with no scope at the project level takes the module's
+  (`docs(billing): architecture.md`, `docs(billing): roadmap.md`).
 
 The subjects:
 
@@ -65,7 +69,7 @@ The subjects:
 - **A roadmap status:** `docs(<scope>): <slug> roadmap.md <status>` (`spec'd`, `building`,
   `in review`, `shipped`).
 - **A project document:** no scope: `docs: architecture.md`, `docs: CONTEXT.md`,
-  `docs: ADR-0004 <title>`.
+  `docs: ADR-0004 <title>`. In a module, the module's scope: `docs(billing): ADR-0002 <title>`.
 - **Code:** its own type (`feat`, `fix`, `refactor`, `test`) and the same `<scope>`, per
   build-full and fix-aid: `feat(orders): <task title>`. Its `Task:` line ties it to the feature.
 
@@ -78,6 +82,11 @@ git commit -m "docs(<scope>): <slug> <file>" -- <paths>
 ```
 
 - `-- <paths>` commits only those paths; anything else you've staged stays staged and out.
+- `<paths>` are inside the wrapper's writable paths, or repo-wide files
+  ([wrappers.md](./wrappers.md#read-up-write-home)); a path outside them is never committed.
+- When a skill asks whether commits changed anything outside `docs/` (init-proj's freshness check,
+  ship-full's gate), `docs/` means every wrapper's docs folder: the root `docs/` and each module's
+  `<module>/docs/`.
 - Never `git add -A` or `git add .`, `--no-verify`, `--amend`, or a force.
 - Nothing changed → no commit, and no empty commit.
 - After the run's last commit, run `qmd embed` once when qmd is installed (`command -v qmd`), so

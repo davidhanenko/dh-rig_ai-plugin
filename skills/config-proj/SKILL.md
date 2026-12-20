@@ -33,7 +33,9 @@ This skill is the conversation on top of them.
 
 ## Inputs
 
-Nothing is required; an empty repo works. If the file exists, it's read and edited in place.
+Nothing is required; an empty repo works. If the file exists, it's read and edited in place. The
+file and `.gitignore` are at the git root (`git rev-parse --show-toplevel`), whichever folder this
+runs from: one settings file serves every level ([settings-file](../_shared/settings-file.md)).
 
 ## Steps
 

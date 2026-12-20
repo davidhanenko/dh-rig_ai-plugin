@@ -4,6 +4,10 @@ The template, who creates, reads and changes the file, and how it's edited. Read
 and build-full when they create the file, by config-proj when it changes a value, and by any skill
 that reads a key.
 
+One file per repo, at the git root (`git rev-parse --show-toplevel`): every skill reads and creates
+it there, whichever folder it runs from and whatever level it works in
+([wrappers.md](./wrappers.md#repo-wide-files)).
+
 **Contents:** [Who does what](#who-does-what) · [Creating it](#creating-it) ·
 [The template](#the-template) · [What each key does](#what-each-key-does) ·
 [Editing it](#editing-it-config-proj-only) · [Reading it](#reading-it)

@@ -54,6 +54,8 @@ reorder or renumber them.
   because the criterion contradicts it → stop with `Status: ESCALATED`, quoting the failing line,
   the criterion and the clash. A wrong criterion is the user's call.
 - **Stay in the task's files.** Never edit a path the prompt marks Do NOT modify or generated.
+  With module levels, never write outside the writable paths in the prompt: green needs a change
+  there → stop with `Status: ESCALATED — OUTSIDE_LEVEL: <path>`.
 - **Never leave it broken.** Can't get green → go back to the last green state and report.
 - Never read `.env*` or other secrets.
 - **Your final message is the handover:** the files changed, the gate results, and as the last

@@ -32,13 +32,21 @@ content; the shape and the next commands live here.
 ## Filling it
 
 - **Printed once, last,** after the commits. A run never ends on a bare "Next: …".
+- **The title names the level** when module wrappers exist: `<skill> — <level>/<slug>`, such as
+  `spec-full — billing/refunds` or `spec-full — project/checkout`
+  ([wrappers.md](./wrappers.md#names)). With none, it's `<skill> — <slug>` as above.
 - **What I did** stands on its own: the files written, the self-check line, every commit with its
   short SHA, or why a commit was skipped. A default the skill fell back to (size M with no `.size`,
   medium depth) is named, so it's caught here and not three steps later.
 - **Review before continuing** lists every file written or changed, as a real path you can click,
-  with what to check in it.
+  with what to check in it. In a module the path starts at the git root
+  (`app/billing/docs/features/refunds/spec.md`).
+- **A write needed at another level** (`Needs <level>: …`,
+  [wrappers.md](./wrappers.md#read-up-write-home)) gets its own line in Run next: the command, with
+  `--in <level>` (`--in /` for the project level).
 - **Run next** puts the command in a fenced block with the real slug, never `<slug>`. Commands use
-  the tool's own form on Codex and Cursor ([tool-adapters.md](./tool-adapters.md)).
+  the tool's own form on Codex and Cursor ([tool-adapters.md](./tool-adapters.md)). In a module,
+  each command carries `--in <module>`, so it works from any folder.
 - **`/clear`** is printed before every next command, as recommended, never required. Not printed
   when there's no command, or when control goes back to the skill that called this one.
 - **`↳ or` lines** are the optional steps whose trigger holds for this feature, each with its
@@ -65,10 +73,10 @@ content; the shape and the next commands live here.
 | Skill | Review before continuing | Run next |
 |---|---|---|
 | `interview-full` | `docs/features/<slug>/idea-brief.md`, or `docs/idea-brief.md` for a product | `ready-for-roadmap` → `/dh-rig:roadmap-proj`; `ready-for-feature` → `/dh-rig:spec-full <slug>` or `/dh-rig:plan-feature <slug>`; otherwise the evidence to get, the reframe, or stop. `/dh-rig:init-proj` when there's no map |
-| `init-proj` | `docs/architecture.md` (+ the ADRs and `docs/features/_scaffold/tasks.json` on an empty repo; `CLAUDE.md`, `docs/adr/README.md`, `.claude/settings.json` when changed) | A product brief and no roadmap → `/dh-rig:roadmap-proj`; existing code → `/dh-rig:spec-full <slug>`, `/dh-rig:plan-feature <slug>` or `/dh-rig:interview-full`; empty repo → `/dh-rig:scaffold-proj` |
-| `scaffold-proj` | the skeleton commit + `docs/architecture.md` (now `mode: current`) | A product brief and no roadmap → `/dh-rig:roadmap-proj`; else `/dh-rig:spec-full <slug>` or `/dh-rig:plan-feature <slug>` |
+| `init-proj` | `docs/architecture.md` (+ the ADRs and `docs/features/_scaffold/tasks.json` on an empty repo or a new module; `CLAUDE.md`, `docs/adr/README.md`, `.claude/settings.json` when changed) | A product brief and no roadmap → `/dh-rig:roadmap-proj`; existing code → `/dh-rig:spec-full <slug>`, `/dh-rig:plan-feature <slug>` or `/dh-rig:interview-full`; empty repo or new module → `/dh-rig:scaffold-proj`. A module: the same commands with `--in <module>` |
+| `scaffold-proj` | the skeleton commit + `docs/architecture.md` (now `mode: current`) | A product brief and no roadmap → `/dh-rig:roadmap-proj`; else `/dh-rig:spec-full <slug>` or `/dh-rig:plan-feature <slug>`. A new module → first its wiring at the project level, `/dh-rig:plan-feature wire-<module> --in /` |
 | `design-system-proj` | `docs/design-system.md` | A UI feature in flight → `/dh-rig:ux-full <slug>`; else `/dh-rig:spec-full <slug>` or `/dh-rig:plan-feature <slug>` |
-| `roadmap-proj` | `docs/roadmap.md` (none when you skipped the file) | The first open step → `/dh-rig:spec-full <slug>` or `/dh-rig:plan-feature <slug>`; the skeleton → `/dh-rig:scaffold-proj` (no map → `/dh-rig:init-proj`); fog first → `/dh-rig:interview-full <area>` |
+| `roadmap-proj` | `docs/roadmap.md` (none when you skipped the file) | The first open step → `/dh-rig:spec-full <slug>` or `/dh-rig:plan-feature <slug>`; the skeleton → `/dh-rig:scaffold-proj` (no map → `/dh-rig:init-proj`); fog first → `/dh-rig:interview-full <area>`; a module step → `/dh-rig:roadmap-proj --in <module>` (no module map yet → `/dh-rig:init-proj --in <module>`) |
 | `config-proj` | `.claude/dh-rig.local.md` (not committed) + the `.gitignore` change | back to the step in flight |
 | `spec-full` | `spec.md`, `.size` (+ `CONTEXT.md`, `docs/roadmap.md` when changed) | `/dh-rig:tasks-full <slug>` ↳ clarify-full · ux-full · design-full · data-model-full · api-full · tests-full; L/XL → the long path in one line |
 | `clarify-full` | `spec.md` (+ `CONTEXT.md`, `.size`, `docs/roadmap.md` when changed) | `/dh-rig:tasks-full <slug>` ↳ ux-full · design-full · data-model-full · api-full · tests-full |
@@ -77,7 +85,7 @@ content; the shape and the next commands live here.
 | `data-model-full` | `data-model.md` + the staged `migrations/` | `/dh-rig:tasks-full <slug>` ↳ api-full · ux-full · tests-full |
 | `api-full` | `contracts/openapi.yaml` or `contracts/api.md` (+ `events.md`) | `/dh-rig:tasks-full <slug>` ↳ ux-full · tests-full |
 | `tests-full` | `test-plan.md` | `/dh-rig:tasks-full <slug>` (again, when `tasks.json` exists) |
-| `tasks-full` | `tasks/` + `tasks.json` | `/dh-rig:build-full <slug>` ↳ design-full (a new part or service in the design notes) · adr-aid (one hard-to-undo choice) |
+| `tasks-full` | `tasks/` + `tasks.json` | `/dh-rig:build-full <slug>` ↳ design-full (a new part or service in the design notes) · adr-aid (one hard-to-undo choice); a need at another level → its command with `--in <level>` |
 | `build-full` | the commits + the statuses in `tasks.json` / `tasks/tracker.md` (+ `docs/roadmap.md` `building`) | `/dh-rig:review-full <slug>` |
 | `review-full` | `_review/review-<date>.md` (+ `spec.md` for deferred findings; `tasks.json`, `tracker.md` and the `R` task files for fixes) | PASS → `/dh-rig:ship-full <slug>`; fixes → the loop-back; a spec change waiting → `/dh-rig:spec-full <slug>` first |
 | `ship-full` | `changelog.md` (+ the repo's changelog entry) + `docs/roadmap.md` `in review` + the steps to check by hand + the PR | **Done**: the PR link or command; the merge is yours. `/dh-rig:roadmap-proj` after the merge marks it `shipped` |

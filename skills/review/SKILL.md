@@ -42,6 +42,8 @@ Review in tier order.
 ### 1.3 Deep-read context
 For Tier 1-2 files: read full file (not just diff), search all call sites of modified public functions/exports, read related test files, check recent git history (`git log --oneline -10 -- <file>`).
 
+With module levels ([wrappers](../_shared/wrappers.md)): a changed file inside a module brings in that module's `CLAUDE.md` and Accepted ADRs on top of the root's. A PR whose feature lives in one module but changes files another level owns is a finding: say which level owns them.
+
 ---
 
 ## PHASE 2: BUILD A LOGICAL MODEL

@@ -22,7 +22,9 @@ A scope (a slug, a folder, a module) and the questions to answer. Typical ones: 
 layout and where each part is wired; the conventions for errors, IDs, tests and migrations, with
 one example each; the existing feature closest to a new one; the build, test and lint commands
 the repo actually uses. From fix-aid: a bug stated as "doing X, expected Y, got Z", to trace to
-its code path.
+its code path. With module levels ([wrappers.md](../skills/_shared/wrappers.md)), a scope that
+names no paths is the writable paths of the level in the prompt; reading past them to answer a
+question (the hub's interface, a parent's convention) is fine, and the answer says so.
 
 ## How you work
 

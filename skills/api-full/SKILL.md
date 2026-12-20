@@ -2,7 +2,7 @@
 name: api-full
 model: inherit
 effort: medium
-argument-hint: "<slug>"
+argument-hint: "<slug> [--in <module>]"
 description: >
   Writes down what a feature's server code takes in, returns and fails with, before it's built:
   contracts/openapi.yaml for an outside HTTP API, a .proto for gRPC, or contracts/api.md for
@@ -55,6 +55,8 @@ as a question instead of a guess. tasks-full, build-full, review-full and ship-f
 
 ## Inputs
 
+- **Where:** the wrapper per [wrappers](../_shared/wrappers.md#finding-the-wrapper); every
+  `docs/…` and `CONTEXT.md` path below is in it, and nothing is written outside it.
 - `<slug>`: the feature. Not given → the one with a `spec.md` and no `contracts/`; several → ask
   which.
 - `docs/features/<slug>/spec.md`: required; its user stories give the operations, its ACs the
@@ -71,10 +73,12 @@ as a question instead of a guess. tasks-full, build-full, review-full and ship-f
     errors come from the ACs only, which usually misses the permission ones; the handoff says so;
   - `docs/architecture.md`: the `## Conventions` API and Errors lines, the IDs, and the
     `### Migrations` heading (the model file, for the existing schema). Missing → one line
-    suggesting `/dh-rig:init-proj`; step 2 scans instead;
-  - `docs/adr/README.md`, opening only the Accepted ADRs about the API, auth or errors;
-  - `CONTEXT.md`, at the repo root and in the feature folder (the feature's wins): its terms are
-    the names in the contract;
+    suggesting `/dh-rig:init-proj`; step 2 scans instead. In a module, the project's map too, for
+    what the module's doesn't set;
+  - `docs/adr/README.md`, opening only the Accepted ADRs about the API, auth or errors; in a
+    module, each level's index;
+  - `CONTEXT.md`, at the repo root and in the feature folder (in a module, the module's too): its
+    terms are the names in the contract. The nearest wins, the feature's first;
   - `docs/features/<slug>/.size`: how much the contract holds. Missing → M, said in the handoff;
   - `docs/features/<slug>/contracts/` from an earlier run;
   - `.claude/dh-rig.local.md`: `auto_commit` and the explorer's model. Missing → the defaults in
@@ -157,7 +161,8 @@ as a question instead of a guess. tasks-full, build-full, review-full and ship-f
    - **Review:** the files in `docs/features/<slug>/contracts/`.
    - **Run next:** `/clear` (recommended), then `/dh-rig:tasks-full <slug>`, plus `↳ or` lines when
      their trigger holds ([size-matrix](../_shared/size-matrix.md#triggers--the-optional-steps)):
-     `ux-full` when complex UX has no `screens.md` yet, `tests-full` for L/XL or when asked.
+     `ux-full` when complex UX has no `screens.md` yet, `tests-full` for L/XL or when asked. In a
+     module, every command carries `--in <module>`.
 
 ## Done when
 

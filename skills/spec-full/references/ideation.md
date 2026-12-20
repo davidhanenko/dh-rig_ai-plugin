@@ -29,7 +29,7 @@ an XS/S feature, the researcher's table may be one `N/A: internal tool` row.
 An agent sees only its prompt ([agent-roster](../../_shared/agent-roster.md)). Put in it:
 - the idea in your words;
 - the step-2 answers;
-- the root `CONTEXT.md` path;
+- the root `CONTEXT.md` path; in a module, each level's, nearest first;
 - the brief path, with the accepted decisions and evidence it holds;
 - the exact gap to close.
 

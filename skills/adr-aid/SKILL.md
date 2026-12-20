@@ -2,7 +2,7 @@
 name: adr-aid
 model: inherit
 effort: high
-argument-hint: "[<slug>] <decision> | <NNNN> | --from <PR | commit range>"
+argument-hint: "[--in <module>] [<slug>] <decision> | <NNNN> | --from <PR | commit range>"
 description: >
   Records one architecture decision made outside a design session as an ADR in
   docs/adr/NNNN-<title>.md, with its row in docs/adr/README.md. Use when the user says "ADR for
@@ -44,16 +44,20 @@ skill is for everything else.
 
 ## Inputs
 
+- **Where:** the wrapper per [wrappers](../_shared/wrappers.md#finding-the-wrapper); every
+  `docs/…` path below is in it, and nothing is written outside it.
 - `<decision>`: what was decided, in a few words; the title comes from it. Not given → taken from
   the conversation, or asked once.
 - `<slug>`: optional, the feature the decision belongs to. It only links the record to the
-  feature's spec and design document; ADRs live in `docs/adr/` for the whole repo.
+  feature's spec and design document; ADRs live in `docs/adr/` for the whole repo, or with module
+  levels for the whole wrapper ([adr](../_shared/adr.md#where-they-live)).
 - `<NNNN>`: an existing Proposed record to accept (step 5).
 - `--from <PR number | commit range>`: catch-up. Reads that diff and its messages, lists the
   decisions in it that pass the gate and have no record, and records the ones you pick, one ADR
   each.
 - Read when it's there:
-  - `docs/adr/README.md`, the index; opening only the ADRs whose area matches the decision;
+  - `docs/adr/README.md`, the index; opening only the ADRs whose area matches the decision; in a
+    module, each level's index, nearest first;
   - `docs/features/<slug>/spec.md` and `sad.md`: its key choices, decisions and risks give the
     context and the drivers;
   - `.claude/dh-rig.local.md`: `auto_commit`. Missing → the defaults in
@@ -74,11 +78,19 @@ skill is for everything else.
      undo";
    - 0 → say which questions said no, and one question: *Write it anyway* or *Don't*.
 
+   With module levels, check the paths the decision governs too: some outside the wrapper's
+   writable paths → it's not this level's to record. Say which level owns them all, and point to
+   `/dh-rig:adr-aid --in <level> <decision>`; nothing is written here.
+
 3. **Check it isn't recorded already.** Read `docs/adr/README.md` (create `docs/adr/` and the index
    with its header per [adr](../_shared/adr.md) when missing). Same decision already there:
    - Accepted → the new record supersedes it: the old one gets `status: Superseded by NNNN` and
      today's `updated_at`, and its index row changes too;
    - Proposed → edit that record instead of writing a new one.
+
+   In a module, read each parent's index too: a parent's Accepted record on the same decision
+   already holds here, and one this decision would contradict can only be superseded at its own
+   level (`Needs <level>`).
 
 4. **Draft.** `NNNN` is the highest number in `docs/adr/` plus one, four digits, never reused. Copy
    the template to `docs/adr/NNNN-<decision-in-kebab>.md`; the title names the decision ("Keep one

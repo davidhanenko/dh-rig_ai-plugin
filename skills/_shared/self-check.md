@@ -15,7 +15,8 @@ Done when step.
    which. An item that needs a commit's SHA is marked "after the commits" in Done when, and checked
    then; a failure there is reported, not undone.
 5. **Reported in one line.** *What I did* in the [handoff](./handoff.md) says
-   `self-check: 6/6 pass`, or `self-check: 5/6, <item> failed` with the reason.
+   `self-check: 6/6 pass`, or `self-check: 5/6, <item> failed` with the reason. An item for a case
+   this run isn't (an empty repo, a module level when the project has none) isn't counted.
 
 A critic, reviewer or devils-advocate judges the content; the list checks the structure. A skill
 with one of those runs both, and the list doesn't repeat what the agent judges.

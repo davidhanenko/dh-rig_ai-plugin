@@ -17,6 +17,8 @@ If `$ARGUMENTS` is a slug, read `docs/features/$ARGUMENTS/plan.md`.
 If `$ARGUMENTS` is a path, read that file directly.
 If no argument, list the plans in `docs/features/*/plan.md` and ask which to execute.
 
+**Where:** the wrapper per [wrappers](../_shared/wrappers.md#finding-the-wrapper): the plan, the roadmap and every `docs/…` path here are in it, and nothing is written outside its writable paths. In a module, the commands come from the nearest `CLAUDE.md` that has them.
+
 ## Flags
 
 - **`--code`** — Code only. Skip pre-flight tests, skip post-implementation agents (reviewer, docs-keeper), skip `qmd embed`. Just implement the tasks with per-task validation. Use when iterating quickly.
@@ -47,7 +49,7 @@ Before the first task: if `docs/roadmap.md` has a step for this feature (found p
 For each task in the plan, in order:
 
 1. **Announce**: Print `## Task N: <title>` before starting
-2. **Implement**: Make the code changes described in the task
+2. **Implement**: Make the code changes described in the task. In a module, a change outside its writable paths is never made: STOP with the BLOCKED block below, `Error: Needs <level>: <path>`
 3. **Validate**: Run the task's validation command exactly as the plan writes it, every part of it. It passes only when the whole command succeeds. A part that can't run (a missing script, a tool that isn't installed) is a failure like any other: never drop, trim or swap a part of the command, even with a note in the summary.
 4. **Report**: Print pass/fail result
 
@@ -110,7 +112,7 @@ Next: Run /dh-rig:commit to create a conventional commit, or /dh-rig:pr to open 
 ## Rules
 
 - Follow the plan's task order exactly — do not skip or reorder
-- Do not make changes outside what the plan specifies
+- Do not make changes outside what the plan specifies, and in a module nothing outside its writable paths
 - If the plan says "follow X pattern" or "mirrors Y component", read the referenced code and confirm with the user which specific behaviors to replicate BEFORE writing code
 - If the plan is missing critical detail for a task, ask the user before guessing
 - Always validate after each task — do not batch implementations without checking

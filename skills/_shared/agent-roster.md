@@ -51,7 +51,13 @@ CLAUDE.md, which plugin agents don't load. The prompt is all it gets, so it carr
 - **The task and its paths.** The agent reads the files itself. Inline only what isn't on disk yet:
   a draft not written, your answers.
 - **The project's rules that apply to it:** the paths CLAUDE.md marks Do NOT modify or generated,
-  and its Key invariants for an agent that writes or judges code.
+  and its Key invariants for an agent that writes or judges code. In a module, those of every
+  CLAUDE.md in the chain.
+- **The level, when module wrappers exist** ([wrappers.md](./wrappers.md)): the wrapper's path;
+  its writable paths, outside which an agent that writes never writes and a judge flags any change;
+  and the chain, nearest first: each level's `CLAUDE.md`, `CONTEXT.md` and `docs/adr/README.md`.
+  Every path a prompt template names (`docs/features/<slug>/spec.md`) is then written from the git
+  root, the wrapper's folder in front: `app/billing/docs/features/refunds/spec.md`.
 - **The mode,** for an agent that has modes: `devils-advocate`, `researcher`.
 - **The output format,** when the skill sets one.
 

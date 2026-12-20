@@ -2,7 +2,7 @@
 name: tasks-full
 model: inherit
 effort: medium
-argument-hint: "<slug>"
+argument-hint: "<slug> [--in <module>]"
 description: >
   Breaks a specified feature into small tasks before it's built: docs/features/<slug>/tasks/ (an
   epic with the waves, a tracker, one self-contained file per task) and tasks.json, the list
@@ -43,6 +43,11 @@ rebuilding the context. `tasks.json` holds the same list for build-full and the 
   `layer` label says what kind of work it is; build-full uses it to order work: `migration` tasks
   run one at a time, `ui` tasks may run side by side, and tasks that share a path run one after
   another.
+- **Tasks stay in their level.** In a module with its own level, every `files_hint` is inside the
+  module's writable paths ([wrappers](../_shared/wrappers.md#read-up-write-home)). Work the feature
+  needs anywhere else (the hub registering it, a root dependency, a shared type) is no task:
+  `_epic.md` lists it under Needs from other levels, with the command that plans it there. An AC
+  that also needs that work keeps a task for the module's side, and the need names the AC.
 - **Tests belong to their task.** build-full writes each task's test first, so there's no separate
   test task for one task's code. A `tests` task is only for tests no single task owns, like an
   end-to-end run through the UI.
@@ -64,6 +69,8 @@ rebuilding the context. `tasks.json` holds the same list for build-full and the 
 
 ## Inputs
 
+- **Where:** the wrapper per [wrappers](../_shared/wrappers.md#finding-the-wrapper); every
+  `docs/…` and `CONTEXT.md` path below is in it, and nothing is written outside it.
 - `<slug>`: the feature. Not given → the one with a `spec.md` and no `tasks.json`; several → ask
   which.
 - `docs/features/<slug>/spec.md`: required. Its user stories (§4), ACs (§5) and NFRs (§6) are
@@ -74,15 +81,18 @@ rebuilding the context. `tasks.json` holds the same list for build-full and the 
 - Read when it's there:
   - `docs/features/<slug>/sad.md`: the parts (§5), the flows with their failures (§6), the rules
     (§2, §8), the decisions (§9). Missing → step 1 writes design notes;
-  - the Accepted ADRs that apply, picked by area from `docs/adr/README.md`;
+  - the Accepted ADRs that apply, picked by area from `docs/adr/README.md`; in a module, from each
+    level's index;
   - `docs/features/<slug>/data-model.md` and its staged `migrations/`;
   - the API contract: `docs/features/<slug>/contracts/openapi.yaml` or `contracts/api.md`, and
     `events.md`;
-  - `docs/features/<slug>/screens.md` and `docs/design-system.md`, for `ui` tasks;
+  - `docs/features/<slug>/screens.md` and `docs/design-system.md` (in a module, the nearest
+    level's), for `ui` tasks;
   - `docs/features/<slug>/test-plan.md`: the test cases you chose, by `TC-NN` id;
   - `docs/architecture.md`: the repo's layout, conventions and commands. Missing → one line
-    suggesting `/dh-rig:init-proj`; step 2 scans instead;
-  - `CONTEXT.md`: its terms are the names in the tasks;
+    suggesting `/dh-rig:init-proj`; step 2 scans instead. In a module, its map (with its `owns`),
+    then the project's for what it doesn't set;
+  - `CONTEXT.md`: its terms are the names in the tasks. In a module, each level's, nearest first;
   - `docs/features/<slug>/tasks.json` and `tasks/` from an earlier run;
   - `.claude/dh-rig.local.md`: `auto_commit` and the explorer's model. Missing → the defaults in
     [settings-file](../_shared/settings-file.md). This skill never creates or changes it.
@@ -109,7 +119,8 @@ rebuilding the context. `tasks.json` holds the same list for build-full and the 
 3. **Draft the breakdown.** In memory, before any file:
    - **The tasks.** From the user stories and ACs, through the model, the contract, the flows and
      the screens: each task with its title (imperative, specific), `layer`, `acs`, `files_hint`
-     and the code it copies. Every AC lands in at least one task.
+     and the code it copies. Every AC lands in at least one task. In a module, work outside its
+     writable paths becomes a need, not a task (Rules).
    - **The test cases**, when there's a `test-plan.md`: each case goes to the task that builds
      what it checks; a case that spans tasks (a whole flow) goes to the `tests` task.
    - **The order.** `deps` for each task and its exact reverse, `blocks`. The waves: a task sits
@@ -140,7 +151,7 @@ rebuilding the context. `tasks.json` holds the same list for build-full and the 
      a branch, an error code), drops the rest and is marked `abridged`. Count the quoted lines for
      `context_budget`.
    - `tasks/_epic.md`: the goal, the scope, the design notes when there's no `sad.md`, the waves,
-     the verifier line, the rules no task may break.
+     the verifier line, the rules no task may break, and in a module the needs from other levels.
    - `tasks/tracker.md`: one row per task, status `todo`.
    - `tasks.json` per [the format below](#tasksjson), each task's `file` pointing at its markdown.
 
@@ -154,7 +165,8 @@ rebuilding the context. `tasks.json` holds the same list for build-full and the 
    - **Review:** `docs/features/<slug>/tasks/` and `tasks.json`.
    - **Run next:** `/clear` (recommended), then `/dh-rig:build-full <slug>`, plus `↳ or` lines when
      their trigger holds ([size-matrix](../_shared/size-matrix.md#triggers--the-optional-steps)):
-     `design-full` or `adr-aid` from the design notes (step 1).
+     `design-full` or `adr-aid` from the design notes (step 1). Each need from another level gets
+     its own line, with `--in <level>`, and in a module every command carries `--in <module>`.
    - After the commit, when an issue tracker is connected (Jira, Linear, GitHub Issues or another),
      offer once to create tickets from `_epic.md` and the task files. Never without your OK.
 
@@ -203,7 +215,8 @@ The structural self-check ([self-check](../_shared/self-check.md)) re-reads the 
 3. Every task is a day or less and can be committed without breaking the build, or shares the
    file it can't land without with the tasks that need it.
 4. Every `files_hint` names a real path or the staged migration folder, and every task names the
-   code it copies or says there is none.
+   code it copies or says there is none. In a module, every `files_hint` is inside its writable
+   paths.
 5. Every task file has the template's sections: Inlined context and Acceptance criteria not empty,
    Data delta and API contract a slice or their "none" line, the ACs word for word, and every
    quote ending with its source.

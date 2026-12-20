@@ -64,6 +64,14 @@ nothing half-done committed; `false` blocks every task that depends on it, each 
 
 ## COMMIT
 
+**Inside the level first.** In a module with its own level
+([wrappers](../../_shared/wrappers.md#read-up-write-home)), every path the task changed
+(`git status --porcelain`, new files included) must be inside the module's writable paths. One
+outside → roll the task back to the last green commit and set it `blocked` /
+`Needs <level>: <path>`; Run next gives the command that does it there. An agent that reports
+`OUTSIDE_LEVEL: <path>` gets the same, without the ladder's question. Nothing outside is ever
+committed.
+
 With `auto_commit: per_task`, one commit per task, its own paths plus `tasks.json` and
 `tasks/tracker.md`, via `git commit -- <paths>`:
 

@@ -2,7 +2,7 @@
 name: build-full
 model: inherit
 effort: medium
-argument-hint: "<slug>"
+argument-hint: "<slug> [--in <module>]"
 description: >
   Builds a feature from docs/features/<slug>/tasks.json test first: per task, in dependency order,
   a failing test for its criteria, the least code that passes, the repo's checks and one commit
@@ -37,6 +37,10 @@ gets tested. It doesn't review its own work: review-full does that next, with fr
   with both quoted.
 - **The repo's way.** Its commands, its test places, its libraries, the closest existing code to
   copy. A new library only with your OK. Nothing outside the task's `files_hint`.
+- **Nothing outside the level.** In a module with its own level, the agents get the module's
+  writable paths, and every path a task changed must be inside them before it's committed. One
+  outside → the task is rolled back and `blocked` / `Needs <level>: <path>`
+  ([cycle](references/cycle.md#commit), [wrappers](../_shared/wrappers.md#read-up-write-home)).
 - **The task file is the brief.** Agents read it first and open the upstream file it quotes only
   when the quote falls short or the code disagrees ([inputs](references/inputs.md)).
 - **One commit per task,** made by this skill, never by an agent. Tasks that can't compile apart
@@ -53,6 +57,8 @@ gets tested. It doesn't review its own work: review-full does that next, with fr
 
 ## Inputs
 
+- **Where:** the wrapper per [wrappers](../_shared/wrappers.md#finding-the-wrapper); every
+  `docs/…` path below is in it, and nothing is written outside its writable paths.
 - `<slug>`: the feature. Not given → the one with a `tasks.json` that has tasks not `done`;
   several → ask which.
 - `docs/features/<slug>/tasks.json`: required. Missing or not valid JSON → stop with "No task
@@ -116,8 +122,9 @@ gets tested. It doesn't review its own work: review-full does that next, with fr
      tasks        = 7 (2 done, 5 to build) in 4 waves
    ```
 
-   Then the branch: `branch_strategy: feature` on the default branch → create a feature branch
-   first. Then, when `docs/roadmap.md` has a step for this feature not yet `building`, set it and
+   With module levels, the first line names the level: `build-full — billing/<slug>`. Then the
+   branch: `branch_strategy: feature` on the default branch → create a feature branch first (in
+   a module, `feat/<module>-<slug>`). Then, when `docs/roadmap.md` has a step for this feature not yet `building`, set it and
    commit it alone: `docs(<scope>): <slug> roadmap.md building`.
 
 6. **Build each task** through the [cycle](references/cycle.md), for every task whatever its
@@ -147,6 +154,8 @@ gets tested. It doesn't review its own work: review-full does that next, with fr
    - **Review:** the committed diff and `docs/features/<slug>/tasks/tracker.md`.
    - **Run next:** `/clear` (recommended), then `/dh-rig:review-full <slug>`. Tasks left blocked →
      name what unblocks them first; the verifier needed but not run → suggest it with the reason.
+     A `Needs <level>` block → the command that does it there, with `--in <level>`. In a module,
+     every command carries `--in <module>`.
 
 ## Done when
 
@@ -154,7 +163,8 @@ The structural self-check ([self-check](../_shared/self-check.md)) re-reads the 
 log:
 
 1. Every task is committed test first, with a clean gate and its `Task` and `AC` trailers, or is
-   `blocked` with a reason.
+   `blocked` with a reason. In a module, no commit touches a path outside its writable paths and
+   the repo-wide files.
 2. Every task's test came from test-author and its code from implementer (unless the tool has no
    subagents), its first test run was classified and its failing line quoted (unless
    `tdd: false`), and no test already in the repo was edited or deleted.

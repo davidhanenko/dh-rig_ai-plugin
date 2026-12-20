@@ -44,6 +44,8 @@ look confirms it.
 
 Nothing is required. Read when it's there:
 
+- **Where:** the wrapper per [wrappers](../_shared/wrappers.md#finding-the-wrapper); every
+  `docs/…` path below is in it, and nothing is written outside it;
 - your message: "reuse", "update", or a choice you've already made (the tool, the posture);
 - `docs/architecture.md`: the kind of product, the `frontend` key and §Frontend / UI foundation;
 - `docs/design-system.md`: the canon from an earlier run;
@@ -60,6 +62,10 @@ Nothing is required. Read when it's there:
 2. **An existing canon.** Your message says reuse → say so and stop. It says update → go on.
    Neither → show its tool, posture and inventory size in one line and ask once: reuse or update.
    Update keeps every section you don't change.
+
+   In a module with no canon of its own, the nearest parent's canon is the existing one. One
+   question: *Use the project's canon* (Recommended: stop, nothing written) or *Write the
+   module's*: a canon in the module that links the parent's and holds only what differs.
 
 3. **Read the code side.**
    - §Frontend filled in the map → use it; no scan.
@@ -100,7 +106,7 @@ Nothing is required. Read when it's there:
    - **Review:** `docs/design-system.md`.
    - **Run next:** `/clear` (recommended), then: a UI feature in flight → `/dh-rig:ux-full <slug>`;
      otherwise `/dh-rig:spec-full <slug>` (acceptance criteria) or `/dh-rig:plan-feature <slug>`
-     (the quick flow).
+     (the quick flow). In a module, every command carries `--in <module>`.
 
    No-write mode: the canon goes in the conversation, with no files and no commits.
 

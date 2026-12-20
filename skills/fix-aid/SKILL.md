@@ -2,7 +2,7 @@
 name: fix-aid
 model: inherit
 effort: high
-argument-hint: "[<slug>] <the bug>"
+argument-hint: "[<slug>] [--in <module>] <the bug>"
 description: >
   Fixes a reported bug test first, and fixes the spec too when the spec let the bug through. Use
   when the user says "fix {bug}", "bug in {feature}", "regression in {slug}", "this is broken", or
@@ -37,6 +37,11 @@ record.
 - **The same checks as build-full,** even for a one-line fix. A red check means no commits.
 - **The same bug again** means the earlier test let it through: strengthen that test rather
   than writing a second one.
+- **The fix is made where the code lives.** With module levels, the wrapper that owns the cause's
+  `file:line` makes the fix, and its spec and record take it
+  ([wrappers](../_shared/wrappers.md#read-up-write-home)). Found from another wrapper → one line
+  says so, and the run moves there, as it does for a slug. A cause in two wrappers → one fix per
+  wrapper: this run makes one, and the other is a `Needs <level>` line with its command.
 - **A repo without specs isn't refused.** The fix runs the same way, with no spec change and the
   record in the commit message.
 - **Where it runs.** Plan Mode: the diagnosis comes back in the conversation (the cause, the
@@ -46,10 +51,12 @@ record.
 
 ## Inputs
 
+- **Where:** the wrapper per [wrappers](../_shared/wrappers.md#finding-the-wrapper), moved by the
+  cause (Rules); every `docs/…` path below is in it, and nothing is written outside it.
 - The bug, in any form: a sentence, a stack trace, a failing request, what a screen shows.
 - `<slug>`: optional. Not given → step 2 finds the feature from the bug.
 - When they exist:
-  - `docs/features/*/spec.md`: §4 stories and §5 criteria;
+  - `docs/features/*/spec.md`: §4 stories and §5 criteria; with module levels, every wrapper's;
   - `_fixes/` (earlier fixes) and `_review/` (whether the feature was reviewed) in the
     feature's folder;
   - `changelog.md` there (whether it's shipped);
@@ -82,6 +89,8 @@ No size and no depth here: a fix is one size, and the bug report is the intervie
      cause    = <file:line>
      before   = none (or _fixes/<date>-<short>.md)
    ```
+
+   With module levels, the first line names the level: `fix-aid — billing/<slug>`.
 
 3. **Agree on the wording** (unclear criterion or not covered only). One question showing the
    criterion before → after, or the new one in the spec's format. Your answer is what the test
@@ -130,6 +139,8 @@ No size and no depth here: a fix is one size, and the bug report is the intervie
        `/dh-rig:review-full <slug>`, recommended;
      - no spec and no `docs/architecture.md` → `/dh-rig:init-proj`, so the next fix has a map;
      - otherwise → back to what you were doing.
+
+     In a module, every command carries `--in <module>`.
 
 ## Done when
 

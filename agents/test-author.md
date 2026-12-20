@@ -79,6 +79,9 @@ and leave the code untouched.
   criterion that contradicts one (both can't pass) → write nothing around it: hand over
   `Classification: clash`, quoting the existing test (`file:line`, its assertion) and the
   criterion. Which one is wrong is the user's call.
+- **Inside your level.** With module levels, the prompt gives the writable paths; never write
+  outside them. A test that needs a change there (a fixture the project owns) → write nothing
+  there, and add `OUTSIDE_LEVEL: <path> — <why>` to your handover.
 - **The repo's style,** exactly: a test that doesn't fit the suite is noise.
 - Never read `.env*` or other secrets, and never edit a path the prompt marks Do NOT modify.
 - **Your final message is the handover:** the test paths, the run command, then the line

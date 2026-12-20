@@ -20,8 +20,10 @@ and each step's solution lives in its spec.
 section it comes from (`idea-brief.md §2 Problem`); no source, no step. Size: XS–XL per
 _shared/size-matrix.md, or fog when the step can't be stated yet; a fog row points to Not yet
 specified. Status: idea | spec'd | building | in review | shipped; the skills in roadmap-proj's
-Sync hooks keep it current, and from spec'd on the step links `docs/features/<slug>/`. No
-dependency column: edges live in the graph. -->
+Sync hooks keep it current, and from spec'd on the step links `docs/features/<slug>/`. A module
+step, one module's whole direction (_shared/wrappers.md), links `<module>/docs/roadmap.md` (the
+module's map until it has a roadmap), is never spec'd from here, and takes only idea | building |
+shipped, read from the module's roadmap. No dependency column: edges live in the graph. -->
 
 | # | Step | Source | Size | Status |
 |---|---|---|:---:|---|
@@ -44,6 +46,16 @@ into tasks. An area leaves once it's been looked into, and its step gets a real 
 owner changes the scope. -->
 
 - <thing>: <why>
+
+## Needs from other levels
+
+<!-- instruction: only when a step needs a change that another level owns (_shared/wrappers.md):
+the hub's wiring, a shared library, a root migration, a module's code. One row each, never cut
+into a step here. No such need → delete this section. -->
+
+| Step | Needs | From | Raised with |
+|---|---|---|---|
+| 2 | <what> | <level> | `/dh-rig:<skill> <slug> --in <level>` |
 
 ## Open decisions
 

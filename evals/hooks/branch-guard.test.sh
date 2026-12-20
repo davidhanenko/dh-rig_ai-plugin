@@ -11,16 +11,17 @@ export PATH="/usr/bin:$PATH"
 blocked="BLOCKED: refusing to commit on protected branch"
 pass=0; fail=0; known=0; fixed=0
 
-# row <name> <command> <settings frontmatter, \n for new lines, "" for no file> <branch> <exit> <output regex or ""> [known]
+# row <name> <command> <settings frontmatter, \n for new lines, "" for no file> <branch> <exit> <output regex or ""> [known] [start folder]
+# The start folder, under the repo, is where Claude Code was started: CLAUDE_PROJECT_DIR and the cwd.
 row() {
-  local name=$1 cmd=$2 settings=$3 branch=$4 want_rc=$5 want_out=$6 is_known=${7:-}
+  local name=$1 cmd=$2 settings=$3 branch=$4 want_rc=$5 want_out=$6 is_known=${7:-} start=${8:-}
   local repo; repo=$(mktemp -d)
   ( cd "$repo" && git init -q && git symbolic-ref HEAD "refs/heads/$branch" \
       && git -c user.name=t -c user.email=t@t commit -q --allow-empty -m init && mkdir sub )
   if [ -n "$settings" ]; then mkdir -p "$repo/.claude"; printf -- "---\n$settings\n---\n" > "$repo/.claude/dh-rig.local.md"; fi
   local json; json=$(python3 -c 'import json,sys; print(json.dumps({"tool_name":"Bash","tool_input":{"command":sys.argv[1]}}))' "$cmd")
   local out rc
-  out=$(cd "$repo" && printf '%s' "$json" | CLAUDE_PROJECT_DIR="$repo" bash "$hook" 2>&1); rc=$?
+  out=$(cd "$repo/$start" && printf '%s' "$json" | CLAUDE_PROJECT_DIR="$repo/$start" bash "$hook" 2>&1); rc=$?
   rm -rf "$repo"
   local ok=yes
   [ "$rc" = "$want_rc" ] || ok=no
@@ -47,6 +48,8 @@ row "env prefix"                     'GIT_AUTHOR_NAME=x git commit -m x' ''     
 row "git option before commit"       'git --no-pager commit -m x' ''                      main       2 "$blocked 'main'" known
 row "inside bash -c"                 'bash -c "git commit -m x"' ''                       main       2 "$blocked 'main'" known
 row "commit in a string"             'echo "git commit"' ''                               main       0 ''
+row "started in a subfolder: off"    'git commit -m x'  'branch_guard: off'               main       0 '' '' sub
+row "started in a subfolder: list"   'git commit -m x'  'protected_branches: [develop]'   develop    2 "$blocked 'develop'" '' sub
 
 echo "$pass passed, $fail failed, $known known to fail$([ $fixed -gt 0 ] && echo ", $fixed fixed")."
 [ "$fail" -eq 0 ]

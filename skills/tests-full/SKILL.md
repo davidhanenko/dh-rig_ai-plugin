@@ -2,7 +2,7 @@
 name: tests-full
 model: inherit
 effort: medium
-argument-hint: "<slug> [--depth=easy|medium|hard]"
+argument-hint: "<slug> [--in <module>] [--depth=easy|medium|hard]"
 description: >
   Decides with you which cases each acceptance criterion is tested for, before any test is
   written, in docs/features/<slug>/test-plan.md: what matters most if it broke, how this repo
@@ -54,6 +54,8 @@ it; the test-author agent and review-full read the plan.
 
 ## Inputs
 
+- **Where:** the wrapper per [wrappers](../_shared/wrappers.md#finding-the-wrapper); every
+  `docs/…` and `CONTEXT.md` path below is in it, and nothing is written outside it.
 - `<slug>`: the feature. Not given → the one with a `spec.md` and no `test-plan.md`; several →
   ask which.
 - `docs/features/<slug>/spec.md`: required. Its user stories (§4) give the flows, its ACs (§5)
@@ -69,9 +71,10 @@ it; the test-author agent and review-full read the plan.
   - `docs/features/<slug>/screens.md`: each screen's states and actions;
   - `docs/features/<slug>/data-model.md`: limits, uniqueness and required fields worth a case;
   - `docs/architecture.md`: the `## Conventions` Tests line and `test_cmd`. Missing → one line
-    suggesting `/dh-rig:init-proj`; step 2 scans instead;
-  - `CONTEXT.md`, at the repo root and in the feature folder (the feature's wins): its terms are
-    the names in the cases;
+    suggesting `/dh-rig:init-proj`; step 2 scans instead. In a module, the module's map for what
+    it sets, the project's for the rest; its tests go where the module owns them;
+  - `CONTEXT.md`, at the repo root and in the feature folder (in a module, the module's too): its
+    terms are the names in the cases. The nearest wins, the feature's first;
   - `docs/features/<slug>/.size`: how much the plan holds. Missing → M, said in the handoff;
   - `docs/features/<slug>/test-plan.md` from an earlier run, and `tasks.json` when the breakdown
     exists already;
@@ -137,7 +140,7 @@ it; the test-author agent and review-full read the plan.
    - **Review:** `docs/features/<slug>/test-plan.md`.
    - **Run next:** `/clear` (recommended), then `/dh-rig:tasks-full <slug>`. When `tasks.json`
      exists already: re-run `/dh-rig:tasks-full <slug>` so the cases land in the tasks; it keeps the
-     tasks already started.
+     tasks already started. In a module, every command carries `--in <module>`.
 
 ## Done when
 

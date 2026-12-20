@@ -8,7 +8,9 @@ is, and what each case changes. Step 6 reads [A new criterion](#a-new-criterion)
 1. Take the nouns from the bug line: the things and the actions (`discount`, `apply`, `order`),
    not the symptoms (`duplicate row`, `500`).
 2. Search `docs/features/*/spec.md` for them. Rank the features by hits; hits in §4–§5 count
-   more than hits in §1–§2.
+   more than hits in §1–§2. With module levels, search every wrapper's
+   (`git ls-files '*docs/features/*/spec.md'`) and name each hit with its level
+   (`billing/refunds`); the code path then says which wrapper makes the fix.
 3. One clear winner → go on. Several, or none while specs exist → ask once, listing the
    candidates and "none of these". Never pick one silently. A `<slug>` you gave is checked the
    same way: a spec with no hits is said, not assumed.

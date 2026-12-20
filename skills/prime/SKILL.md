@@ -19,6 +19,8 @@ Load the project's context and print a session checkpoint.
    - the architecture doc (`docs/architecture.md`, or the one CLAUDE.md links to), if it exists
    - the README (`docs/README.md`, else `README.md`), if it exists
 
+   With module levels, when the wrapper ([wrappers](../_shared/wrappers.md#finding-the-wrapper)) is a module: also its own `CLAUDE.md` and map (`<module>/docs/architecture.md`), and each parent's `CLAUDE.md` up to the root. The invariants and Do NOT modify paths then come from all of them.
+
 2. Run these git commands to capture current state:
    ```
    git branch --show-current
@@ -48,5 +50,7 @@ Load the project's context and print a session checkpoint.
 
 **Slash commands:** /dh-rig:prime, /dh-rig:plan-feature, /dh-rig:execute, /dh-rig:commit, /dh-rig:pr, /dh-rig:research, /dh-rig:review, /dh-rig:security-audit
 ```
+
+With module levels, add one line after **Branch:**, `**Level:** app/billing (module of <repo>)` or `**Level:** project`. Without them, the block stays exactly as above.
 
 4. Do NOT explore the codebase, do NOT run tests, do NOT open additional files. Just read the 3 files, get git state, and print the checkpoint.

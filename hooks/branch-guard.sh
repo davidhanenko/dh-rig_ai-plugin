@@ -15,7 +15,8 @@ cmd=$(printf '%s' "$input" | python3 -c "import sys, json; d = json.load(sys.std
 
 # Only inspect git commit invocations. Tolerate leading whitespace, env vars, and `git -C <path>`.
 if grep -qE '(^|[;&|`(])[[:space:]]*git([[:space:]]+-[CcP][[:space:]]*[^[:space:]]+)*[[:space:]]+commit([[:space:]]|$)' <<<"$cmd"; then
-  root="${CLAUDE_PROJECT_DIR:-.}"
+  # The settings live at the git root, also when Claude Code was started in a subfolder.
+  root=$(git -C "${CLAUDE_PROJECT_DIR:-.}" rev-parse --show-toplevel 2>/dev/null || echo "${CLAUDE_PROJECT_DIR:-.}")
   branch=$(git -C "$root" branch --show-current 2>/dev/null || echo "")
   [ -n "$branch" ] || exit 0
 

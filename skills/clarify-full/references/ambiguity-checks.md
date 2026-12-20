@@ -15,7 +15,7 @@ an unstated assumption usually spoils one line.
 | **conflicting-requirement** | Two statements that can't both hold: a goal and a non-goal, two ACs with different outcomes, an NFR against a goal ("real-time" in §2, "nightly" in §6) | Both are quoted, you pick the one that wins; the other is rewritten, or fenced off as a §3 non-goal |
 | **under-specified-AC** | A §5 AC that covers only the happy path: silent on the error, the actor without permission, a broken business rule or a concurrent case, or a Then that allows two outcomes. A §4 user story with no AC at all is the worst case | A sibling AC (`AC-NNb`) in Given / When / Then, per [spec-rules.md](../../spec-full/references/spec-rules.md). A user story with no AC gets one, or becomes a §3 non-goal |
 | **unmeasured-NFR** | A §6 row whose target is an adjective or whose measurement is blank | A number and a production metric ("99.9%, monthly"), or §8 |
-| **undefined-term** | A domain noun used as if settled ("active member", "published") that isn't in the glossary | One line in the root `CONTEXT.md`, and the spec uses that word. The definition is yours, never invented |
+| **undefined-term** | A domain noun used as if settled ("active member", "published") that isn't in the glossary | One line in the root `CONTEXT.md` (in a module, the module's), and the spec uses that word. The definition is yours, never invented |
 | **missing-actor** | An AC implies a role with no user story, a glossary role appears in no AC, or "the system does X" names no one who triggers it | A §4 user story with a glossary role and at least one AC, or a §3 non-goal |
 | **scope-creep** | Something beyond the feature's size that §3 doesn't fence off: a second subsystem, an extra integration, a "while we're here" | Kept: it traces to a §2 goal, and a new size is proposed if it moves. Out: a §3 non-goal |
 | **vague-term** | A quality word with no number: "fast", "soon", "most", "secure enough" | The threshold in place (in §6 with a measurement), or §8 |
@@ -42,8 +42,8 @@ don't add features, change the scope or rewrite the spec.
 Read these yourself and trust no summary:
 - `docs/features/<slug>/spec.md`: §1 Context, §2 Goals, §3 Non-goals, §4 User stories, §5
   Acceptance criteria, §6 NFRs and §6.1 Security / privacy, §7 KPIs, §8 Open questions.
-- `CONTEXT.md` at the repo root, when it exists. A term defined in its `## Glossary` is not an
-  ambiguity.
+- `CONTEXT.md` at the repo root, when it exists; in a module, each level's, as this prompt lists
+  them. A term defined in a `## Glossary` there is not an ambiguity.
 
 For each section ask: given only this text, where would a second engineer's build differ from the
 first's? Check these types, in this priority order:

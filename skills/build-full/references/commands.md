@@ -8,7 +8,8 @@ its own, in this order; the first hit wins. Found once per run and printed in th
 2. **The test plan:** `docs/features/<slug>/test-plan.md` "Test setup in this repo", the runner
    and command per kind of test, found by tests-full for this feature.
 3. **The architecture map:** `test_cmd` and `lint_cmd` in `docs/architecture.md`'s frontmatter,
-   and its `## Conventions` Tests line. `""` means unknown: go on.
+   and its `## Conventions` Tests line. `""` means unknown: go on. In a module, its own map's keys
+   first, then each parent's.
 4. **The repo's own scripts:** a `Makefile`, `package.json` scripts (run with the package manager
    its lockfile shows), a `justfile`, `Taskfile`, or the like. Names like `test`, `test:unit`,
    `test:integration`, `lint`, `typecheck`, `vet`, `check`. A script wins over a bare tool,

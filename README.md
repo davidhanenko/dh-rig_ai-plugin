@@ -73,6 +73,54 @@ The other steps join when the feature needs them. Each skill suggests the ones t
 | `ux-full` | several screens, or UI criteria with branches |
 | `tests-full` | a large feature, or you want a test plan first |
 
+## Modules with their own level (optional)
+
+For a project built from modules joined by a hub, where a module holds enough features to deserve
+its own plan. Without it nothing changes: the repo root is the only level, as above.
+
+**Opt a module in.** Run init-proj inside the module's folder, or from the root with `--in`:
+
+```
+/dh-rig:init-proj --in app/billing
+```
+
+It asks once, then writes the module's map, `app/billing/docs/architecture.md`, marked
+`level: module`, with the paths the module `owns`: its folder, plus paths only it uses, like
+`tests/billing/`. The project needs its own map first. To fold a module back into the project,
+delete the `level: module` line.
+
+**A new module.** Run the same on a folder that doesn't exist yet: init-proj plans the module on
+the project's stack, and `/dh-rig:scaffold-proj --in app/payments` builds it. Wiring it into the
+hub is a separate project-level step.
+
+**Where its docs live.** Inside the module's folder, in the same layout: `docs/architecture.md`,
+`docs/idea-brief.md`, `docs/roadmap.md`, `docs/adr/`, `docs/features/<slug>/`, plus a short
+`CLAUDE.md` and a `CONTEXT.md` of its own. The settings, `docs/research/` and the changelog stay at
+the root.
+
+**How a skill picks its level:** `--in <module>` (`--in /` for the project), else the nearest
+module above the folder you run it from, else the root. An existing slug that only one module has
+takes the run there. Starting Claude Code at the root with `--in`, or inside the module's folder,
+both work; the branch guard reads the root's settings either way.
+
+**Read up, write home.** A skill reads its module's files first, then each parent's: the nearest
+glossary and design canon win, and every level's ADRs and rules hold. It writes only inside the
+module's own paths, docs and code alike. A change needed anywhere else, such as registering the
+module in the hub, is never made: the skill names it (`Needs project: …`) with the command that
+does it at that level.
+
+**Work that crosses levels** is split into one feature per level, each planned, built and reviewed
+where it lives.
+
+**In the project's roadmap,** a module is one step that links the module's roadmap. It's never
+spec'd as a feature, and its status follows the module's roadmap when you refresh the project's.
+
+| For example | Run |
+|---|---|
+| Give billing its own level | `/dh-rig:init-proj --in app/billing` |
+| Its direction and roadmap | `/dh-rig:interview-full --in billing`, then `/dh-rig:roadmap-proj --in billing` |
+| One of its features | `/dh-rig:spec-full refunds --in billing` → `app/billing/docs/features/refunds/` |
+
 ## Other skills
 
 | Skill | What it does |

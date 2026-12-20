@@ -2,7 +2,7 @@
 name: spec-full
 model: inherit
 effort: high
-argument-hint: "<slug> [--depth=easy|medium|hard]"
+argument-hint: "<slug> [--in <module>] [--depth=easy|medium|hard]"
 description: >
   Turns a feature idea into a reviewed spec, docs/features/<slug>/spec.md: the problem, goals and
   non-goals, user stories, acceptance criteria, NFRs with numbers, KPIs and open questions. Use
@@ -42,14 +42,18 @@ the answers; the skill drafts, checks and asks only what it can't find out.
 
 ## Inputs
 
-- `<slug>`: kebab-case. Not given → propose one from the idea, without asking.
+- **Where:** the wrapper per [wrappers](../_shared/wrappers.md#finding-the-wrapper); every
+  `docs/…` and `CONTEXT.md` path below is in it, and nothing is written outside it.
+- `<slug>`: kebab-case. Not given → propose one from the idea, without asking. A slug that names a
+  module with its own level writes nothing ([wrappers](../_shared/wrappers.md#a-module-is-never-a-feature)).
 - Read when it's there; none of it is required:
   - your message, and any ticket, link or path it names (read in the
     [lookup order](../_shared/lookup-order.md));
   - the idea brief, `docs/features/<slug>/idea-brief.md`, else `docs/idea-brief.md`
     → [brief-reuse.md](references/brief-reuse.md);
   - `docs/architecture.md`. Absent → one line suggesting `/dh-rig:init-proj`, then go on;
-  - the root `CONTEXT.md`: its `## Glossary` names the roles and terms the spec must use;
+  - the root `CONTEXT.md`: its `## Glossary` names the roles and terms the spec must use. In a
+    module, each level's, nearest first; the nearest definition of a term wins;
   - `docs/features/<slug>/.size`;
   - `docs/adr/README.md`, opening only the Accepted ADRs whose area this feature touches;
   - `.claude/dh-rig.local.md`: `interview_depth`, `judgment_model`, `auto_commit`. Missing → the
@@ -86,9 +90,9 @@ the answers; the skill drafts, checks and asks only what it can't find out.
    approach, without a question. Otherwise you confirm it in one question. It becomes §1 ¶3.
 
 4. **Keep terms in the glossary as they come up.** A new or unclear domain term is added to the
-   root `CONTEXT.md` right away, as one line, `- <term>: <definition>. Not <what it's confused
-   with>.` If the file doesn't exist, it's created with a `## Glossary` heading. §4 roles and §5
-   terms use the glossary words exactly.
+   root `CONTEXT.md` (in a module, the module's) right away, as one line, `- <term>: <definition>.
+   Not <what it's confused with>.` If the file doesn't exist, it's created with a `## Glossary`
+   heading. §4 roles and §5 terms use the glossary words exactly.
 
 5. **Draft §1–§8** per [spec-rules.md](references/spec-rules.md). It holds where each section comes
    from, the five AC types and the forbidden tokens. The map informs §1, §3 and §6. §1–§3 are
@@ -135,8 +139,10 @@ the answers; the skill drafts, checks and asks only what it can't find out.
      `clarify-full` (§8 open questions or a vague AC), `ux-full` (complex UX), `design-full` (a new
      module or integration, or a decision that's hard to undo), `data-model-full` (a schema change),
      `api-full` (a contract change), `tests-full` (L/XL), `roadmap-proj` (XL that splits into
-     several features). L/XL → the long path in one line. No `docs/architecture.md` → also
-     `/dh-rig:init-proj`, which writes the map the next skills read.
+     several features), `init-proj --in <module>` (at the project level, the idea is one module's
+     whole direction). L/XL → the long path in one line. No `docs/architecture.md` → also
+     `/dh-rig:init-proj`, which writes the map the next skills read. In a module, every command
+     carries `--in <module>`.
 
 ## Done when
 

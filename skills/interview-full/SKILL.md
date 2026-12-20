@@ -2,14 +2,15 @@
 name: interview-full
 model: inherit
 effort: high
+argument-hint: "[<slug>] [--in <module>] [--depth=easy|medium|hard]"
 description: >
   Clarifies and stress-tests an idea before it becomes a roadmap, a spec or a plan, when its
   problem, outcome, scope or key assumptions aren't settled. Use when the user says "interview
   {slug}", "idea brief", "stress test this idea", "grill the idea", or types
   /dh-rig:interview-full. Asks one question at a time and only what it can't find out, checks the
   facts that could change the decision, and writes a short brief to
-  docs/features/<slug>/idea-brief.md, or docs/idea-brief.md for a product. Writes no code and no
-  spec.
+  docs/features/<slug>/idea-brief.md, or docs/idea-brief.md for a product, or for a module with
+  its own level, inside that module's folder. Writes no code and no spec.
 ---
 
 # interview-full
@@ -42,6 +43,8 @@ Helpers only look up facts or critique. They never ask you anything.
 
 Nothing is required. Read when it's there:
 
+- **Where:** the wrapper per [wrappers](../_shared/wrappers.md#finding-the-wrapper); every
+  `docs/…` path below is in it, and nothing is written outside it;
 - your message, and any ticket or link you give;
 - the brief at the target path (step 2);
 - CLAUDE.md and `docs/architecture.md`;
@@ -63,7 +66,13 @@ which idea is meant.
 
 2. **Read and classify.** Take the inputs, then place the idea:
    - a **feature or technical change** in this codebase → `docs/features/<slug>/idea-brief.md`;
-   - a **product or whole project** → `docs/idea-brief.md`;
+   - a **product or whole project** → `docs/idea-brief.md`; in a module with its own level, the
+     **module's whole direction** goes there too, in the module's folder;
+   - at the project level, **one module's whole direction** (several features inside one module's
+     folder) is neither: it isn't a feature ([wrappers](../_shared/wrappers.md#a-module-is-never-a-feature)).
+     One question (it counts): *Give the module its own level first* (Recommended: stop, and run
+     `/dh-rig:init-proj --in <module>`, then this skill with `--in <module>`), or *Keep it at the
+     project level* as a product brief;
    - unclear → ask (it counts).
 
    Not for this skill: a bug that's ready to fix → `fix-aid`; a feature that's already settled →
@@ -131,7 +140,7 @@ which idea is meant.
      `/dh-rig:spec-full <slug>` (acceptance criteria) or `/dh-rig:plan-feature <slug>` (the quick flow);
      `ready-for-roadmap` → `/dh-rig:roadmap-proj`; otherwise the evidence to get, the question to
      reframe, or why to stop. No `docs/architecture.md` → also `/dh-rig:init-proj`, which writes
-     the map the next skills read.
+     the map the next skills read. In a module, every command carries `--in <module>`.
 
    No-write mode: the brief goes in the conversation, with no files and no commit.
 

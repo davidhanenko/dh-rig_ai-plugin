@@ -38,7 +38,9 @@ C4Container
 
 ## Module inventory
 
-<!-- instruction: one row per top-level module or package. roadmap-proj and tasks-full read it. -->
+<!-- instruction: one row per top-level module or package. roadmap-proj and tasks-full read it.
+Only when some module has its own level (_shared/wrappers.md): add an "Own docs" column, a link to
+that module's map, `—` for the others. -->
 
 | Module | Path | Layers | Wired at | What it does |
 |---|---|---|---|---|

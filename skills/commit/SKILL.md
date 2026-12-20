@@ -39,6 +39,8 @@ Run in parallel:
 
 If changes span multiple scopes, use the primary one. If truly cross-cutting, omit the scope.
 
+With module levels ([wrappers](../_shared/wrappers.md#names)): changes inside one module take that module's scope (its `CLAUDE.md`'s, else the root one's for it, else its folder name). Changes in several levels at once → say so, and offer one commit per level.
+
 ### Step 3: Draft the Commit Message
 
 Format: `type(scope): subject`

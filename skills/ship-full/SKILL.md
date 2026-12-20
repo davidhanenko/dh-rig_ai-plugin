@@ -2,7 +2,7 @@
 name: ship-full
 model: inherit
 effort: medium
-argument-hint: "<slug>"
+argument-hint: "<slug> [--in <module>]"
 description: >
   Ships a reviewed feature: checks it really works, writes its changelog, marks the roadmap step
   in review and opens the PR. Use when the user says "ship {slug}", "prepare {slug} for merge",
@@ -41,6 +41,9 @@ didn't build it, and opens the pull request. Merging stays your call.
 
 ## Inputs
 
+- **Where:** the wrapper per [wrappers](../_shared/wrappers.md#finding-the-wrapper); every
+  `docs/…` path below is in it, and nothing is written outside it but the repo's changelog, which
+  is repo-wide.
 - `<slug>`: the feature. Not given → the one whose newest review record is a PASS with no
   changelog yet; several → ask which.
 - `docs/features/<slug>/_review/`: the newest record's frontmatter (`verdict`, `rulings`,
@@ -50,10 +53,11 @@ didn't build it, and opens the pull request. Merging stays your call.
 - `spec.md`: the goal (§1–§2), the stories (§4), the criteria (§5), the open questions (§8).
 - When they exist: `migrations/` and `data-model.md` (the migration note), `contracts/`
   (`openapi.yaml` or `api.md`, plus `events.md`), `sad.md`, the Accepted ADRs (`docs/adr/`,
-  picked by area from its `README.md`), `docs/architecture.md` (how the app starts),
+  picked by area from its `README.md`; in a module, each level's), `docs/architecture.md` (how the
+  app starts; in a module, the project's map says it),
   `docs/roadmap.md` (the step that links `docs/features/<slug>/`), and the repo's own changelog.
 - The feature's commits: the same set review-full reviewed, the subjects naming the slug (as the
-  scope or right after the colon) or carrying a `Task:` id.
+  scope or right after the colon) or carrying a `Task:` id; in a module, with the module's scope.
 - `.claude/dh-rig.local.md`: `auto_commit` and the `cmd_*` keys. Missing → the defaults; this
   skill doesn't create it.
 
@@ -72,6 +76,9 @@ didn't build it, and opens the pull request. Merging stays your call.
      branch   = feat/<slug> → main
      criteria = 7 in spec §5 · deferred findings = 1
    ```
+
+   With module levels, the first line names the level (`ship-full — billing/<slug>`), and a
+   module feature's branch is `feat/<module>-<slug>` ([wrappers](../_shared/wrappers.md#names)).
 
 2. **Run the checks again.** Unit and integration tests, lint, type check, found per
    [build-full's commands](../build-full/references/commands.md), and the build (`build_cmd` in
@@ -118,7 +125,8 @@ didn't build it, and opens the pull request. Merging stays your call.
    - **Review:** `docs/features/<slug>/changelog.md` (and the repo's changelog), the "check by
      hand" steps, and the PR.
    - **Done:** the PR URL, or the command to open it. Merging is your call. With a roadmap step:
-     once it's merged, `/dh-rig:roadmap-proj` marks it `shipped`.
+     once it's merged, `/dh-rig:roadmap-proj` marks it `shipped`. In a module, the command carries
+     `--in <module>`.
 
 ## Done when
 

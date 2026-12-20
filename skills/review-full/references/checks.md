@@ -51,7 +51,8 @@ checks (correctness, the project's rules, conventions, error and edge cases), it
 - **The contracts:** the code matches `data-model.md`, `contracts/openapi.yaml` or
   `contracts/api.md`, and `contracts/events.md`: names, types, the errors it returns, what it
   sends.
-- **The decisions:** nothing contradicts an Accepted ADR whose area the change touches.
+- **The decisions:** nothing contradicts an Accepted ADR whose area the change touches; in a
+  module, one from any level in the chain.
 - **The screens,** when there's a `screens.md`: every state it lists is built, the components it
   names are the ones used, a `NEW` component has its row in `docs/design-system.md`, and nothing
   rebuilds a component the design system already has.
@@ -60,6 +61,8 @@ checks (correctness, the project's rules, conventions, error and edge cases), it
 - **The tests:** they cover the failure paths the criteria and flows name, not only the happy
   path.
 - **Its boundaries:** the change stays inside the tasks' `files_hint`, and no test was weakened.
+  In a module, a changed path outside its writable paths is CRITICAL: writes outside its level
+  ([wrappers](../../_shared/wrappers.md#read-up-write-home)). The prompt lists those paths.
 
 It returns the table filled, its findings, and its project-rules table, in the format of its
 agent file. With nothing found: `REVIEW_CLEAN: <scope>`, with the table still filled.

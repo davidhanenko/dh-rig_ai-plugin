@@ -2,7 +2,7 @@
 name: clarify-full
 model: inherit
 effort: high
-argument-hint: "<slug> [--depth=easy|medium|hard]"
+argument-hint: "<slug> [--in <module>] [--depth=easy|medium|hard]"
 description: >
   Finds where a spec, docs/features/<slug>/spec.md, can be read two ways and closes each point
   with you: vague words, NFRs without numbers, criteria missing their error or permission case,
@@ -42,6 +42,8 @@ or dropped. design-full, tasks-full and build-full then work from one reading of
 
 ## Inputs
 
+- **Where:** the wrapper per [wrappers](../_shared/wrappers.md#finding-the-wrapper); every
+  `docs/…` and `CONTEXT.md` path below is in it, and nothing is written outside it.
 - `<slug>`: the feature. Not given → the one feature with a `spec.md`; several → ask which.
 - `docs/features/<slug>/spec.md`: required.
   Missing → stop, and the reply's first line is this one, word for word:
@@ -49,7 +51,8 @@ or dropped. design-full, tasks-full and build-full then work from one reading of
   No spec for `<slug>` yet: run `/dh-rig:spec-full <slug>` first.
   ```
 - Read when it's there:
-  - the root `CONTEXT.md`: a term in its `## Glossary` is not an ambiguity;
+  - the root `CONTEXT.md`: a term in its `## Glossary` is not an ambiguity. In a module, each
+    level's, nearest first;
   - `docs/features/<slug>/.size`: the size that scope creep is measured against;
   - `docs/roadmap.md`: the feature's row, only when the size changes;
   - `.claude/dh-rig.local.md`: `interview_depth`, `judgment_model`, `auto_commit`. Missing → the
@@ -105,8 +108,9 @@ or dropped. design-full, tasks-full and build-full then work from one reading of
    - resolved → the fix goes into its section (the table in
      [ambiguity-checks.md](references/ambiguity-checks.md) says where);
    - deferred → a §8 row, `- [ ] <question>? Default now: <X>. — owner: <who>, due: <date or stage>`;
-   - an agreed term → one line in the root `CONTEXT.md`, `- <term>: <definition>. Not <what it's
-     confused with>.`, created with a `## Glossary` heading if missing; the spec uses that word;
+   - an agreed term → one line in the root `CONTEXT.md` (in a module, the module's), `- <term>:
+     <definition>. Not <what it's confused with>.`, created with a `## Glossary` heading if
+     missing; the spec uses that word;
    - a new size → `.size`, and the roadmap row's size when the feature has one.
 
    Once the spec has changed, set its `updated_at` to today.
@@ -123,7 +127,7 @@ or dropped. design-full, tasks-full and build-full then work from one reading of
      per trigger that holds ([size-matrix](../_shared/size-matrix.md#triggers--the-optional-steps)):
      `ux-full` (complex UX), `design-full` (a new module or integration, or a decision that's hard
      to undo), `data-model-full` (a schema change), `api-full` (a contract change), `tests-full`
-     (L/XL, or when you want a test plan).
+     (L/XL, or when you want a test plan). In a module, every command carries `--in <module>`.
 
 ## Done when
 

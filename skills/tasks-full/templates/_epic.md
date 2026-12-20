@@ -35,6 +35,16 @@ Verifier: needed — <reason> / not needed
 <!-- instruction: per ../../_shared/agent-roster.md "When the verifier is needed". Not a task:
 build-full runs it after the last task. -->
 
+## Needs from other levels
+
+<!-- instruction: only in a module with its own level (../../_shared/wrappers.md), else delete this
+section. One row per piece of work this feature needs outside the module's writable paths, such as
+the hub registering it. None of it is a task here. -->
+
+| Needs | From | For | Plan it with |
+|---|---|---|---|
+| <what> (<paths>) | <level> | <AC-NN or task id> | `/dh-rig:plan-feature <slug> --in <level>` |
+
 ## Rules no task may break
 
 <!-- instruction: from spec §6 and sad §2/§8 (or the design notes), each with its source. -->

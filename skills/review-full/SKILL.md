@@ -2,7 +2,7 @@
 name: review-full
 model: inherit
 effort: high
-argument-hint: "<slug> [--all]"
+argument-hint: "<slug> [--in <module>] [--all]"
 description: >
   Reviews a built feature against its spec with a fresh reviewer: every acceptance criterion is
   traced from the spec to a task, a commit, a test and the code, then the code is checked for
@@ -49,6 +49,8 @@ step is caught here or not at all.
 
 ## Inputs
 
+- **Where:** the wrapper per [wrappers](../_shared/wrappers.md#finding-the-wrapper); every
+  `docs/…` path below is in it, and nothing is written outside it.
 - `<slug>`: the feature. Not given → the one whose tasks are all `done` and that has no review
   record after its last commit; several → ask which.
 - `--all`: review every commit of the feature again, not only the new ones.
@@ -65,7 +67,7 @@ step is caught here or not at all.
 - When they exist: `test-plan.md`, `sad.md`, `data-model.md`, `contracts/` (`openapi.yaml` or
   `api.md`, plus `events.md`), `screens.md`, the Accepted ADRs (`docs/adr/`, picked by area from
   its `README.md`), `docs/architecture.md`, `docs/design-system.md`, `CLAUDE.md` and the guides
-  for the touched files. The reviewer reads them itself.
+  for the touched files; in a module, each level's, nearest first. The reviewer reads them itself.
 - Earlier records in `_review/`: the last one sets where a re-run starts.
 - `docs/features/<slug>/.size`: L or XL → two reviewers at more effort. Missing → M.
 - `.claude/dh-rig.local.md`: `model_reviewer`, `effort_reviewer`, `judgment_model`, resolved per
@@ -76,7 +78,8 @@ step is caught here or not at all.
 
 1. **Find what to review.** The commits whose subject names the slug, as its scope or right after
    the colon ([write-and-commit](../_shared/write-and-commit.md#messages)), or that carry a
-   `Task:` id from this feature's `tasks.json`. None → the commits since the branch left the default
+   `Task:` id from this feature's `tasks.json`; in a module, with the module's scope
+   (`docs(billing): refunds spec.md`). None → the commits since the branch left the default
    branch, or a range you name. With `auto_commit: off`, the uncommitted changes in the tasks'
    `files_hint` count too. Still nothing built for this feature → stop with the Inputs line,
    word for word. A re-run starts after the last record's `reviewed_to` and adds each earlier
@@ -127,7 +130,7 @@ step is caught here or not at all.
      REQUESTED → `/clear` (recommended), then `/dh-rig:build-full <slug>` to build the `R` tasks,
      then `/dh-rig:review-full <slug>` again on the new commits; a spec change waiting →
      `/clear` (recommended), then `/dh-rig:spec-full <slug>` first. Headless → rerun with you there
-     to confirm the rulings.
+     to confirm the rulings. In a module, every command carries `--in <module>`.
 
 ## Done when
 

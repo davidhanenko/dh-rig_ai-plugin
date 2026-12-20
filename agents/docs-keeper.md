@@ -22,7 +22,9 @@ change is the working tree: `git diff HEAD` plus the untracked files from
 `--staged` in the prompt → that instead.
 
 Where each fact lives: [knowledge-layout.md](../skills/_shared/knowledge-layout.md). A project
-that keeps these docs elsewhere (the file CLAUDE.md links to) is updated there.
+that keeps these docs elsewhere (the file CLAUDE.md links to) is updated there. With module levels
+([wrappers.md](../skills/_shared/wrappers.md)), the prompt names the level you work in: its
+`CLAUDE.md`, `docs/architecture.md` and guides are the ones in the table below.
 
 ## What you do
 
@@ -59,6 +61,9 @@ The user decides whether to record it ([adr.md](../skills/_shared/adr.md)); you 
 
 - **Docs only.** Never edit code, and never a Do NOT modify path; when one is regenerated, its
   doc entry can still change.
+- **Only your level's docs.** With module levels, never edit another level's docs. One the change
+  makes wrong (the project map's Module inventory, a parent's guide) gets a line in your report,
+  `Stale at <level>: <file> — <what>`, and stays as it is.
 - **Only what the change and the code show.** Nothing from memory.
 - **One fact in one place,** linked everywhere else. CLAUDE.md stays within 150 lines: detail for
   one subsystem goes to its guide.

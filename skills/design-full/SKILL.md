@@ -2,7 +2,7 @@
 name: design-full
 model: inherit
 effort: high
-argument-hint: "<slug> [--depth=easy|medium|hard]"
+argument-hint: "<slug> [--in <module>] [--depth=easy|medium|hard]"
 description: >
   Designs a large feature or a new service before it's built, in docs/features/<slug>/sad.md: the
   goal, what's fixed, what it talks to, the key choices, the parts, the flows with their failures,
@@ -49,6 +49,8 @@ existing design; one hard-to-undo choice on its own goes to `adr-aid`.
 
 ## Inputs
 
+- **Where:** the wrapper per [wrappers](../_shared/wrappers.md#finding-the-wrapper); every
+  `docs/…` and `CONTEXT.md` path below is in it, and nothing is written outside it.
 - `<slug>`: the feature or the service. Not given → the one with a `spec.md` and no `sad.md`;
   several → ask which.
 - `docs/features/<slug>/spec.md`: required.
@@ -59,8 +61,10 @@ existing design; one hard-to-undo choice on its own goes to `adr-aid`.
 - Read when it's there:
   - `docs/architecture.md`: the stack, the modules, the conventions, the UI foundation, the
     constraints. Missing → one line suggesting `/dh-rig:init-proj`; step 2 scans instead;
-  - `docs/adr/README.md`, opening only the Accepted ADRs whose area this piece touches;
-  - the root `CONTEXT.md`: its `## Glossary` names the roles and terms the document uses;
+  - `docs/adr/README.md`, opening only the Accepted ADRs whose area this piece touches; in a
+    module, each level's index, nearest first;
+  - the root `CONTEXT.md`: its `## Glossary` names the roles and terms the document uses. In a
+    module, each level's, nearest first;
   - `docs/features/<slug>/screens.md`: evidence for the UI surfaces and the parts;
   - `docs/features/<slug>/.size`: how much each point holds. Missing → M, said in the handoff;
   - `docs/features/<slug>/sad.md` from an earlier run;
@@ -98,7 +102,9 @@ existing design; one hard-to-undo choice on its own goes to `adr-aid`.
    content comes from. §4 opens with the surfaces
    ([size-matrix](../_shared/size-matrix.md#surfaces)), then one UI line per UI surface, taken
    from the map's Frontend section unless the spec points elsewhere. What none of the sources
-   answers is a gap, marked for step 4.
+   answers is a gap, marked for step 4. In a module, every part lives inside its writable paths; a
+   change needed elsewhere (the hub registering it) is no part: it's a §11 line,
+   `Needs <level>: <what> (<paths>)` ([wrappers](../_shared/wrappers.md#read-up-write-home)).
 
 4. **Review with you, point by point,** §1 to §12. Each point is shown whole, then:
    - **medium:** one question: *Accept*, *Change these* (say which and how), or *Walk me through
@@ -110,7 +116,7 @@ existing design; one hard-to-undo choice on its own goes to `adr-aid`.
    and each change goes into the [edits-log](../_shared/critic.md#the-edits-log). A settled
    point isn't reopened: drift between points is the critic's job. A choice nobody can settle yet
    becomes an open question in §11 with an owner and a due date or stage. A new term goes into the
-   root `CONTEXT.md` as one line, `- <term>: <definition>. Not <what it's confused with>.`, under
+   root `CONTEXT.md` (in a module, the module's) as one line, `- <term>: <definition>. Not <what it's confused with>.`, under
    a `## Glossary` heading created if missing.
 
 5. **ADRs.** Each decision you accept is scored against the
@@ -118,7 +124,9 @@ existing design; one hard-to-undo choice on its own goes to `adr-aid`.
    or *Keep it in the document*. An ADR takes the next number in `docs/adr/`, a title that names
    the decision, the [template](templates/adr.md), status `Accepted`, and every option you saw,
    with the rejected ones. It gets its §9 line and its row in `docs/adr/README.md`; an ADR it
-   replaces is marked `Superseded by NNNN` ([adr](../_shared/adr.md)).
+   replaces is marked `Superseded by NNNN` ([adr](../_shared/adr.md)). A decision that governs
+   paths outside the wrapper isn't recorded here: it's a `Needs <level>` line
+   ([adr](../_shared/adr.md#where-they-live)).
 
 6. **Write each point as it's settled.** On the first point, copy the template to
    `docs/features/<slug>/sad.md`; then write each point and its ADRs before the next one. After
@@ -145,7 +153,7 @@ existing design; one hard-to-undo choice on its own goes to `adr-aid`.
      per trigger that holds ([size-matrix](../_shared/size-matrix.md#triggers--the-optional-steps)):
      `data-model-full` (a schema change), `api-full` (a contract change), `ux-full` (complex UX and
      no `screens.md`), `tests-full` (L/XL, or when you want a test plan). An open question that
-     changes a part → name it first.
+     changes a part → name it first. In a module, every command carries `--in <module>`.
 
 ## Done when
 

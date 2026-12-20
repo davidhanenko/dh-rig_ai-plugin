@@ -2,7 +2,7 @@
 name: ux-full
 model: inherit
 effort: high
-argument-hint: "<slug> [--depth=easy|medium|hard]"
+argument-hint: "<slug> [--in <module>] [--depth=easy|medium|hard]"
 description: >
   Writes what every screen of a UI feature shows and does, in docs/features/<slug>/screens.md: the
   page to build it like, the data and its source, each action and where it leads, every state
@@ -47,6 +47,8 @@ guess in the code.
 
 ## Inputs
 
+- **Where:** the wrapper per [wrappers](../_shared/wrappers.md#finding-the-wrapper); every
+  `docs/…` and `CONTEXT.md` path below is in it, and nothing is written outside it.
 - `<slug>`: the feature. Not given → the one feature with a `spec.md`; several → ask which.
 - `docs/features/<slug>/spec.md`: required.
   Missing → stop, and the reply's first line is this one, word for word:
@@ -54,11 +56,13 @@ guess in the code.
   No spec for `<slug>` yet: run `/dh-rig:spec-full <slug>` first.
   ```
 - Read when it's there:
-  - `docs/design-system.md`: the tool, the posture, the component inventory and the conventions
-    for errors, empty states, loading and validation. Missing → one line suggesting
-    `/dh-rig:design-system-proj`, then go on;
-  - `docs/architecture.md` §Frontend: the UI foundation and the closest pages to copy;
-  - the root `CONTEXT.md`: its `## Glossary` names the roles and terms the screens use;
+  - `docs/design-system.md` (in a module, the nearest level's): the tool, the posture, the
+    component inventory and the conventions for errors, empty states, loading and validation.
+    Missing → one line suggesting `/dh-rig:design-system-proj`, then go on;
+  - `docs/architecture.md` §Frontend: the UI foundation and the closest pages to copy. In a
+    module, the project's map, and the module's for what differs;
+  - the root `CONTEXT.md`: its `## Glossary` names the roles and terms the screens use. In a
+    module, each level's, nearest first;
   - `docs/features/<slug>/sad.md` §6 and `docs/features/<slug>/contracts/`: more branches and
     errors, so more states;
   - `docs/features/<slug>/screens.md` from an earlier run;
@@ -104,7 +108,7 @@ guess in the code.
 
    Questions follow [ask-style](../_shared/ask-style.md). A gap nobody can answer yet becomes an
    open question with an owner and a due date or stage. A new term goes into the root
-   `CONTEXT.md` as one line, `- <term>: <definition>. Not <what it's confused with>.`, under a
+   `CONTEXT.md` (in a module, the module's) as one line, `- <term>: <definition>. Not <what it's confused with>.`, under a
    `## Glossary` heading created if missing.
 
 6. **Write each screen as it's settled.** On the first screen, copy the template to
@@ -120,7 +124,8 @@ guess in the code.
    - **Review:** `screens.md`, plus `CONTEXT.md` when it changed.
    - **Run next:** `/clear` (recommended), then the step that was in flight when this ran, else
      `/dh-rig:tasks-full <slug>`.
-     An open question that changes a screen → name it first.
+     An open question that changes a screen → name it first. In a module, every command carries
+     `--in <module>`.
 
 ## Done when
 

@@ -2,13 +2,15 @@
 name: roadmap-proj
 model: inherit
 effort: medium
+argument-hint: "[--in <module>]"
 description: >
   Breaks an idea into a living roadmap in docs/roadmap.md: a destination sentence, the steps
   (cited from the brief, sized XS–XL, or marked fog), what's undecided or out of scope, the
   dependency graph, and the waves that show what can run in parallel. Use when the user says
   "roadmap", "break this down", "what depends on what", "what can run in parallel", or types
   /dh-rig:roadmap-proj. Needs an idea brief or a PRD; proposes the cut and asks once. It orders
-  the work, with no scores and no dates.
+  the work, with no scores and no dates. A module with its own level gets its own roadmap, and
+  stands as one module step in the project's.
 ---
 
 # roadmap-proj
@@ -18,6 +20,10 @@ on what, and in which order and parallel lanes the steps are walked. It comes be
 spec-full and plan-feature then build one step at a time under `docs/features/<slug>/`. Whoever
 owns the product's direction confirms it. The scope is whatever you bring, a whole product, an epic
 or one feature: a small request gets a short roadmap, never a refusal and never padding.
+
+A module with its own level ([wrappers](../_shared/wrappers.md)) has its own roadmap, written by
+this skill run there. In its parent's roadmap, that module's whole direction is one module step,
+whose status is read from the module's roadmap.
 
 **Contents:** [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) · [Sync hooks](#sync-hooks) ·
 [Done when](#done-when) · [References](#references)
@@ -46,24 +52,35 @@ or one feature: a small request gets a short roadmap, never a refusal and never 
 - **Your roadmap stays yours.** An existing `docs/roadmap.md` is updated in place. Shipped rows are
   history and are never re-planned; a step with a `docs/features/<slug>/` keeps its real status.
 - **You make the cut.** The decomposition happens here, with you; agents only answer lookups.
+- **A module is a step, never a feature.** A step that is a module's whole direction is a module
+  step: it links the module's roadmap (its map, before it has one), is never spec'd from here,
+  and its Status is read from the module's roadmap. A step that crosses levels is split: each
+  level's part in its own roadmap. What a step needs from another level goes under Needs from
+  other levels, never in as a step.
 
 ## Inputs
 
+- **Where:** the wrapper per [wrappers](../_shared/wrappers.md#finding-the-wrapper); every
+  `docs/…` path below is in it.
 - **Required: a source**, checked in this order: a document your message names;
   `docs/features/<slug>/idea-brief.md` when you give a slug; `docs/idea-brief.md`; a PRD or vision
-  note under `docs/`.
+  note under `docs/`. In a module, also the parent roadmap's module step for it, cited by its
+  file and step number.
 - Read when it's there:
-  - `docs/architecture.md`: `mode`, the foundation, and the module inventory (the zones);
+  - `docs/architecture.md`: `mode`, the foundation, and the module inventory (the zones); in a
+    module, its Parts, inside its `owns`;
   - `docs/design-system.md`: the UI zones;
   - `docs/features/*/`: the existing features and how far each has got;
   - `docs/roadmap.md`: the roadmap from an earlier run;
+  - each module step's `<module>/docs/roadmap.md`, for its status;
   - `.claude/dh-rig.local.md`, for `auto_commit` and the agents' models; missing → defaults. This
     skill never creates or changes the settings file.
 
 ## Steps
 
 1. **Check where you are.** Plan Mode, headless, or not a git repo → no-write mode for the rest of
-   the run.
+   the run. Then find the wrapper ([wrappers](../_shared/wrappers.md#finding-the-wrapper)): the
+   roadmap is that level's, and nothing outside its docs is written.
 
 2. **Find the source.** Per Inputs; several and none named → ask once which. None → say there's
    nothing to decompose, point to `/dh-rig:interview-full` (it writes the brief), and stop.
@@ -74,12 +91,18 @@ or one feature: a small request gets a short roadmap, never a refusal and never 
      the branch merged into the main branch) → `shipped`, with a Shipped row: the step, the merge
      date (`MM/DD/YYYY`) and a link to the PR, or the changelog when there is one. Can't tell →
      it stays `in review`, said in the handoff.
+   - **A module step** takes its Status from the module's roadmap: `idea` while nothing there is
+     past `idea` (or the module has no roadmap yet), `building` once a step there is, `shipped`
+     when every step there is shipped and no `fog` row is left; it gets its Shipped row then,
+     with the module roadmap's last merge. The module's files are read, never edited.
 
 3. **The skeleton first, on a new project.** The map says `mode: greenfield-bootstrap`, or the repo
    is empty with no features besides `_scaffold/` → step 1 is "Project skeleton" (scaffold-proj),
    cited from the map's foundation, or from the brief when there's no map. Already built (the map
    says `mode: current` and `docs/features/_scaffold/` exists, or a `chore: materialize the
-   skeleton` commit is there) → that row is `shipped`, with the commit in Shipped.
+   skeleton` commit is there) → that row is `shipped`, with the commit in Shipped. In a new module,
+   the same holds for "Module skeleton" (`/dh-rig:scaffold-proj --in <module>`), and the commit to
+   look for is `chore(<module>): materialize the skeleton`.
 
 4. **Draft the cut.** Following the Rules: the destination, then the steps with their source and a
    size per the [size matrix](../_shared/size-matrix.md), the fog areas, what's out of scope, the
@@ -87,6 +110,13 @@ or one feature: a small request gets a short roadmap, never a refusal and never 
    open decision gets a Type (`research`, `prototype`, `grilling` or `task`) and an Owner (`agent`
    or `human`, a role, never a name); a question about what someone wants is `grilling`, owned by
    a `human`.
+   - **At a parent,** a step that is one module's whole direction is a module step (Rules); a
+     module that has no map yet gets the step all the same, and the handoff points to
+     `/dh-rig:init-proj --in <module>`.
+   - **In a module,** every zone is inside its `owns`.
+   - **At any level,** what a step needs that another level owns (the hub's wiring, a shared
+     library, a root migration, a module's code) goes under Needs from other levels, with the
+     command that raises it there, never into a step.
 
 5. **Close the lookups.** Drafting raises two kinds of question: judgment, which only you can
    answer ("is this in scope", "which matters more") and which waits for step 6; and lookups
@@ -117,7 +147,8 @@ or one feature: a small request gets a short roadmap, never a refusal and never 
    (checked per [mermaid-check](../_shared/mermaid-check.md)) and `updated_at`.
 
 8. **Check, commit, hand off.** Run **Done when** (fix and re-check at most twice). Pass → one
-   commit, `docs: roadmap.md`, per write-and-commit. Fail → no commit, and say what failed. Then
+   commit, `docs: roadmap.md` (in a module, `docs(<module>): roadmap.md`), per write-and-commit.
+   Fail → no commit, and say what failed. Then
    the [handoff](../_shared/handoff.md), one line each:
    - **What I did:** created or updated (what changed), the number of steps and of fog areas, the
      commit with its short SHA, and `self-check: N/N pass` or the items that failed.
@@ -126,7 +157,9 @@ or one feature: a small request gets a short roadmap, never a refusal and never 
      and the command on its own line: `/dh-rig:spec-full <slug>` or `/dh-rig:plan-feature <slug>`;
      the skeleton → `/dh-rig:scaffold-proj` (no map yet → `/dh-rig:init-proj`); fog in the way first
      → `/dh-rig:interview-full <area>`. With no map, add one line: run `/dh-rig:init-proj`, then
-     this skill again to re-cut the waves.
+     this skill again to re-cut the waves. A module step first → `/dh-rig:roadmap-proj --in
+     <module>` (no module map yet → `/dh-rig:init-proj --in <module>`). In a module, every command
+     carries `--in <module>`, and each line under Needs from other levels gets its command too.
 
    No-write mode: the roadmap goes in the conversation, with no files and no commits.
 
@@ -146,6 +179,9 @@ says so. The first skill that moves a step past `idea` adds the link in the same
 - **ship-full and pr:** `in review`, before the PR opens.
 - **This skill's refresh:** `shipped`, with its Shipped row, once the PR is merged (step 2).
 - None of them changes the graph or the waves; that happens only here, with you.
+- Each edits only the roadmap of the level it works in ([wrappers](../_shared/wrappers.md)): a
+  module's feature moves a row of the module's roadmap, never the project's. A parent's module
+  step catches up when this skill refreshes the parent (step 2).
 
 ## Done when
 
@@ -163,6 +199,10 @@ the conversation copy in no-write mode:
    existing `docs/features/<slug>/`; each open decision's Type and Owner are as in step 4; the
    frontmatter holds only `updated_at`.
 6. No dates outside Shipped (neither `MM/DD/YYYY` nor `YYYY-MM-DD`), and `updated_at` is today.
+7. With module levels ([wrappers](../_shared/wrappers.md)): each module step links a module
+   map or roadmap that exists, its Status is `idea`, `building` or `shipped` and matches the
+   module's roadmap. In a module, every zone is inside its `owns`, and nothing outside its docs
+   changed.
 
 ## References
 

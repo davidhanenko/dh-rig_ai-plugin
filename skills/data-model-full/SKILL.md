@@ -2,7 +2,7 @@
 name: data-model-full
 model: inherit
 effort: medium
-argument-hint: "<slug>"
+argument-hint: "<slug> [--in <module>]"
 description: >
   Designs the stored data a feature adds or changes, in docs/features/<slug>/data-model.md
   (tables, columns, constraints, each index with the query it serves), and writes the migrations
@@ -56,6 +56,8 @@ model.
 
 ## Inputs
 
+- **Where:** the wrapper per [wrappers](../_shared/wrappers.md#finding-the-wrapper); every
+  `docs/…` path below is in it, and nothing is written outside it.
 - `<slug>`: the feature. Not given → the one with a `spec.md` and no `data-model.md`; several →
   ask which.
 - `docs/features/<slug>/spec.md`: required; its ACs name the data and its validation limits.
@@ -69,8 +71,11 @@ model.
     are enough; the handoff says so;
   - `docs/architecture.md`: the `### Migrations` heading (the tool, the naming, the folder, the
     model file and its generate command, whether it makes undos), the IDs convention and the
-    datastores. Missing → one line suggesting `/dh-rig:init-proj`; step 2 scans instead;
-  - `docs/adr/README.md`, opening only the Accepted ADRs about storage;
+    datastores. Missing → one line suggesting `/dh-rig:init-proj`; step 2 scans instead. In a
+    module, its Datastores table says where its migrations live, and the project's map gives the
+    rest;
+  - `docs/adr/README.md`, opening only the Accepted ADRs about storage; in a module, each level's
+    index;
   - `docs/features/<slug>/.size`: how much the model holds. Missing → M, said in the handoff;
   - `docs/features/<slug>/data-model.md` and `migrations/` from an earlier run;
   - `.claude/dh-rig.local.md`: `auto_commit` and the explorer's model. Missing → the defaults in
@@ -98,7 +103,11 @@ model.
    search inline. The prompt carries what the
    [roster](../_shared/agent-roster.md#what-every-prompt-carries) lists. Map and code disagree →
    follow the code and list it in Notes for build. Then pick the format per
-   [migration-formats](references/migration-formats.md).
+   [migration-formats](references/migration-formats.md). In a module whose live migrations folder
+   (or model file) is outside its writable paths, say it now, in one line: the migrations are
+   staged here as usual, but putting them live is a project-level change, a
+   `Needs project: put <slug>'s migrations live (<folder>)` line in Notes for build and the
+   handoff ([wrappers](../_shared/wrappers.md#read-up-write-home)).
 
 3. **Draft the model** per the [template](templates/data-model.md):
    - **Entities.** From the ACs, the design's parts that store data and its flow steps (no design
@@ -142,7 +151,7 @@ model.
    - **Run next:** `/clear` (recommended), then `/dh-rig:tasks-full <slug>`, plus one `↳ or` line
      per trigger that holds ([size-matrix](../_shared/size-matrix.md#triggers--the-optional-steps)):
      `api-full` (a contract change), `ux-full` (complex UX and no `screens.md`), `tests-full`
-     (L/XL, or when you want a test plan).
+     (L/XL, or when you want a test plan). In a module, every command carries `--in <module>`.
 
 ## Done when
 

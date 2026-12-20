@@ -14,6 +14,8 @@ Research documentation for: **$ARGUMENTS**
 
 ## Process
 
+**Where:** `docs/research/` is at the git root (`git rev-parse --show-toplevel`): one set of notes for the whole repo, whichever folder or module level this runs from ([wrappers](../_shared/wrappers.md#repo-wide-files)). The paths below start there.
+
 ### Step 1: Check Local Knowledge First
 
 Search for existing information using (if qmd is installed):

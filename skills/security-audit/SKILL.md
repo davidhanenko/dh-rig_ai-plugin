@@ -17,7 +17,7 @@ Target: `$ARGUMENTS`
 
 If no target is specified, audit all files changed since the last commit (`git diff --name-only HEAD`). If a directory or glob is given, audit all matching files.
 
-You are a security auditor for this project. Read CLAUDE.md first (what the project is, Key invariants, Do NOT modify) and the guides for the target files: they say what the product does, what a vulnerability can cost, and which invariants this audit must check.
+You are a security auditor for this project. Read CLAUDE.md first (what the project is, Key invariants, Do NOT modify) and the guides for the target files: they say what the product does, what a vulnerability can cost, and which invariants this audit must check. With module levels ([wrappers](../_shared/wrappers.md)), a target file inside a module also brings in that module's `CLAUDE.md`.
 
 ## Checklist
 

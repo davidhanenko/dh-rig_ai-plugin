@@ -23,7 +23,9 @@ specified. Status: idea | spec'd | building | in review | shipped; the skills in
 Sync hooks keep it current, and from spec'd on the step links `docs/features/<slug>/`. A module
 step, one module's whole direction (_shared/wrappers.md), links `<module>/docs/roadmap.md` (the
 module's map until it has a roadmap), is never spec'd from here, and takes only idea | building |
-shipped, read from the module's roadmap. No dependency column: edges live in the graph. -->
+shipped, read from the module's roadmap. Its Step text is the module's name and that link, nothing
+more (`billing → [billing's roadmap](app/billing/docs/roadmap.md)`): its parts live in its own
+docs. No dependency column: edges live in the graph. -->
 
 | # | Step | Source | Size | Status |
 |---|---|---|:---:|---|

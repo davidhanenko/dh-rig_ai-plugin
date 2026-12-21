@@ -135,6 +135,8 @@ These belong to the repo, not to a wrapper. Any run reads and writes them at the
   feature, and takes its Status from the module's roadmap whenever roadmap-proj refreshes the
   parent's: `idea` while nothing there is past `idea`, `building` once a step is, `shipped` when
   every step there is shipped and no fog is left ([roadmap-proj](../roadmap-proj/SKILL.md)).
+  Its row is the module's name and that link: the parent's roadmap never lists the module's
+  parts, and never records its decisions.
 - **Work that crosses levels is split:** one feature per wrapper, each planned, built and
   reviewed where it lives. A module feature that needs the hub to register it gets a project-level
   feature for the registration; the edge between the two lives in the project roadmap's graph.

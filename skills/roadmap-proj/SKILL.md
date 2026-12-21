@@ -25,8 +25,27 @@ A module with its own level ([wrappers](../_shared/wrappers.md)) has its own roa
 this skill run there. In its parent's roadmap, that module's whole direction is one module step,
 whose status is read from the module's roadmap.
 
-**Contents:** [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) · [Sync hooks](#sync-hooks) ·
-[Done when](#done-when) · [References](#references)
+**Contents:** [Fast path](#fast-path) · [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) ·
+[Sync hooks](#sync-hooks) · [Done when](#done-when) · [References](#references)
+
+## Fast path
+
+**When:** `docs/roadmap.md` exists and the change is small: refresh the statuses, or add, move or
+resize one step. Anything else (a first roadmap, a new cut) → [Steps](#steps).
+
+1. Where you are, and the wrapper (step 1).
+2. Refresh each status from `docs/features/` and the merged PRs, a module step from its module's
+   roadmap (step 2).
+3. Draft only the change: the step with its source and size, its deps, the waves it moves
+   (step 4); lookups only for what it raises (step 5).
+4. Review once (step 6), write it (step 7), check, commit, hand off (step 8).
+
+**Still holds:** every step cited from its source; no scores and no dates; a module's files read,
+never edited.
+
+**Open only when needed:** [size-matrix](../_shared/size-matrix.md) when a step is sized;
+[lookup-order](../_shared/lookup-order.md) and the [agent-roster](../_shared/agent-roster.md) for a
+lookup; the [template](templates/roadmap.md) only to check a section's shape.
 
 ## Rules
 

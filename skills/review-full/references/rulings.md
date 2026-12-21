@@ -38,8 +38,11 @@ written.
 
 ## A fix task
 
-One per "fix now" finding, so build-full builds it like any other task: a failing test first,
-then the fix.
+One per "fix now" finding. build-full builds all of them together, inline, in one batch: a
+failing test for each first, then the fixes, one gate and one commit
+([its cycle](../../build-full/references/cycle.md#the-review-fix-batch)). A **test-only** finding
+(the code is right, its test let a regression through) names that regression: the change to the
+code the current test lets pass. build-full shows the stricter test failing against it.
 
 - **Id:** `R<n>`, continuing after the highest `R` id in `tasks.json`. tasks-full keeps `R` tasks
   on a re-run.
@@ -50,7 +53,8 @@ then the fix.
 - **In `tasks/tracker.md`,** a row with status `todo` and step `—`.
 - **The task file** `tasks/fix-<short>.md`, from [the template](../templates/fix-task.md): the
   finding as the reviewer wrote it, the criterion word for word when there is one, what the test
-  checks, and the definition of done.
+  checks (for a test-only finding, the regression it must catch), and the definition of done.
+  A test-only finding's `files_hint` names only test files and its `layer` is `tests`.
 
 Two findings on the same lines become one task with both.
 

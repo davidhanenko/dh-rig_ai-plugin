@@ -18,8 +18,26 @@ Reads a written `spec.md` the way a second engineer would and finds every place 
 two ways. You decide each one: it's tightened in the spec, moved to §8 with an owner and due date,
 or dropped. design-full, tasks-full and build-full then work from one reading of the spec.
 
-**Contents:** [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) · [Done when](#done-when) ·
-[References](#references)
+**Contents:** [Fast path](#fast-path) · [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) ·
+[Done when](#done-when) · [References](#references)
+
+## Fast path
+
+**When:** an XS or S spec (`.size`). Anything else → [Steps](#steps).
+
+1. Read the spec and the glossary; the depth in one line (step 1).
+2. Sweep against the eight types, and dispatch the devil's-advocate in the same turn (steps 2–3):
+   it reads the files itself, and it runs at every size.
+3. Merge and propose fixes (step 4). None and §8 empty → say the spec reads one way, and stop.
+4. Review only the sections with findings (step 5), write each answer as it lands (step 6),
+   check, commit, hand off (step 7).
+
+**Still holds:** sharpen, don't add; you decide every finding; none left open; the
+devil's-advocate always runs.
+
+**Read:** [ambiguity-checks](references/ambiguity-checks.md) (steps 2–4).
+**Open only when needed:** [spec-rules](../spec-full/references/spec-rules.md) when a fix rewrites
+an AC or an NFR.
 
 ## Rules
 

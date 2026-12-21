@@ -19,8 +19,28 @@ and the errors it returns. It's built from the data model, the design's flows an
 acceptance criteria, never typed from memory, so a field or an error that has no source shows up
 as a question instead of a guess. tasks-full, build-full, review-full and ship-full read it.
 
-**Contents:** [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) · [Done when](#done-when) ·
-[References](#references)
+**Contents:** [Fast path](#fast-path) · [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) ·
+[Done when](#done-when) · [References](#references)
+
+## Fast path
+
+**When:** one or two operations, added to or changed in an existing contract file, on a map that's
+current for the server code. Anything else → [Steps](#steps).
+
+1. Read the inputs and check it's needed (step 1).
+2. The habits from the map and the existing contract: no scan (step 2). The form is the existing
+   file's (step 3).
+3. Draft only the new or changed operations: fields from the model or the existing schema, errors
+   from the flows and the ACs, the repeat rule when a background flow retries, one success and one
+   error example each (step 4).
+4. Review once (step 5); update the file in place, check, commit, hand off (step 6).
+
+**Still holds:** every field and error from a source, never from memory; a gap is a question, not
+a guess; the repo's error shape and naming.
+
+**Open only when needed:** [lookup-order](../_shared/lookup-order.md) and the
+[agent-roster](../_shared/agent-roster.md) when the map is stale. The existing contract file
+stands in for its template.
 
 ## Rules
 

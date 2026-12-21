@@ -20,8 +20,29 @@ wait in the feature folder: build-full puts them live when it builds the feature
 run a half-designed schema by accident. tasks-full, api-full, tests-full and build-full read the
 model.
 
-**Contents:** [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) · [Done when](#done-when) ·
-[References](#references)
+**Contents:** [Fast path](#fast-path) · [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) ·
+[Done when](#done-when) · [References](#references)
+
+## Fast path
+
+**When:** one column or one index on an existing entity, on a map whose `### Migrations` names the
+tool. Anything else → [Steps](#steps).
+
+1. Read the inputs and check it's needed (step 1).
+2. The tool and the habits from the map: no scan (step 2).
+3. Draft the change (step 3): the column with its type, limit and default from the spec, or the
+   index with the query it serves; a change to a live table split per the rules, its fill step
+   written out; the code types that read the table compared with it.
+4. Review once (step 4); write the model and the staged migration with its undo (step 5); check,
+   commit, hand off (step 6).
+
+**Still holds:** the migration staged in the feature folder, never live; an undo for every
+migration; one index per real query.
+
+**Read:** [migration-formats](references/migration-formats.md) for the staged folder (steps 2, 5)
+and the [template](templates/data-model.md). **Open only when needed:**
+[lookup-order](../_shared/lookup-order.md) and the [agent-roster](../_shared/agent-roster.md) when
+the map is stale.
 
 ## Rules
 

@@ -27,8 +27,27 @@ In a module's folder, or with `--in <module>`, it gives that module a level of i
 the project's map. That's how a module stops being filed as one feature and gets a roadmap and
 features of its own.
 
-**Contents:** [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) · [Done when](#done-when) ·
-[References](#references)
+**Contents:** [Fast path](#fast-path) · [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) ·
+[Done when](#done-when) · [References](#references)
+
+## Fast path
+
+**When:** `docs/architecture.md` exists with a `reflects_commit`. Anything else (no map, an empty
+repo, opting a module in) → [Steps](#steps).
+
+1. Where you are (step 1); no qmd offer, since it isn't the first run (step 2).
+2. The mode, from the diff since `reflects_commit` (step 3): fresh → reuse or refresh, as your
+   message says, else one question; stale → only the modules it touches.
+3. Re-scan only those folders with the explorer (step 4), and update only the rows and sections
+   they touch (step 5).
+4. The knowledge layout as it is (step 12); check, commit, hand off (step 13).
+
+**Still holds:** the map follows the code; `reflects_commit` is the HEAD the scan read.
+
+**Open only when needed:** the [map template](templates/architecture.md) when a section is
+missing; [mermaid-check](../_shared/mermaid-check.md) when the C4 changes;
+[knowledge-layout](../_shared/knowledge-layout.md) when the layout changes.
+[foundation](references/foundation.md) is never needed here.
 
 ## Rules
 

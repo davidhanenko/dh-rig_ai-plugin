@@ -19,8 +19,28 @@ broke a clear criterion, or the criterion was unclear enough to allow the bug, o
 covered it. So a fix can land in two places, the code and the spec, tied together by a short
 record.
 
-**Contents:** [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) · [Done when](#done-when) ·
-[References](#references)
+**Contents:** [Fast path](#fast-path) · [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) ·
+[Done when](#done-when) · [References](#references)
+
+## Fast path
+
+**When:** a regression: the bug breaks a criterion the spec already states clearly, and the cause
+is easy to place. Anything else (an unclear or missing criterion, no spec, a cause you can't
+place) → [Steps](#steps).
+
+1. The bug as doing X, expected Y, got Z (step 1); the criterion and the cause, and the banner
+   with `case = regression · AC-NN` (step 2).
+2. No wording question: a regression keeps the spec (step 3 doesn't run).
+3. The failing test at the level the bug lives, its failing line quoted (step 4).
+4. The smallest fix and build-full's checks (step 5).
+5. The record (step 6), the commits (step 7), the handoff (step 8).
+
+**Still holds:** a test first, failing on the bug; the smallest fix; the same checks as
+build-full; the same bug again strengthens the earlier test.
+
+**Open only when needed:** [triage](references/triage.md) when the case or the cause isn't clear;
+[build-full's commands](../build-full/references/commands.md) when the settings and the map name
+no test command. The [record template](templates/fix-record.md) is always read.
 
 ## Rules
 

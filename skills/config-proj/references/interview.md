@@ -6,7 +6,7 @@ The questions config-proj asks, their choices, and the keys each choice writes. 
 
 - [How the questions are asked](#how-the-questions-are-asked)
 - [Which question writes which keys](#which-question-writes-which-keys)
-- [Q0 Keep the defaults or tune](#q0--keep-the-defaults-or-tune) · [Q1 The tool](#q1--the-tool-only-when-the-signals-disagree) · [Q2 Model tier](#q2--model-tier) · [Q3 Tests and gates](#q3--tests-and-gates) · [Q4 Running and committing](#q4--running-and-committing) · [Q5 Interview depth](#q5--interview-depth)
+- [Q0 Keep the defaults or tune](#q0--keep-the-defaults-or-tune) · [Q1 The tool](#q1--the-tool-only-when-the-signals-disagree) · [Q2 Model tier](#q2--model-tier) · [Q3 Tests and gates](#q3--tests-and-gates) · [Q4 Running and committing](#q4--running-and-committing) · [Q5 Interview depth](#q5--interview-depth) · [Q6 The task and full suites](#q6--the-task-and-full-suites-only-when-named)
 
 ## How the questions are asked
 
@@ -26,8 +26,9 @@ The questions config-proj asks, their choices, and the keys each choice writes. 
 | 3 | 2 | tests and gates | `tdd` · `stop_on_red` · `max_red_retries` · `gate_lint` · `gate_vet` · `require_integration` |
 | 4 | 2 | running and committing | `max_parallel_agents` · `isolation` · `auto_commit` · `branch_strategy` |
 | 5 | 3 | interview depth | `interview_depth` |
+| 6 | only when named | the task and full suites | `cmd_test_task` · `cmd_test_full` |
 
-That's 20 keys. The other six are never asked: `cmd_test_unit`, `cmd_test_integration`, `cmd_lint` and `cmd_vet` stay empty so each run reads the commands from the repo, and `branch_guard` and `protected_branches` are changed by editing the file.
+That's 20 keys. Two more are asked only when you name them: `cmd_test_task` and `cmd_test_full`, build-full's per-task and end-of-run suites ([Q6](#q6--the-task-and-full-suites-only-when-named)). The other six are never asked: `cmd_test_unit`, `cmd_test_integration`, `cmd_lint` and `cmd_vet` stay empty so each run reads the commands from the repo, and `branch_guard` and `protected_branches` are changed by editing the file.
 
 ## Q0 — keep the defaults or tune
 
@@ -80,3 +81,16 @@ That's 20 keys. The other six are never asked: `cmd_test_unit`, `cmd_test_integr
 - **«Medium» (Recommended):** `interview_depth: medium`. One review question per part of the draft (a spec section, a screen, a criterion), and the defaults it takes are named.
 - **«Easy»:** `interview_depth: easy`. It decides what can be undone later, lists those assumptions, and you veto them in one question.
 - **«Deep»:** `interview_depth: hard`. One question per item, with the trade-off spelled out, and `spec-full` also runs its strategist and analyst agents. For features where a mistake is costly.
+
+## Q6 — the task and full suites (only when named)
+
+Asked only when you name it («faster per-task tests», «set the task suite», «the full suite at the end»). Before asking, read the repo's own scripts (`package.json`, `Makefile`, `justfile`, `Taskfile`) for ones that fit: a quicker suite (`test:fast`, `test:quick`, `test:unit`) for the task, a fuller one (`test:all`, `test:full`, `test`) for the end.
+
+> build-full runs a test suite in every task's gate, and once more after the last task. Both are the unit command unless you set them. Which commands should it use?
+
+- **«Keep the unit command for both» (Recommended when no script fits):** both keys stay `""`.
+- **«<script> per task, <script> at the end»:** one choice per pairing of the scripts found; writes `cmd_test_task` and `cmd_test_full`, each with the package manager the lockfile shows (`npm run test:fast`).
+- **«Type the commands»:** you give one or both; an empty answer leaves that key `""`.
+
+Show `old → new` for each key. A command is written as you gave it or as the repo's script names it, never made up.
+

@@ -13,8 +13,9 @@ one task). The same fields as in tasks.json. Delete every comment when the file 
 # R1 — Fix: <headline>
 
 > **To the builder:** this task comes from a review. Write a test that fails on what the
-> finding describes, then fix it. When the quote isn't enough, open the named file and follow
-> it. Don't invent the missing part.
+> finding describes, then fix it. A test-only finding: write the stricter test and show it fails
+> against the regression named below; the code doesn't change. When the quote isn't enough, open
+> the named file and follow it. Don't invent the missing part.
 
 ## The finding
 
@@ -35,11 +36,15 @@ one task). The same fields as in tasks.json. Delete every comment when the file 
 ## What the test checks
 
 <!-- instruction: the outcome the failing test asserts, in one or two lines: the input and what
-must be true, the error code when it's an error. -->
+must be true, the error code when it's an error. A test-only finding (the code is right, the
+test is too weak) also names the regression: the change to the code that today's test lets
+pass. -->
 
 - <given this, the result is that>
+- Regression it must catch (test-only finding): <the change to the code today's test lets pass>
 
 ## Definition of Done
 
 - <the same sentence as `dod` in tasks.json>
-- The test fails before the fix and passes after; the gate is clean.
+- The test fails before the fix and passes after; the gate is clean. A test-only finding: the
+  test fails against the named regression and passes on the code as it is.

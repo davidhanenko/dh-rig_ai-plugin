@@ -17,6 +17,22 @@ Other skills create the file with defaults when it's missing; only this skill ch
 The template, the keys and the editing rules are in [`../_shared/settings-file.md`](../_shared/settings-file.md).
 This skill is the conversation on top of them.
 
+## Fast path
+
+**When:** you name one change («set the depth», «use sonnet», «faster per-task tests»). Anything
+else → [Steps](#steps).
+
+1. The file exists, or is created with the defaults (step 1); the report in up to three lines
+   (step 2).
+2. Straight to the named question (step 3), from [interview](references/interview.md) (step 5);
+   the tool is detected only for Q2 or Q4 (step 4).
+3. Write the confirmed keys and show `old → new` (step 6); check, commit, hand off (step 7).
+
+**Still holds:** change only what was confirmed; comments, order and unknown keys kept.
+
+**Open only when needed:** [detection](references/detection.md) for Q2 or Q4;
+[settings-file](../_shared/settings-file.md) to create the file or check a key's spelling.
+
 ## Rules
 
 - **The file comes first.** It's on disk with working defaults before the first question, so stopping
@@ -27,6 +43,8 @@ This skill is the conversation on top of them.
   Codex/Cursor clamp) or left empty for autodetect is listed separately, never as if you picked it.
 - **Ask only what can't be found out.** The tool is detected. The `cmd_*` commands are read from the
   repo, and `branch_guard` and `protected_branches` are changed by editing the file; none is asked.
+  The one exception: `cmd_test_task` and `cmd_test_full`, build-full's per-task and end-of-run
+  suites, are asked when you name them, with the repo's scripts that fit as the choices.
 - **Where it runs.** Plan Mode: the file and each change come back in the conversation, nothing is
   written. Headless: no questions; a missing file is created with the defaults, and no existing
   value changes. Outside a git repo: the file is written, nothing is committed.

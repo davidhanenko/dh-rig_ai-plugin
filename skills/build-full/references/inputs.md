@@ -18,21 +18,24 @@ point to `/dh-rig:scaffold-proj`.
 
 ## The task file is the brief
 
-`tasks/<task>.md` (the `file` field) is the first thing every agent reads. tasks-full wrote it to
+`tasks/<task>.md` (the `file` field) is the first thing the builder reads, agent or inline. tasks-full wrote it to
 stand on its own: the user story, the criteria word for word, the test cases under each one, the
 data and contract slices, the flow steps, the edge cases, the code to copy. Each quote ends with
 the file and section it came from; some are marked `abridged`.
 
 An `R` task is a fix added by review-full: its file is a short brief with the finding, the
-criterion it breaks and what the test checks. It runs the same cycle.
+criterion it breaks and what the test checks (for a test-only finding, the regression the test
+must catch). The `R` tasks are built together, inline, in one batch
+([cycle](cycle.md#the-review-fix-batch)).
 
 The order doesn't change: the task file first, the source only when a quote is too short,
-unclear, or doesn't match the code in front of the agent. The source wins over a quote. An agent
-never fills a gap by guessing, and never skips the task file to re-read everything upstream.
+unclear, or doesn't match the code in front of the builder. The source wins over a quote. The
+builder never fills a gap by guessing, and never skips the task file to re-read everything upstream.
 
 ## What the agents read when a quote falls short
 
-Agents open these themselves; build-full doesn't paste them into prompts.
+Agents open these themselves; build-full doesn't paste them into prompts. Inline, build-full
+opens them the same way: only when a quote falls short.
 
 - `spec.md`: the criteria (§5), the source of what each test asserts.
 - `test-plan.md`, if tests-full ran: the repo's test setup per kind, and the whole flows. Each

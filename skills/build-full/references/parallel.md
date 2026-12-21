@@ -47,5 +47,6 @@ write `tasks.json` or `tracker.md`.
 - `auto_commit: off`: each wave starts from HEAD, and without commits HEAD never moves, so the
   next wave wouldn't see the last one's code → one at a time.
 - `isolation: inplace`: two agents would edit one tree → one at a time.
-- Fewer than two tasks ready in any wave, or a small feature (XS/S with under four tasks): the
-  setup costs more than it saves → one at a time.
+- Fewer than two tasks ready in any wave, or an XS/S feature, however many tasks it has: the
+  setup costs more than it saves, and those tasks are built inline → one at a time.
+- `R` tasks: they're one inline batch ([cycle](cycle.md#the-review-fix-batch)), never a wave.

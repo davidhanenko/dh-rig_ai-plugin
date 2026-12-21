@@ -26,14 +26,14 @@ by hand. A skill that finds no `.size` works at M and says so in its handoff.
 
 ## What size changes
 
-Size never adds or removes a step, and never lowers coverage. It changes how much a step writes and
-how hard the agents work:
+Size never lowers coverage, and never adds or removes a step a feature needs. It changes how much a
+step writes, who does the work, and how hard the agents work:
 
 | Skill | What size changes |
 |---|---|
 | design-full | XS–M: all 12 points, each short: §7 "No change: runs in <the existing unit>" when nothing new is deployed, the fewest flows that still cover every AC, a line or two of risks. L/XL: all 12 in full |
 | tests-full | Whole flows from M; cases for each criterion at every size |
-| build-full | L/XL: test-author and implementer at `high` |
+| build-full | XS/S: built inline by the session, one task at a time. M and larger: test-author and implementer per task, waves in parallel worktrees when they allow. L/XL: the agents at `high`. Review fixes (`R` tasks): one inline batch at every size |
 | review-full | L/XL: two reviewers (criteria, code) at `xhigh` |
 
 Effort by size → [agent-roster.md](./agent-roster.md#scale-with-feature-size).

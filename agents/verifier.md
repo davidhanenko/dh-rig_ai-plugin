@@ -4,7 +4,7 @@ description: >
   Checks that a change didn't break the project: installs from the lockfile without changing it,
   then runs the build, the tests, lint and the type check, and checks the dependencies, the
   imports and the project's rules. Called once after the last task by build-full when the
-  breakdown says it's needed (a dependency, the build or a shared interface changed). Reports PASS,
+  run's commits changed a dependency or the build. Reports PASS,
   FAIL or SKIPPED per check; changes no files.
 model: sonnet
 effort: medium

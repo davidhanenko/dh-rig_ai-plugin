@@ -4,7 +4,7 @@ description: >
   Writes the failing test first, the red step of test-driven development: one test for each of a
   task's acceptance criteria and each test case its brief quotes, where the repo keeps tests of
   that kind, then runs them and classifies the first run (GOOD red, BAD red, false-pass, NON-red)
-  with the failing line quoted. Called by build-full for every task. Never writes production code.
+  with the failing line quoted. Called by build-full for each task of a feature sized M or larger. Never writes production code.
   Can also be asked to find why an existing test fails.
 model: sonnet
 effort: medium

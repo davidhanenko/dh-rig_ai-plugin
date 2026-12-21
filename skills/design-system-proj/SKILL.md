@@ -19,8 +19,25 @@ are built from, and the conventions every screen follows. ux-full, tasks-full, b
 review-full read it, so the tool is chosen once here, not per feature. Whoever owns the product's
 look confirms it.
 
-**Contents:** [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) · [Done when](#done-when) ·
-[References](#references)
+**Contents:** [Fast path](#fast-path) · [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) ·
+[Done when](#done-when) · [References](#references)
+
+## Fast path
+
+**When:** `docs/design-system.md` exists and your message names one change (a component, a token
+source, a convention, the tool or the posture). Anything else → [Steps](#steps).
+
+1. Where you are (step 1); the existing canon, to update (step 2): your message already says so.
+2. Read only the code side the change touches (step 3).
+3. Propose that change alone (step 4); write it, keeping every other section (step 5).
+4. Check, commit, hand off (step 6).
+
+**Still holds:** every section you don't change stays as it is; the code is read, never guessed.
+
+**Open only when needed:** [lookup-order](../_shared/lookup-order.md) and the
+[agent-roster](../_shared/agent-roster.md) when the map's §Frontend doesn't answer it;
+[tool-adapters](../_shared/tool-adapters.md) when the change is to Figma and it isn't connected;
+the [template](templates/design-system.md) only to check a section's shape.
 
 ## Rules
 

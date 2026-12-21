@@ -9,7 +9,8 @@ description: >
   when the user says "spec {slug}", "write the spec", "acceptance criteria for {slug}", or types
   /dh-rig:spec-full. Reuses an interview brief, asks only what's missing, walks you through the
   draft one section at a time, and has a clean-context critic check it. Sets the size and the
-  roadmap row. For a plan without a spec, use plan-feature.
+  roadmap row. A small edit you decided (drop or reword ACs) is applied directly, without the
+  critic. For a plan without a spec, use plan-feature.
 ---
 
 # spec-full
@@ -19,8 +20,38 @@ user can observe. tasks-full, tests-full, design-full, build-full and review-ful
 stories and acceptance criteria (ACs) by id, so the spec is the source of truth for "done". You own
 the answers; the skill drafts, checks and asks only what it can't find out.
 
-**Contents:** [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) · [Done when](#done-when) ·
-[References](#references)
+**Contents:** [Fast path](#fast-path) · [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) ·
+[Done when](#done-when) · [References](#references)
+
+## Fast path
+
+**When:** a small edit you decided. `docs/features/<slug>/spec.md` exists, your message names the
+change, and the change only drops or rewords existing ACs, with the user stories, NFR rows or §8
+questions they take with them. Nothing is added; §1–§3 and the size stay. Anything else (a new AC
+or story, a goal or scope change, a new size) → [Steps](#steps), critic included.
+
+1. **Apply it** to `spec.md` as you said it. A reword whose new wording isn't given → one
+   question for the wording; otherwise none. Set `updated_at`.
+2. **Both floors again.** A user story left with no AC is dropped too when your message says so;
+   otherwise one question: drop it, or add an AC (which leaves the fast path). An AC type left
+   empty → `N/A (<type>): <reason>`, the reason asked when your message doesn't give it.
+3. **Leftovers.** Grep the changed ids (`AC-NN`, `US-NN`) in `spec.md` and fix any mention left in
+   the same edit. Then grep them in the feature's other files (`tasks.json`, `tasks/*.md`,
+   `test-plan.md`, `screens.md`, `contracts/`) and list each hit for the handoff; those files
+   aren't edited here.
+4. **Check and commit.** [Done when](#done-when), all nine items; then one commit,
+   `docs(<scope>): <slug> spec.md <ids> dropped` (or `reworded`).
+5. **Hand off** per [handoff](../_shared/handoff.md): the change (before → after for a reword),
+   `self-check: N/9 pass`, the SHA, the leftovers; Review: `spec.md`; Run next: `/clear`
+   (recommended), then `/dh-rig:tasks-full <slug>` when `tasks.json` exists, so the tasks follow.
+
+No critic, no ideation agents, no depth, no section-by-section review, no roadmap change: the
+decision is already yours. Plan Mode → the edit comes back in the conversation. Headless → applied
+when your message gives everything, otherwise stop with the one question.
+
+**Still holds:** both floors; a reworded AC passes the forbidden-token scan and uses the glossary's
+words. **Open only when needed:** [spec-rules](references/spec-rules.md), for a reworded AC. Nothing
+else is opened.
 
 ## Rules
 
@@ -116,7 +147,8 @@ the answers; the skill drafts, checks and asks only what it can't find out.
    section is written as soon as it's settled; §8 gets each open question right away. Then write
    `.size`.
 
-7. **Critic.** Dispatch `dh-rig:critic` with [critic.md](references/critic.md), at the model and
+7. **Critic,** on every full run (a small edit takes the [fast path](#fast-path) and skips it).
+   Dispatch `dh-rig:critic` with [critic.md](references/critic.md), at the model and
    effort set in [agent-roster](../_shared/agent-roster.md). It reads `spec.md` from disk. Each
    finding is one question: *Revert*, *Amend* or *Keep, with a reason*; the reason becomes a §1 ¶4
    override line. Accepted changes are patched in at once. Critic unavailable → a general-purpose

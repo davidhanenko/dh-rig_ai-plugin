@@ -137,7 +137,8 @@ spec'd as a feature, and its status follows the module's roadmap when you refres
 ## Agents
 
 Skills hand focused jobs to agents that start with a clean context: `explorer` (code lookups),
-`test-author` and `implementer` (test-driven build), `reviewer`, `verifier`, `docs-keeper`,
+`test-author` and `implementer` (test-driven build, for features sized M or larger; smaller ones
+and review fixes are built in the session), `reviewer`, `verifier`, `docs-keeper`,
 `critic`, `devils-advocate`, `strategist`, `analyst` and `researcher`. They run when a skill calls
 them; you can also ask for one by name.
 
@@ -151,7 +152,8 @@ file: each key is explained inside it. The main ones:
 |---|---|---|
 | `interview_depth` | `medium` | how much the Q&A skills ask: `easy`, `medium`, `hard` |
 | `tdd` | `true` | whether build-full writes a failing test before the code |
-| `max_parallel_agents` | `3` | tasks built at once, each in its own git worktree |
+| `max_parallel_agents` | `3` | tasks built at once, each in its own git worktree (features sized M or larger) |
+| `cmd_test_task`, `cmd_test_full` | `""` | build-full's suite per task and once at the end; empty = the unit command |
 | `auto_commit` | `per_task` | `per_task`, `per_phase`, or `off` to print the commands instead |
 | `branch_guard` | `block` | commits on a protected branch: `block`, `suggest` or `off` |
 | `protected_branches` | `[main, master]` | the branches the guard watches |

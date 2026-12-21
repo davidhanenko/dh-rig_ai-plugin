@@ -45,7 +45,9 @@ checks (correctness, the project's rules, conventions, error and edge cases), it
 
 - **The table:** for each row, the test that proves the criterion and the code that does it, by
   `file:line`. A test that passes without checking the outcome the criterion names is a gap. A
-  UI criterion that has only a backend test is a gap.
+  UI criterion that has only a backend test is a gap. A gap where the code is right and only the
+  test is weak names the regression it lets through: the change to the code that would still
+  pass, so its fix can prove the stricter test catches it.
 - **The flows,** when there's a `sad.md`: each step and failure in §6 that this feature builds is
   handled in the code.
 - **The contracts:** the code matches `data-model.md`, `contracts/openapi.yaml` or

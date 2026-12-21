@@ -23,10 +23,10 @@ Judgment gets the strongest model, writing code gets a balanced one, searching g
 | `strategist` | spec-full (hard) | three different approaches | opus | high | Read, Grep, Glob |
 | `analyst` | spec-full (hard) | the three approaches scored from three views | opus | high | Read, Grep, Glob |
 | `critic` | spec-full, design-full | a finished draft checked for drift and gaps | opus | high | Read, Grep, Glob |
-| `test-author` | build-full | the failing test | sonnet | medium | + Write, Edit |
-| `implementer` | build-full | the code that passes it, and the task's checks | sonnet | medium | + Write, Edit |
+| `test-author` | build-full, from M | the failing test | sonnet | medium | + Write, Edit |
+| `implementer` | build-full, from M, and on an inline task's escalation | the code that passes it, and the task's checks | sonnet | medium | + Write, Edit |
 | `reviewer` | review-full, execute `--full` | criteria and code checked against the diff | opus | high | Read, Grep, Glob, Bash |
-| `verifier` | build-full | the project's install, build, test, lint and type checks | sonnet | medium | Read, Grep, Glob, Bash |
+| `verifier` | build-full, when the run changed a dependency or the build | the project's install, build, test, lint and type checks | sonnet | medium | Read, Grep, Glob, Bash |
 | `docs-keeper` | execute `--full` | CLAUDE.md, the architecture map and the guides kept current | sonnet | medium | + Edit, Write |
 
 The judges are `reviewer`, `critic`, `devils-advocate`, `strategist` and `analyst`.
@@ -97,7 +97,9 @@ session's tier. A value you set is always used as it is. The keys →
 A skill that knows the size (`.size`, [size-matrix.md](./size-matrix.md)) sets effort before it
 dispatches, and says so:
 
-- **XS–M:** the roster's defaults.
+- **XS/S:** build-full builds inline, without test-author or implementer; the other skills use
+  the roster's defaults.
+- **M:** the roster's defaults.
 - **L/XL:** `test-author` and `implementer` at `high`; the `reviewer` (review-full) and the `critic`
   at `xhigh`; the other judges stay at `high`.
 
@@ -106,15 +108,16 @@ dispatches, and says so:
 The one place this rule lives. The `verifier` runs the project's install, build, test, lint and
 type checks, plus its rules. It's needed when a change:
 
-- adds, upgrades or removes a dependency;
-- changes the build, the config or the toolchain;
-- changes a shared interface, or spans several subsystems.
+- adds, upgrades or removes a dependency (a manifest or lockfile);
+- changes the build, the config or the toolchain (CI included).
 
-Otherwise each task's own validation is enough.
+Otherwise the task gates and the end gate's full suite are enough.
 
-- **Decide:** `tasks-full` writes `Verifier: needed — <reason>` or `not needed` into
+- **Forecast:** `tasks-full` writes `Verifier: needed — <reason>` or `not needed` into
   `tasks/_epic.md`.
-- **Run:** `build-full` dispatches it once, after the last task, when the line says `needed`.
+- **Run:** `build-full` dispatches it once, after the last task, when the run's own commits
+  changed a dependency or the build (`git diff --name-only` over them). The forecast doesn't decide:
+  a run of review fixes on a feature whose line says `needed` skips it when they touched neither.
 - **Suggest:** when it was needed and didn't run (a run that stopped early), Run next suggests it
   with the reason.
 

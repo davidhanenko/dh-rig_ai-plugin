@@ -20,8 +20,26 @@ generic ones, and adds the tests that cross tasks: a whole flow, a permission ru
 between two parts. It writes no tests itself. tasks-full gives each case to the task that builds
 it; the test-author agent and review-full read the plan.
 
-**Contents:** [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) · [Done when](#done-when) ·
-[References](#references)
+**Contents:** [Fast path](#fast-path) · [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) ·
+[Done when](#done-when) · [References](#references)
+
+## Fast path
+
+**When:** an XS or S feature (`.size`). Anything else → [Steps](#steps).
+
+1. Read the inputs; the depth in one line (step 1).
+2. The repo's test setup from the map: no scan when it's current (step 2).
+3. The one opening question: what would hurt most if this broke (step 3).
+4. Cases per AC, no whole flows (those start at M), a load scenario per numeric NFR (step 4).
+5. Walk them per criterion (step 5), write each as it's settled (step 6), check, commit, hand off
+   (step 7).
+
+**Still holds:** cases for every criterion at every size; each risk from the opening answer gets
+a case; the repo's own kinds of test.
+
+**Open only when needed:** [lookup-order](../_shared/lookup-order.md) and the
+[agent-roster](../_shared/agent-roster.md) when the map is stale or missing. The
+[template](templates/test-plan.md) is always read.
 
 ## Rules
 

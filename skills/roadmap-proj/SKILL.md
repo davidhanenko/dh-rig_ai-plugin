@@ -25,8 +25,27 @@ A module with its own level ([wrappers](../_shared/wrappers.md)) has its own roa
 this skill run there. In its parent's roadmap, that module's whole direction is one module step,
 whose status is read from the module's roadmap.
 
-**Contents:** [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) · [Sync hooks](#sync-hooks) ·
-[Done when](#done-when) · [References](#references)
+**Contents:** [Fast path](#fast-path) · [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) ·
+[Sync hooks](#sync-hooks) · [Done when](#done-when) · [References](#references)
+
+## Fast path
+
+**When:** `docs/roadmap.md` exists and the change is small: refresh the statuses, or add, move or
+resize one step. Anything else (a first roadmap, a new cut) → [Steps](#steps).
+
+1. Where you are, and the wrapper (step 1).
+2. Refresh each status from `docs/features/` and the merged PRs, a module step from its module's
+   roadmap (step 2).
+3. Draft only the change: the step with its source and size, its deps, the waves it moves
+   (step 4); lookups only for what it raises (step 5).
+4. Review once (step 6), write it (step 7), check, commit, hand off (step 8).
+
+**Still holds:** every step cited from its source; no scores and no dates; a module's files read,
+never edited.
+
+**Open only when needed:** [size-matrix](../_shared/size-matrix.md) when a step is sized;
+[lookup-order](../_shared/lookup-order.md) and the [agent-roster](../_shared/agent-roster.md) for a
+lookup; the [template](templates/roadmap.md) only to check a section's shape.
 
 ## Rules
 
@@ -54,7 +73,10 @@ whose status is read from the module's roadmap.
 - **You make the cut.** The decomposition happens here, with you; agents only answer lookups.
 - **A module is a step, never a feature.** A step that is a module's whole direction is a module
   step: it links the module's roadmap (its map, before it has one), is never spec'd from here,
-  and its Status is read from the module's roadmap. A step that crosses levels is split: each
+  and its Status is read from the module's roadmap. Its Step text is the module's name and that
+  link, nothing more: what the module builds lives in its own docs. An edge to or from it gives a
+  reason that never names the module's parts (`built on billing`), and Decisions so far never
+  lists the module's own decisions. A step that crosses levels is split: each
   level's part in its own roadmap. What a step needs from another level goes under Needs from
   other levels, never in as a step.
 
@@ -201,8 +223,9 @@ the conversation copy in no-write mode:
 6. No dates outside Shipped (neither `MM/DD/YYYY` nor `YYYY-MM-DD`), and `updated_at` is today.
 7. With module levels ([wrappers](../_shared/wrappers.md)): each module step links a module
    map or roadmap that exists, its Status is `idea`, `building` or `shipped` and matches the
-   module's roadmap. In a module, every zone is inside its `owns`, and nothing outside its docs
-   changed.
+   module's roadmap, its Step text is only the module's name and the link, and no edge reason or
+   decision names the module's parts or decisions. In a module, every zone is inside its `owns`,
+   and nothing outside its docs changed.
 
 ## References
 

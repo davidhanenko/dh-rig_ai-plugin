@@ -20,7 +20,7 @@ it there, whichever folder it runs from and whatever level it works in
 | **Change values:** `config-proj` only | Asks, then edits the confirmed keys. No other skill offers to change a value. |
 | **Read** `interview_depth` | `spec-full`, `clarify-full`, `design-full`, `ux-full`, `tests-full` (the depth, [interview-depth.md](./interview-depth.md)); `interview-full` (its question ceiling) |
 | **Read** `judgment_model`, `model_<role>`, `effort_<role>` | every skill that dispatches an agent ([agent-roster.md](./agent-roster.md)) |
-| **Read** `tdd`, `max_parallel_agents`, `isolation`, `stop_on_red`, `max_red_retries`, `gate_*`, `require_integration`, `cmd_*` | `build-full`; `fix-aid` reads `cmd_*`, `gate_*` and `max_red_retries` |
+| **Read** `tdd`, `max_parallel_agents`, `isolation`, `stop_on_red`, `max_red_retries`, `gate_*`, `require_integration`, `cmd_*` (`cmd_test_task` and `cmd_test_full` included) | `build-full`; `fix-aid` reads `cmd_*`, `gate_*` and `max_red_retries` |
 | **Read** `branch_strategy` | `build-full`, `fix-aid` |
 | **Read** `auto_commit` | every skill that commits ([write-and-commit.md](./write-and-commit.md)) |
 | **Read** `branch_guard`, `protected_branches` | the `branch-guard` hook; every skill that commits ([write-and-commit.md](./write-and-commit.md)) |
@@ -58,6 +58,8 @@ branch_strategy: feature   # feature | current
 branch_guard: block        # block | suggest | off; commits on protected_branches
 protected_branches: [main, master]   # branches the guard watches; [] = none
 cmd_test_unit: ""          # empty = detect from the repo
+cmd_test_task: ""          # build-full, each task's gate; empty = cmd_test_unit
+cmd_test_full: ""          # build-full, once after the last task; empty = cmd_test_unit
 cmd_test_integration: ""
 cmd_lint: ""
 cmd_vet: ""
@@ -100,6 +102,11 @@ effort_reviewer: high
 - **`protected_branches`:** the branches `branch_guard` watches.
 - **`cmd_*`:** a command that replaces detection. Empty is better: detection reads the repo's own
   scripts, so it stays in step with them.
+- **`cmd_test_task`, `cmd_test_full`:** build-full's two suites. `cmd_test_task` runs in every
+  task's gate, after the task's own test files; `cmd_test_full` runs once, after the last task,
+  with the integration tests. Each empty → `cmd_test_unit` (or the detected unit command), so a
+  project that sets neither runs as before. Set them when the repo has a quick suite for each task
+  and a longer one for the end.
 - **`judgment_model`:** one setting for the five judging agents (reviewer, critic,
   devils-advocate, strategist, analyst). `sonnet` for accounts without Opus, `inherit` for the
   session's model. Left unset, a session stronger than opus is used instead. A `model_<role>` key

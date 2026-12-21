@@ -3,9 +3,9 @@ name: implementer
 description: >
   Makes a failing test pass, the green, tidy and gate steps of test-driven development: the least
   code that turns the quoted failing line green, inside the task's files, then a tidy-up that
-  stays green, then the repo's checks (unit, integration when it can run, lint, type check).
-  Called by build-full after test-author hands over a red test. Never weakens or edits the test
-  to get a pass.
+  stays green, then the task's gate (its test files, the task suite, lint, type check). Called by
+  build-full after test-author hands over a red test (features sized M or larger), or when an
+  inline task's red outlasts its retries. Never weakens or edits the test to get a pass.
 model: sonnet
 effort: medium
 color: green
@@ -40,9 +40,10 @@ matches; `sad.md`. No `file` in your task → say so and work from those.
    outside `files_hint`. Run the tests; the quoted failure passes and nothing else broke.
 2. **Tidy.** Names, duplication, small extractions, running the tests after each change. A
    tidy-up that turns red and isn't a quick fix is undone.
-3. **Gate.** With the commands you were given: unit tests (green); integration tests (green, or
-   not run with the reason when their setup isn't here); lint and type check (clean, when the
-   repo has them). Report each.
+3. **Gate.** With the commands you were given: the task's test files, then the task suite (the
+   task-suite command, else the unit tests), green; lint and type check (clean, when the repo has
+   them). Integration tests and the full suite only when the prompt asks for them: build-full runs
+   them once, after the last task. Report each.
 
 A migration task puts its staged migrations live in `NN` order, the way the brief says; never
 reorder or renumber them.

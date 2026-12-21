@@ -19,8 +19,28 @@ written checks two things: does the feature do what the spec says, and is it goo
 only review a feature gets before ship-full, so a criterion that slipped through every earlier
 step is caught here or not at all.
 
-**Contents:** [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) · [Done when](#done-when) ·
-[References](#references)
+**Contents:** [Fast path](#fast-path) · [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) ·
+[Done when](#done-when) · [References](#references)
+
+## Fast path
+
+**When:** a re-review after build-full built the `R` tasks: the last record asked for changes and
+only fix commits came since. Anything else → [Steps](#steps).
+
+1. The scope (step 1): the commits after the last record's `reviewed_to`, plus each earlier "fix
+   now" finding. The banner shows `[new since review-<date>: N]`.
+2. The criteria table (step 2), rebuilt from the files: it's only reading.
+3. The reviewer (step 3) on the new commits and the earlier findings, each marked fixed or not.
+   It still runs: fresh eyes are the point of this skill.
+4. The record (step 4); rulings (step 5) only for findings left or new; the verdict and commits
+   (step 6); check and hand off (step 7).
+
+**Still holds:** every criterion in the spec checked, not only the tagged ones; cite or drop; one
+question for all the rulings; this skill fixes no code.
+
+**Read:** [checks](references/checks.md) (the table and the reviewer's prompt) and the
+[record template](templates/review.md). **Open only when needed:** [rulings](references/rulings.md)
+and the [fix-task template](templates/fix-task.md), only when a finding is left.
 
 ## Rules
 

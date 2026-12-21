@@ -19,8 +19,25 @@ Turns an idea that isn't settled into a decision you can trace: which problem, f
 which limits, and what still needs evidence. You own the answers; the skill runs the conversation.
 Helpers only look up facts or critique. They never ask you anything.
 
-**Contents:** [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) · [Done when](#done-when) ·
-[References](#references)
+**Contents:** [Fast path](#fast-path) · [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) ·
+[Done when](#done-when) · [References](#references)
+
+## Fast path
+
+**When:** your message already settles most of the problem, the outcome and the scope; one or two
+unknowns are left. Anything else → [Steps](#steps).
+
+1. The ceiling in one line (step 1); classify the idea and pick the brief's path (step 2).
+2. Ask only the unknowns that could change the direction, one at a time; the brief goes to disk
+   after your first real answer (step 3).
+3. Facts and the stress test only when one could change the decision (steps 4–5); often none.
+4. Recommend and close (step 6); check, commit, hand off (step 7).
+
+**Still holds:** one question at a time; only what can't be found out; your answers never
+invented; no code and no spec.
+
+**Open only when needed:** [research](references/research.md) when a fact must be checked or the
+critic called (steps 4–5). The [template](templates/idea-brief.md) is always read.
 
 ## Rules
 

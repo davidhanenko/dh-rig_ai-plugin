@@ -18,8 +18,25 @@ The last step of a feature. review-full checked that the code does what the spec
 skill checks that the running feature does it, writes down what changed for the people who
 didn't build it, and opens the pull request. Merging stays your call.
 
-**Contents:** [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) · [Done when](#done-when) ·
-[References](#references)
+**Contents:** [Fast path](#fast-path) · [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) ·
+[Done when](#done-when) · [References](#references)
+
+## Fast path
+
+**When:** an XS or S feature whose newest review record is a confirmed PASS with no code after it.
+Anything else → [Steps](#steps).
+
+1. The gate (step 1), then the checks and the build, once (step 2).
+2. One line per criterion, the most important run for real (step 3).
+3. The changelog, the roadmap status, the commits (steps 4–6).
+4. The PR body, then one question before pushing (steps 7–8); check and hand off (step 9).
+
+**Still holds:** only after a confirmed PASS; no check touches anything real; a failure stops the
+ship; you push, and it never merges.
+
+**Read:** [checks](references/checks.md) (step 3) and the two templates (steps 4, 7).
+**Open only when needed:** [build-full's commands](../build-full/references/commands.md) when the
+settings and the map name no test or build command.
 
 ## Rules
 

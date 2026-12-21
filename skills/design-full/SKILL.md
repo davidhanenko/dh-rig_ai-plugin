@@ -19,8 +19,30 @@ plain text, plus an ADR for each decision that's hard to undo. tasks-full, build
 review-full build and check the code from it. A normal feature skips this skill and follows the
 existing design; one hard-to-undo choice on its own goes to `adr-aid`.
 
-**Contents:** [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) · [Done when](#done-when) ·
-[References](#references)
+**Contents:** [Fast path](#fast-path) · [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) ·
+[Done when](#done-when) · [References](#references)
+
+## Fast path
+
+**When:** the feature isn't large. Step 1 looks for a new part, a new outside service or a
+hard-to-undo choice; none → stop and point to `/dh-rig:tasks-full <slug>`, with nothing else
+opened. An XS–M feature that does need a design → the short form below. L/XL → [Steps](#steps).
+
+1. The check and the depth (step 1); the map as the context, no scan when it's current (step 2).
+2. All 12 points, each short ([size-matrix](../_shared/size-matrix.md#what-size-changes)): §7 "No
+   change" when nothing new is deployed, the fewest flows that cover every AC, a line or two of
+   risks (step 3).
+3. Review point by point (step 4), an ADR only for a decision past the gate (step 5), write each
+   point as it's settled (step 6).
+4. The critic (step 7), at every size. Check, commit, hand off (step 8).
+
+**Still holds:** all 12 points; every AC covered by a flow; the critic.
+
+**Read:** the [sad template](templates/sad.md) and [critic](references/critic.md) (step 7).
+**Open only when needed:** [blast-radius](references/blast-radius.md) and the
+[ADR template](templates/adr.md) when a decision may need an ADR;
+[lookup-order](../_shared/lookup-order.md) and the [agent-roster](../_shared/agent-roster.md) when
+the map is stale.
 
 ## Rules
 

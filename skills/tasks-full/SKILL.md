@@ -19,8 +19,30 @@ task file carries the exact slices of the spec, the design, the model and the co
 each with the place it came from, so the agent building it works from the file instead of
 rebuilding the context. `tasks.json` holds the same list for build-full and the agents.
 
-**Contents:** [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) ·
+**Contents:** [Fast path](#fast-path) · [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) ·
 [tasks.json](#tasksjson) · [Done when](#done-when) · [References](#references)
+
+## Fast path
+
+**When:** an XS or S feature (`.size`), no `sad.md`, and a map that's current for the code it
+touches. Anything else → [Steps](#steps).
+
+1. Read the spec, the map, `CONTEXT.md`, and the test plan, model or contract when they exist.
+   Design notes in `_epic.md`: a few lines, the files touched and the rules not to break (step 1).
+2. No scan: the map gives the layout (step 2). The explorer runs only if the map turns out stale
+   for these files.
+3. Draft the tasks (step 3): usually one to three, each a day or less, every AC in one, with
+   `deps`, `blocks`, the waves, a DoD sentence and the verifier forecast.
+4. Review once (step 4), write the files from the three templates read from disk (step 5), check
+   and commit (step 6).
+
+**Still holds:** every AC in a task; each task file quotes its slices with their sources; tests
+belong to their task; a re-run never rewrites a started task.
+
+**Open only when needed:** [lookup-order](../_shared/lookup-order.md) and the
+[agent-roster](../_shared/agent-roster.md) when the map is stale;
+[size-matrix](../_shared/size-matrix.md#triggers--the-optional-steps) when the design notes show a
+new part or a hard-to-undo choice. The templates are always read.
 
 ## Rules
 
@@ -130,8 +152,9 @@ rebuilding the context. `tasks.json` holds the same list for build-full and the 
    - **The DoD.** One testable sentence per task: "the handler returns `NAME_TAKEN` for AC-03",
      "the staged migration applies and reverts", never "done when it works".
    - **The verifier.** Whether the feature needs it, per
-     [when the verifier is needed](../_shared/agent-roster.md#when-the-verifier-is-needed). It
-     isn't a task: build-full runs it after the last one.
+     [when the verifier is needed](../_shared/agent-roster.md#when-the-verifier-is-needed): a
+     forecast. It isn't a task: build-full runs it after the last one when the run changed a
+     dependency or the build.
    - **A re-run.** Keep every started task as it is. Update, add or remove only `todo` tasks, from
      what changed upstream; a change that touches a started task becomes a new task that depends
      on it. Ids are never reused: new ones continue the numbering.

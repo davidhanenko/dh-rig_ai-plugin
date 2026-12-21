@@ -19,8 +19,29 @@ can do, where each action leads, every state it handles and which existing page 
 copies. tasks-full, build-full and review-full build and check the UI from it, so a gap here is a
 guess in the code.
 
-**Contents:** [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) · [Done when](#done-when) ·
-[References](#references)
+**Contents:** [Fast path](#fast-path) · [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) ·
+[Done when](#done-when) · [References](#references)
+
+## Fast path
+
+**When:** one screen, or a change to one screen in an earlier `screens.md`. Anything else →
+[Steps](#steps).
+
+1. Read the spec, the canon and the map's §Frontend; the depth and the posture in one line
+   (step 1).
+2. The screen's `SCR` id: a new one, or the one kept from the earlier file (step 2).
+3. What it copies: the canon's inventory and §Frontend; the explorer only when they leave it open
+   (step 3).
+4. Draft it (step 4), review it in one question (step 5), write it (step 6), check, commit, hand
+   off (step 7).
+
+**Still holds:** every state the ACs imply (loading, empty, error, validation, success), each
+traced to a criterion; the canon's components before a new one.
+
+**Open only when needed:** [lookup-order](../_shared/lookup-order.md) and the
+[agent-roster](../_shared/agent-roster.md) when the inventory leaves the page or components open;
+[tool-adapters](../_shared/tool-adapters.md) when the canon says Figma and it isn't connected. The
+[template](templates/screens.md) is always read.
 
 ## Rules
 

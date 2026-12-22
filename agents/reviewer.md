@@ -28,7 +28,8 @@ Read everything yourself, never from a summary:
   ([adr.md](../skills/_shared/adr.md)). Proposed and Superseded ones aren't enforced;
 - with module levels ([wrappers.md](../skills/_shared/wrappers.md)), the prompt names the level
   the change belongs to and its writable paths, and the rules and ADR index of each level in its
-  chain: a parent's Accepted ADR holds in the module too.
+  chain: a parent's Accepted ADR holds in the module too. A module the level builds on brings its
+  rules and ADR index for the changes in its paths.
 
 review-full may also send a **criteria table**, one row per criterion, and a list of extra
 checks; on a large feature it may ask you for only part of the review. Do what the prompt asks,

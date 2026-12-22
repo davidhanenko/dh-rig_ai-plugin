@@ -109,8 +109,13 @@ module's own paths, docs and code alike. A change needed anywhere else, such as 
 module in the hub, is never made: the skill names it (`Needs project: …`) with the command that
 does it at that level.
 
+**Builds on.** A module whose code calls another module's code can list it in its map:
+`builds_on: [core]`. Its features then change that module's code and tests as tasks of their own,
+under that module's rules and with its tests in the gate, instead of a feature at that level for
+each change. That module's docs stay its own. init-proj proposes the list from the imports.
+
 **Work that crosses levels** is split into one feature per level, each planned, built and reviewed
-where it lives.
+where it lives, except a change to a module it builds on.
 
 **In the project's roadmap,** a module is one step that links the module's roadmap. It's never
 spec'd as a feature, and its status follows the module's roadmap when you refresh the project's.

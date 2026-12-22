@@ -56,6 +56,8 @@ CLAUDE.md, which plugin agents don't load. The prompt is all it gets, so it carr
 - **The level, when module wrappers exist** ([wrappers.md](./wrappers.md)): the wrapper's path;
   its writable paths, outside which an agent that writes never writes and a judge flags any change;
   and the chain, nearest first: each level's `CLAUDE.md`, `CONTEXT.md` and `docs/adr/README.md`.
+  When the work changes a module the level builds on, that module's `CLAUDE.md` and
+  `docs/adr/README.md` too ([wrappers.md](./wrappers.md#builds-on)).
   Every path a prompt template names (`docs/features/<slug>/spec.md`) is then written from the git
   root, the wrapper's folder in front: `app/billing/docs/features/refunds/spec.md`.
 - **The mode,** for an agent that has modes: `devils-advocate`, `researcher`.

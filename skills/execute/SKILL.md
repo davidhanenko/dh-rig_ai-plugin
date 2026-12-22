@@ -17,7 +17,7 @@ If `$ARGUMENTS` is a slug, read `docs/features/$ARGUMENTS/plan.md`.
 If `$ARGUMENTS` is a path, read that file directly.
 If no argument, list the plans in `docs/features/*/plan.md` and ask which to execute.
 
-**Where:** the wrapper per [wrappers](../_shared/wrappers.md#finding-the-wrapper): the plan, the roadmap and every `docs/…` path here are in it, and nothing is written outside its writable paths. In a module, the commands come from the nearest `CLAUDE.md` that has them.
+**Where:** the wrapper per [wrappers](../_shared/wrappers.md#finding-the-wrapper): the plan, the roadmap and every `docs/…` path here are in it, and nothing is written outside its writable paths. In a module, the commands come from the nearest `CLAUDE.md` that has them; a task that changes a module it [builds on](../_shared/wrappers.md#builds-on) also runs that module's test command, from its `CLAUDE.md`, and the final verification runs the root `CLAUDE.md`'s.
 
 ## Flags
 

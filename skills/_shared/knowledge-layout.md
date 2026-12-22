@@ -34,7 +34,7 @@ A module with its own level keeps the same layout inside its folder. What's diff
 
 | What | Where, inside the module's folder |
 |---|---|
-| The marker and the map | `docs/architecture.md`, with `level: module` and `owns:` in its frontmatter (init-proj) |
+| The marker and the map | `docs/architecture.md`, with `level: module`, `owns:` and `builds_on:` in its frontmatter (init-proj) |
 | Rules for the agent | `CLAUDE.md`, ≤80 lines, only what the project's `CLAUDE.md` doesn't already say; both hold |
 | The glossary | `CONTEXT.md`, the module's own terms |
 | The module's direction | `docs/idea-brief.md` (interview-full), `docs/roadmap.md` (roadmap-proj) |

@@ -78,7 +78,8 @@ lookup; the [template](templates/roadmap.md) only to check a section's shape.
   reason that never names the module's parts (`built on billing`), and Decisions so far never
   lists the module's own decisions. A step that crosses levels is split: each
   level's part in its own roadmap. What a step needs from another level goes under Needs from
-  other levels, never in as a step.
+  other levels, never in as a step; a change to a module this level
+  [builds on](../_shared/wrappers.md#builds-on) is part of the step, not a need.
 
 ## Inputs
 
@@ -135,10 +136,11 @@ lookup; the [template](templates/roadmap.md) only to check a section's shape.
    - **At a parent,** a step that is one module's whole direction is a module step (Rules); a
      module that has no map yet gets the step all the same, and the handoff points to
      `/dh-rig:init-proj --in <module>`.
-   - **In a module,** every zone is inside its `owns`.
-   - **At any level,** what a step needs that another level owns (the hub's wiring, a shared
-     library, a root migration, a module's code) goes under Needs from other levels, with the
-     command that raises it there, never into a step.
+   - **In a module,** every zone is inside its writable paths, the code of the modules it builds
+     on included ([wrappers](../_shared/wrappers.md#builds-on)).
+   - **At any level,** what a step needs that another level owns and this one doesn't build on
+     (the hub's wiring, a shared library, a root migration, a module's code) goes under Needs from
+     other levels, with the command that raises it there, never into a step.
 
 5. **Close the lookups.** Drafting raises two kinds of question: judgment, which only you can
    answer ("is this in scope", "which matters more") and which waits for step 6; and lookups
@@ -224,8 +226,8 @@ the conversation copy in no-write mode:
 7. With module levels ([wrappers](../_shared/wrappers.md)): each module step links a module
    map or roadmap that exists, its Status is `idea`, `building` or `shipped` and matches the
    module's roadmap, its Step text is only the module's name and the link, and no edge reason or
-   decision names the module's parts or decisions. In a module, every zone is inside its `owns`,
-   and nothing outside its docs changed.
+   decision names the module's parts or decisions. In a module, every zone is inside its writable
+   paths, and nothing outside its docs changed.
 
 ## References
 

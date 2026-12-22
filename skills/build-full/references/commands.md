@@ -41,6 +41,16 @@ Two more commands, each set only in the settings, never detected:
 A project that sets neither runs the unit command at both points, as before. Set them with
 `/dh-rig:config-proj` when the repo has a quicker suite for each task and a longer one for the end.
 
+## A module it builds on
+
+When a task changes the paths of a module its level
+[builds on](../../_shared/wrappers.md#builds-on):
+
+- **Its gate** also runs that module's own test command: its map's `test_cmd`, else its
+  `CLAUDE.md`'s.
+- **The end gate's full suite** is `cmd_test_full`, else the unit command found at the project
+  level, not the module's: other modules may build on the one that changed.
+
 ## Integration tests
 
 Run with the repo's own integration command when there is one. "Available" means what that setup

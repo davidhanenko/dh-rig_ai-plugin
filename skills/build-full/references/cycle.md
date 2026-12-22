@@ -56,7 +56,8 @@ What each task must pass before its commit, whoever built it:
    (`node --test <files>`, `pytest <files>`, `go test <packages>`, `npx vitest run <files>`);
    otherwise the task suite covers them.
 2. **The task suite:** `cmd_test_task`, else the unit command
-   ([commands](commands.md#the-task-suite-and-the-full-suite)).
+   ([commands](commands.md#the-task-suite-and-the-full-suite)). A task that changed a module the
+   level builds on runs that module's tests too ([commands](commands.md#a-module-it-builds-on)).
 3. **Lint and type check,** when they're on and were found.
 
 The full suite and the integration tests don't run here: they run once, at the end gate, after

@@ -158,9 +158,10 @@ Nothing is required. Read when it's there:
    disagree.
 
    **In a module,** the [module template](templates/module-architecture.md) goes to
-   `<module>/docs/architecture.md`, with `level: module`, the confirmed `owns`, and only the keys
-   and conventions that differ from the project's map. When some module has its own level, the
-   project's Module inventory gets the Own docs column, as its template says.
+   `<module>/docs/architecture.md`, with `level: module`, the confirmed `owns` and `builds_on`
+   (a map without `builds_on` gets one proposed from the module's imports, as in step 9), and only
+   the keys and conventions that differ from the project's map. When some module has its own
+   level, the project's Module inventory gets the Own docs column, as its template says.
 
 ### Empty repo ([foundation.md](references/foundation.md))
 
@@ -185,9 +186,12 @@ Nothing is required. Read when it's there:
    `/dh-rig:init-proj --in /` first; a module's map is read against it." Otherwise propose the
    module's `owns`: its folder, plus each path that belongs to it alone, such as its tests under a
    root `tests/` folder (from `git ls-files` and the project map's Tests convention). A path
-   another module owns is never proposed. Then one question: *Give `<path>` its own level*, owning
-   those paths (Recommended); *Change the paths*; or *Map the project instead*, which goes on at
-   the root as before. Headless with no answer in your message → stop and say what needs one.
+   another module owns is never proposed. Then its `builds_on`: the module levels its code
+   imports, never a parent, a module inside it or one that imports it back
+   ([wrappers](../_shared/wrappers.md#builds-on)). Then one question: *Give `<path>` its own
+   level*, owning those paths and building on those modules (Recommended); *Change the paths*; or
+   *Map the project instead*, which goes on at the root as before. Headless with no answer in your
+   message → stop and say what needs one.
 
 10. **Map it, or plan it.**
     - **Code in its paths** → steps 3–5 for the module: a module map that's there is reused or
@@ -273,7 +277,8 @@ the conversation copy in no-write mode. Only the items that apply to this run co
 6. Empty repo or new module: `tasks.json` parses, `slug` is `_scaffold`, and every task has `id`,
    `title`, `layer: scaffold`, `deps`, `dod` and `files_hint`.
 7. Module: the map has `level: module`, and its `owns` includes the module's folder and overlaps
-   no other module's. A module with code: every `file:line` under Interface to the project exists.
+   no other module's; its `builds_on` names only module levels, none a parent, inside it or
+   building on it. A module with code: every `file:line` under Interface to the project exists.
 8. New module: every `files_hint` is inside `owns`.
 9. With module levels: nothing was written outside the wrapper's writable paths and the repo-wide
    files, apart from a move you agreed to in step 11 (`git status --porcelain`).

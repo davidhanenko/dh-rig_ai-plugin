@@ -52,8 +52,9 @@ owner changes the scope. -->
 ## Needs from other levels
 
 <!-- instruction: only when a step needs a change that another level owns (_shared/wrappers.md):
-the hub's wiring, a shared library, a root migration, a module's code. One row each, never cut
-into a step here. No such need → delete this section. -->
+the hub's wiring, a shared library, a root migration, a module's code. A module this level builds
+on is no need: its change is part of the step. One row each, never cut into a step here. No such
+need → delete this section. -->
 
 | Step | Needs | From | Raised with |
 |---|---|---|---|

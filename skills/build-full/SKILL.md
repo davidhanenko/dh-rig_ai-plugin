@@ -198,8 +198,10 @@ short; the rest of the [cycle](references/cycle.md) when a red outlasts its retr
    depend on it.
 
 8. **The end gate, once; then hand off.** After the last task:
-   - **The full suite:** `cmd_test_full`, else the unit command. Not run again when it's the
-     same command the last task gate ran green and nothing changed since: say so.
+   - **The full suite:** `cmd_test_full`, else the unit command; the project's when the run
+     changed a module the level builds on
+     ([commands](references/commands.md#a-module-it-builds-on)). Not run again when it's the same
+     command the last task gate ran green and nothing changed since: say so.
    - **Integration,** per `require_integration`: green, or not run with the reason.
    - **The verifier,** only when this run's commits changed a dependency (a manifest or lockfile)
      or the build (build, toolchain or CI config), per `git diff --name-only` over the run's

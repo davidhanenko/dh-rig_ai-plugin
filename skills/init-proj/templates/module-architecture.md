@@ -1,6 +1,7 @@
 ---
 level: module             # this folder is a module's own level (_shared/wrappers.md)
 owns: []                  # the paths it owns, from the git root: its folder always, e.g. [app/billing/, tests/billing/]
+builds_on: []             # modules whose code and tests its features may change, e.g. [core]
 mode: current             # current (existing code) | greenfield-bootstrap (decided, not built yet)
 updated_at: "<MM/DD/YYYY>"
 reflects_commit: "<short sha of the commit this map describes>"

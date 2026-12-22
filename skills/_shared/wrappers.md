@@ -6,7 +6,7 @@ wrapper, the repo root, and nothing in this file changes what a skill does or pr
 
 **Contents:** [What a wrapper is](#what-a-wrapper-is) · [What it owns](#what-it-owns) ·
 [Finding the wrapper](#finding-the-wrapper) · [Read up, write home](#read-up-write-home) ·
-[Repo-wide files](#repo-wide-files) · [Names](#names) ·
+[Builds on](#builds-on) · [Repo-wide files](#repo-wide-files) · [Names](#names) ·
 [A module is never a feature](#a-module-is-never-a-feature) ·
 [How the levels see each other](#how-the-levels-see-each-other)
 
@@ -36,7 +36,8 @@ they are until you move them.
 
 ## What it owns
 
-The boundary holds for docs and for code.
+The boundary holds for docs and for code. The one opening: a module may change the code and
+tests of the modules it [builds on](#builds-on), never their docs.
 
 - **A module** owns the paths in its map's `owns:` list, from the git root: its own folder always,
   plus any path that belongs to it alone, such as its tests kept under a root `tests/` folder
@@ -46,8 +47,9 @@ The boundary holds for docs and for code.
   the dependency manifest and lockfile, root migrations, CI, its own docs.
 - **A file belongs to the deepest wrapper that owns it.** Two modules' lists never overlap;
   init-proj refuses a list that would.
-- **A wrapper's writable paths** are what it owns minus what the modules inside it own. That's
-  all a run may write, apart from the [repo-wide files](#repo-wide-files).
+- **A wrapper's writable paths** are what it owns minus what the modules inside it own, plus the
+  code and tests of the modules it [builds on](#builds-on). That's all a run may write, apart from
+  the [repo-wide files](#repo-wide-files).
 
 ## Finding the wrapper
 
@@ -71,8 +73,9 @@ When module wrappers exist, the run's first line names the wrapper: "Working in 
 ## Read up, write home
 
 - **Writes stay home.** A run writes docs and code only inside its wrapper's writable paths. A
-  write it needs anywhere else (the parent, a sibling, a module inside it) is never made. The run
-  reports it as `Needs <level>: <what> (<paths>)`, with the command that does it there:
+  write it needs anywhere else (the parent, a sibling it doesn't build on, a module inside it) is
+  never made. The run reports it as `Needs <level>: <what> (<paths>)`, with the command that does
+  it there:
   `Needs project: register payments in the hub (app/hub/registry.py)` →
   `/dh-rig:plan-feature register-payments --in /`.
 - **Reads go up.** The wrapper first, then each parent up to the root:
@@ -83,7 +86,30 @@ When module wrappers exist, the run's first line names the wrapper: "Working in 
   - the Key invariants and Do NOT modify paths of every `CLAUDE.md` in the chain hold;
   - code is read wherever it helps: the hub's interface, a sibling's public calls.
 - **The chain** is the wrapper and its parents, nearest first. A skill that briefs an agent
-  passes it on ([agent-roster](./agent-roster.md#what-every-prompt-carries)).
+  passes it on ([agent-roster](./agent-roster.md#what-every-prompt-carries)). A module the wrapper
+  builds on isn't in the chain: its rules hold for the changes in its paths
+  ([builds on](#builds-on)).
+
+## Builds on
+
+A module whose code calls another module's code may change that module as its own features need,
+instead of filing a feature at that level for each change. A map without the key changes nothing.
+
+- **The key:** `builds_on: [core]` in the module's map, naming the levels it builds on. init-proj
+  proposes it from the modules its code imports, and you confirm it.
+- **What it opens:** each listed module's code and tests: its `owns` minus its `docs/`,
+  `CLAUDE.md` and `CONTEXT.md`. They join the wrapper's writable paths, so a change there is a
+  task of the feature like any other, never a `Needs <level>` line.
+- **Its rules come along:** for every change in its paths, its `CLAUDE.md` Key invariants and
+  Do NOT modify paths hold, and so do its Accepted ADRs. A change that needs a new decision there
+  is still that level's to record ([adr](./adr.md)).
+- **Its tests run:** a task that changes its paths runs its tests in the task's gate, and the end
+  gate's full suite is the project's, since other modules may build on it too
+  ([commands](../build-full/references/commands.md#a-module-it-builds-on)).
+- **Its docs stay its own.** A map the change leaves behind shows it by its `reflects_commit`, and
+  `/dh-rig:init-proj --in <module>` refreshes it there.
+- **One way only:** never a parent, a module inside this one, or a module that builds on this
+  one, directly or through others.
 
 ## Repo-wide files
 
@@ -106,7 +132,8 @@ These belong to the repo, not to a wrapper. Any run reads and writes them at the
   `CLAUDE.md`'s scope for that module, else its folder name. A document with no scope at the
   project level gets this one in a module (`docs(billing): architecture.md`), and a feature's
   document names the slug after the colon (`docs(billing): refunds spec.md`)
-  ([write-and-commit](./write-and-commit.md#messages)).
+  ([write-and-commit](./write-and-commit.md#messages)). A commit that changes only a module it
+  [builds on](#builds-on) takes that module's scope: `feat(core): …`.
 - **A module feature's branch:** `feat/<module>-<slug>`; its worktrees:
   `.worktrees/<module>-<slug>-<id>`.
 - **Across levels,** a feature or record in another wrapper carries its level's name:
@@ -140,3 +167,4 @@ These belong to the repo, not to a wrapper. Any run reads and writes them at the
 - **Work that crosses levels is split:** one feature per wrapper, each planned, built and
   reviewed where it lives. A module feature that needs the hub to register it gets a project-level
   feature for the registration; the edge between the two lives in the project roadmap's graph.
+  The one exception: a change to a module it [builds on](#builds-on) stays in the feature.

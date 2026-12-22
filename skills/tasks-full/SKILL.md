@@ -69,7 +69,10 @@ new part or a hard-to-undo choice. The templates are always read.
   module's writable paths ([wrappers](../_shared/wrappers.md#read-up-write-home)). Work the feature
   needs anywhere else (the hub registering it, a root dependency, a shared type) is no task:
   `_epic.md` lists it under Needs from other levels, with the command that plans it there. An AC
-  that also needs that work keeps a task for the module's side, and the need names the AC.
+  that also needs that work keeps a task for the module's side, and the need names the AC. A
+  module this one [builds on](../_shared/wrappers.md#builds-on) is no need: its code and tests are
+  writable paths, so its change is a task, which quotes that module's Key invariants and the
+  Accepted ADRs it must keep.
 - **Tests belong to their task.** build-full writes each task's test first, so there's no separate
   test task for one task's code. A `tests` task is only for tests no single task owns, like an
   end-to-end run through the UI.

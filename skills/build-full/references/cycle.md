@@ -6,8 +6,9 @@ implementer; XS/S features and `R` tasks, this skill [inline](#inline-xss-and-r-
 carries the method: without it, the code comes first and the test is written to pass it.
 
 **Contents:** [SELECT](#select) · [RED](#red-the-failing-test-by-test-author) ·
-[GREEN](#green-refactor-and-gate-by-implementer) · [The task gate](#the-task-gate) ·
-[Inline](#inline-xss-and-r-tasks) · [The review-fix batch](#the-review-fix-batch) ·
+[Building the task](#building-the-task) · [GREEN](#green-refactor-and-gate-by-implementer) ·
+[The task gate](#the-task-gate) · [Inline](#inline-xss-and-r-tasks) ·
+[The review-fix batch](#the-review-fix-batch) ·
 [The ladder](#the-ladder-when-it-stays-red) · [COMMIT](#commit) · [Status](#status-on-disk)
 
 ## SELECT
@@ -28,20 +29,36 @@ repo keeps tests of that kind; runs them; and classifies the first run, in its h
 |---|---|---|
 | **GOOD red** | runs, fails on an assertion or "not implemented" | on to GREEN |
 | **BAD red** | the test won't compile or import, or calls a wrong name | fix the test, run again |
-| **false-pass** | green before any code | the test checks nothing real: make it stricter |
+| **false-pass** | green before any code, and nothing in the repo does it yet | the test checks nothing real: make it stricter |
+| **already built** | green because an earlier task already does it, named by `file:line` | keep the test; build the rest of the task |
 | **NON-red** | not run: its setup isn't available | neither; `require_integration` decides |
 | **clash** | the criterion contradicts a test already in the repo: both can't pass | the ladder's step 4; the old test stays as it is |
 
 Its handover quotes the failing line (the assertion with expected and actual, or the missing
-name). No quote → no GREEN. A task whose only test can't run here also gets a unit test that can,
-and the integration test runs where its setup is (CI).
+name). No quote, and not `already built` → no GREEN. A task whose only test can't run here also
+gets a unit test that can, and the integration test runs where its setup is (CI).
+
+## Building the task
+
+The rule for whoever writes the code, the implementer or this skill inline, for a feature task and
+an `R` task alike:
+
+> Build the task as if the user had asked you for it directly: everything it describes, done
+> properly, in whatever files that takes. If it fixes a mistake and the same one is elsewhere, fix
+> it there too. The failing test is a checkpoint, not the goal. Add a test for anything you handle
+> that no test checks. Tell the user about any other problem you see.
+
+- **`files_hint` is where the task starts, not its limit.** The limits are the level's writable
+  paths and the paths CLAUDE.md marks Do NOT modify or generated. In a [parallel](parallel.md) wave
+  a task also stays in its `files_hint`, so two never change the same file.
+- **A problem seen and not fixed** goes in the handoff by `file:line`, with what goes wrong.
 
 ## GREEN, REFACTOR and GATE, by implementer
 
-From M, always dispatched, after a GOOD red: this skill never writes the code itself. Dispatch
-`dh-rig:implementer` with the same task and the red handover. It:
+From M, always dispatched, after a GOOD red or an `already built`: this skill never writes the code
+itself. Dispatch `dh-rig:implementer` with the same task and the red handover. It:
 
-1. writes the least code that turns the quoted line green, inside `files_hint` only;
+1. [builds the task](#building-the-task);
 2. tidies while green, undoing any tidy-up that turns red;
 3. runs [the task gate](#the-task-gate).
 
@@ -73,12 +90,12 @@ the agents, and the same rules ([test-author](../../../agents/test-author.md),
 1. **RED.** Write a test for each criterion and each case the task file quotes, at the kind the
    case names, where the repo keeps tests of that kind. Run only those test files. Classify the
    first run with the [labels](#red-the-failing-test-by-test-author) and quote the failing line.
-   No quote → no code.
+   No quote, and not `already built` → no code.
 2. **The test is frozen** from the quote on. Only a BAD red is fixed, before any production code
    exists. A test that looks wrong once the code is written goes to the ladder's step 4, never to
-   an edit.
-3. **GREEN and REFACTOR.** The least code that turns the quoted line green, inside `files_hint`
-   only; then tidy while green, undoing any tidy-up that turns red.
+   an edit. New tests can still be added.
+3. **GREEN and REFACTOR.** [Build the task](#building-the-task); then tidy while green, undoing any
+   tidy-up that turns red.
 4. **GATE.** [The task gate](#the-task-gate).
 
 The [ladder](#the-ladder-when-it-stays-red) is the same, with step 2 meaning: hand the task, with
@@ -99,7 +116,8 @@ every other task is `done` or `blocked`:
    finding names as a temporary edit, run the test and quote its failure, then restore the code
    and check that `git diff` shows no change left in it. A test that doesn't fail against the
    regression isn't strict enough yet. No RED or GREEN step for it: `TEST`, then `COMMIT`.
-4. **The code** for every other `R` task: the least that turns its quoted line green.
+4. **The fix** for every other `R` task, by [the same rule](#building-the-task): the whole mistake,
+   everywhere it is, not only the case the finding quotes.
 5. **One gate:** every `R` test file, the task suite, lint and type check.
 6. **One commit:** `fix(<scope>): review fixes R1–R<n>`, the batch's paths plus `tasks.json` and
    `tracker.md` (every `R` task `done`), with every `Task:` line and every `AC:` line.
@@ -142,7 +160,7 @@ outside → roll the task back to the last green commit and set it `blocked` /
 `OUTSIDE_LEVEL: <path>` gets the same, without the ladder's question. Nothing outside is ever
 committed.
 
-With `auto_commit: per_task`, one commit per task, its own paths plus `tasks.json` and
+With `auto_commit: per_task`, one commit per task, the paths it changed plus `tasks.json` and
 `tasks/tracker.md`, via `git commit -- <paths>`:
 
 ```

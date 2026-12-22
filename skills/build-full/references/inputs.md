@@ -89,5 +89,6 @@ screenshot when the repo has them), found like any other command.
 - `branch_strategy: feature` and the repo is on its default branch → create a feature branch
   before the first commit. In a module, it's `feat/<module>-<slug>`, so two modules' features with
   one slug never share a branch.
-- Changes you already have in the tree are left alone: each task touches only its `files_hint`
-  and commits only its own paths.
+- Changes you already have in the tree are left alone: each task commits only the paths it changed.
+  A file it needs that already holds changes of yours → ask first; headless → `blocked` with the
+  path.

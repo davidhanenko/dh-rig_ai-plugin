@@ -69,8 +69,10 @@ filled. Then the findings, the most serious first:
 ```
 
 - **CRITICAL:** a bug, lost data, a stuck screen, a security hole. Fix before merge.
-- **WARNING:** breaks the repo's patterns or fails under some conditions. Should fix.
-- **INFO:** a small improvement. Optional.
+- **WARNING:** fails under some conditions, however unlikely, or breaks the repo's patterns. Should
+  fix.
+- **INFO:** the code is right and could be better. Optional. Never for code that can crash, hang,
+  leak, or save or show something wrong: that's at least a WARNING.
 
 Then one row per rule checked:
 

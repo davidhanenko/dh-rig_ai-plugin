@@ -62,8 +62,9 @@ checks (correctness, the project's rules, conventions, error and edge cases), it
   injection or a data leak; no secret in a log.
 - **The tests:** they cover the failure paths the criteria and flows name, not only the happy
   path.
-- **Its boundaries:** the change stays inside the tasks' `files_hint`, and no test was weakened.
-  In a module, a changed path outside its writable paths is CRITICAL: writes outside its level
+- **Its boundaries:** no test was weakened. A changed file outside a task's `files_hint` isn't a
+  finding by itself: a task changes whatever it takes to be done properly. In a module, a changed
+  path outside its writable paths is CRITICAL: writes outside its level
   ([wrappers](../../_shared/wrappers.md#read-up-write-home)). The prompt lists those paths.
 
 It returns the table filled, its findings, and its project-rules table, in the format of its

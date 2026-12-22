@@ -25,7 +25,9 @@ Chain the tasks that must not run together, by adding a dep before the waves are
 3. **Build them at once,** up to `max_parallel_agents`, the rest queued: test-author, then
    implementer, each given the task's worktree path and told to work only there, per the
    [cycle](cycle.md). Both stages of a task use the same worktree, so the implementer sees the
-   test. Give each agent the worker preamble from
+   test. Each prompt says other tasks are being built at the same time: the agent changes only its
+   task's `files_hint` and lists what the task needs elsewhere (`NEEDS: <path> — <what>`). Give
+   each agent the worker preamble from
    [agent-roster](../../_shared/agent-roster.md#the-shared-agent-contract-every-spawned-agent).
 4. **Close the wave,** in the main checkout, task by task in dependency order:
    - gate green, and in a module every changed path inside its writable paths (else `blocked`,
@@ -33,6 +35,9 @@ Chain the tasks that must not run together, by adding a dep before the waves are
      `git apply --3way`), set `done` / `COMMIT`, commit its paths with the status files and its
      trailers. A conflict means two tasks overlapped: stop and sort it out before anything else
      is committed;
+   - a task that listed `NEEDS:`, green or not → closed last: its changes are applied, then
+     `dh-rig:implementer` finishes it in the main checkout with no `files_hint` limit, gate
+     included, before its commit;
    - red past the ladder → `blocked` with the reason; with `stop_on_red: true` the run stops
      after this wave is closed;
    - then remove its worktree.

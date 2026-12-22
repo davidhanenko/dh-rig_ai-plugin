@@ -69,7 +69,7 @@ model_test_author: sonnet  # haiku | sonnet | opus | fable | inherit
 model_implementer: sonnet
 # model_reviewer: opus     # unset: judgment_model's rule. Uncomment to pin the reviewer.
 effort_test_author: medium # low | medium | high | xhigh | max; raised on escalation
-effort_implementer: medium
+effort_implementer: high
 effort_reviewer: high
 ```
 

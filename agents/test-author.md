@@ -79,6 +79,9 @@ and leave the code untouched.
   criterion that contradicts one (both can't pass) → write nothing around it: hand over
   `Classification: clash`, quoting the existing test (`file:line`, its assertion) and the
   criterion. Which one is wrong is the user's call.
+- **Already built isn't a false-pass.** An earlier task can already do what your test checks. Find
+  that code, keep the test, and hand over `Classification: already built`, naming the code by
+  `file:line` in place of a failing line. No such code → it's a false-pass.
 - **Inside your level.** With module levels, the prompt gives the writable paths; never write
   outside them. A test that needs a change there (a fixture the project owns) → write nothing
   there, and add `OUTSIDE_LEVEL: <path> — <why>` to your handover.

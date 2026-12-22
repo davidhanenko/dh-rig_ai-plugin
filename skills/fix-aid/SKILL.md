@@ -8,7 +8,7 @@ description: >
   when the user says "fix {bug}", "bug in {feature}", "regression in {slug}", "this is broken", or
   types /dh-rig:fix-aid. States the bug as doing X, expected Y, got Z, finds the criterion that
   covers it and agrees any wording change with you before the test; then a failing test, the
-  smallest fix and build-full's checks. Writes a fix record and commits the fix, the spec change
+  whole fix and build-full's checks. Writes a fix record and commits the fix, the spec change
   and the record separately. Works without specs.
 ---
 
@@ -32,10 +32,10 @@ place) → [Steps](#steps).
    with `case = regression · AC-NN` (step 2).
 2. No wording question: a regression keeps the spec (step 3 doesn't run).
 3. The failing test at the level the bug lives, its failing line quoted (step 4).
-4. The smallest fix and build-full's checks (step 5).
+4. The whole fix and build-full's checks (step 5).
 5. The record (step 6), the commits (step 7), the handoff (step 8).
 
-**Still holds:** a test first, failing on the bug; the smallest fix; the same checks as
+**Still holds:** a test first, failing on the bug; the whole fix; the same checks as
 build-full; the same bug again strengthens the earlier test.
 
 **Open only when needed:** [triage](references/triage.md) when the case or the cause isn't clear;
@@ -52,7 +52,8 @@ no test command. The [record template](templates/fix-record.md) is always read.
   a missing one is added; otherwise the next build brings the bug back within the rules.
 - **You agree on the wording before the test.** A changed or new criterion is shown to you,
   before → after, and your answer sets what the test checks. The spec is never edited silently.
-- **The smallest fix.** No tidy-ups in the same diff; what the fix exposes goes to the record's
+- **The whole fix.** The cause is fixed properly, and the same mistake wherever else it is. No
+  tidy-ups in the same diff; beyond that, what the fix exposes goes to the record's
   follow-ups.
 - **The same checks as build-full,** even for a one-line fix. A red check means no commits.
 - **The same bug again** means the earlier test let it through: strengthen that test rather
@@ -124,10 +125,11 @@ No size and no depth here: a fix is one size, and the bug report is the intervie
    catch the bug: make it stricter, or the cause from step 2 is wrong. No test can catch it →
    say why and ask: fix without a test, or stop. Headless → stop.
 
-5. **The fix and the checks.** The least change that turns the test green. Then the checks,
-   found per [build-full's commands](../build-full/references/commands.md): unit tests;
-   integration tests, or not run with the reason (`require_integration` decides); lint and type
-   check when the repo has them. Red → fix the code, never the test, up to `max_red_retries`.
+5. **The fix and the checks.** Fix the cause properly, and the same mistake wherever else it is.
+   The test is a checkpoint, not the goal. Then the checks, found per
+   [build-full's commands](../build-full/references/commands.md): unit tests; integration tests,
+   or not run with the reason (`require_integration` decides); lint and type check when the repo
+   has them. Red → fix the code, never the test, up to `max_red_retries`.
    Still red → stop: no commits, the files stay on disk, and the handoff names the failing
    check with its output.
 

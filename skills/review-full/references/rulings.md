@@ -4,14 +4,23 @@ Read in steps 5 and 6: how findings are ruled on with you, and what each ruling 
 
 ## The suggested ruling
 
-Every finding comes with one, from its stage and severity:
+Every finding comes with one, from what it says about the code, not from its severity:
 
 | Finding | Suggested |
 |---|---|
-| stage 1 (a criterion not met or not covered), any severity | fix now |
-| CRITICAL | fix now |
-| WARNING | fix now; defer when the fix lies outside the feature's files |
-| INFO | noted: recorded, not asked |
+| the code does something wrong, at any severity | fix now |
+| a criterion nobody built, or with no test at all | fix now |
+| the code breaks the repo's patterns or rules | fix now |
+| test-only: the code is right, its test is weak | fix now when something else is fixed too; otherwise noted |
+| nothing is wrong: style, wording, a nicety | noted: recorded, not asked |
+
+- **What's wrong is never just noted.** Code that can crash, hang, leak, or save or show something
+  wrong is wrong, however unlikely, even when the reviewer rated it INFO.
+- **A big fix is your call:** one that needs a migration, changes a contract, the design or an ADR,
+  or lies outside the feature's files. You choose between fixing it now and deferring it. Deferred,
+  it stays an open question in spec §8 until it's done.
+- **A weak test never causes a round of its own.** When weak tests are all the review found, it
+  passes, and the handoff names them.
 
 ## The question
 
@@ -21,7 +30,8 @@ criterion or rule, and why. Then one question:
 - **Accept these rulings** (Recommended);
 - **Change some:** you name the findings and the ruling each gets.
 
-No findings, or only notes → no question.
+Each big fix is asked by name in the same call: **Fix now** or **Defer**. No findings, or only
+notes → no question.
 
 The rulings you can give:
 
@@ -31,7 +41,7 @@ The rulings you can give:
   finding can't be deferred: the criterion stays, or it's changed or dropped through spec-full
   (**Change the spec**), and until then nothing ships.
 - **Not an issue** → the reviewer misread: the reason goes in the record.
-- **Noted** → stays in the record, nothing else.
+- **Noted** → stays in the record, nothing else. Never for code that does something wrong.
 
 Headless: the suggested rulings stand in the record as `suggested`; no fix task and no §8 row are
 written.

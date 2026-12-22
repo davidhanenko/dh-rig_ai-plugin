@@ -24,7 +24,7 @@ Judgment gets the strongest model, writing code gets a balanced one, searching g
 | `analyst` | spec-full (hard) | the three approaches scored from three views | opus | high | Read, Grep, Glob |
 | `critic` | spec-full, design-full | a finished draft checked for drift and gaps | opus | high | Read, Grep, Glob |
 | `test-author` | build-full, from M | the failing test | sonnet | medium | + Write, Edit |
-| `implementer` | build-full, from M, and on an inline task's escalation | the code that passes it, and the task's checks | sonnet | medium | + Write, Edit |
+| `implementer` | build-full, from M, and on an inline task's escalation | the whole task, and its checks | sonnet | high | + Write, Edit |
 | `reviewer` | review-full, execute `--full` | criteria and code checked against the diff | opus | high | Read, Grep, Glob, Bash |
 | `verifier` | build-full, when the run changed a dependency or the build | the project's install, build, test, lint and type checks | sonnet | medium | Read, Grep, Glob, Bash |
 | `docs-keeper` | execute `--full` | CLAUDE.md, the architecture map and the guides kept current | sonnet | medium | + Edit, Write |
@@ -102,8 +102,8 @@ dispatches, and says so:
 - **XS/S:** build-full builds inline, without test-author or implementer; the other skills use
   the roster's defaults.
 - **M:** the roster's defaults.
-- **L/XL:** `test-author` and `implementer` at `high`; the `reviewer` (review-full) and the `critic`
-  at `xhigh`; the other judges stay at `high`.
+- **L/XL:** `test-author` at `high`, like `implementer` at every size; the `reviewer` (review-full)
+  and the `critic` at `xhigh`; the other judges stay at `high`.
 
 ## When the verifier is needed
 

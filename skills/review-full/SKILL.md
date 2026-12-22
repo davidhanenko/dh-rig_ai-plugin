@@ -58,6 +58,9 @@ and the [fix-task template](templates/fix-task.md), only when a finding is left.
   the repo already settled isn't a finding.
 - **A missing criterion doesn't ship.** It's fixed now, or the spec is changed through
   spec-full. It's never waved through.
+- **What's wrong is never just noted.** Code that does something wrong is fixed now, whatever its
+  severity; when the fix is big, you choose between now and spec §8. A weak test on code that's
+  right never causes a round of its own ([rulings](references/rulings.md#the-suggested-ruling)).
 - **This skill doesn't fix code.** A fix becomes a task that build-full builds test first
   ([rulings](references/rulings.md)).
 - **One question.** All findings come back in one list, each with a suggested ruling; you accept
@@ -100,8 +103,9 @@ and the [fix-task template](templates/fix-task.md), only when a finding is left.
    the colon ([write-and-commit](../_shared/write-and-commit.md#messages)), or that carry a
    `Task:` id from this feature's `tasks.json`; in a module, with the module's scope
    (`docs(billing): refunds spec.md`). None → the commits since the branch left the default
-   branch, or a range you name. With `auto_commit: off`, the uncommitted changes in the tasks'
-   `files_hint` count too. Still nothing built for this feature → stop with the Inputs line,
+   branch, or a range you name. With `auto_commit: off`, the uncommitted changes count
+   too, also outside the tasks' `files_hint`.
+   Still nothing built for this feature → stop with the Inputs line,
    word for word. A re-run starts after the last record's `reviewed_to` and adds each earlier
    "fix now" finding; `--all` starts from the first commit. Print the banner:
 
@@ -160,8 +164,9 @@ The structural self-check ([self-check](../_shared/self-check.md)) re-reads the 
 1. Every criterion in the spec has a row with its test and code filled in, or its gap named.
 2. The reviewer saw every commit in scope, and on a re-run every earlier "fix now" finding.
 3. Every finding cites a `file:line`.
-4. Every finding has a ruling: each "fix now" has its `R` task in `tasks.json`, `tracker.md` and
-   a task file; each deferral has its §8 row with an owner and a due date.
+4. Every finding has a ruling, and nothing that's wrong is only noted: each "fix now" has its `R`
+   task in `tasks.json`, `tracker.md` and a task file; each deferral has its §8 row with an owner
+   and a due date.
 5. The verdict matches the rulings: PASS only with nothing to fix now and no spec change waiting.
 6. The record's frontmatter has `reviewed_to` and the verdict.
 7. The record is committed, and the spec and the fix tasks when they changed.

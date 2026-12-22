@@ -51,14 +51,14 @@ That's 20 keys. Two more are asked only when you name them: `cmd_test_task` and 
 
 > Two kinds of agents do the work. Executors (`test-author`, `implementer`) write the tests and the code. Judges (`reviewer`, `critic`, `devils-advocate`, `strategist`, `analyst`) check specs and diffs. `judgment_model` sets all five judges at once; `model_<role>` sets one executor. I ask instead of guessing because I can't see which models your account has. If a chosen model isn't available, the agent retries once on the session's model.
 
-- **«Judges on opus, executors on sonnet» (Recommended):** `judgment_model` and `model_reviewer` stay unset (commented out), which means opus, or the session's model when it's stronger; `model_test_author` and `model_implementer: sonnet`; effort `medium` for the executors and `high` for the reviewer.
+- **«Judges on opus, executors on sonnet» (Recommended):** `judgment_model` and `model_reviewer` stay unset (commented out), which means opus, or the session's model when it's stronger; `model_test_author` and `model_implementer: sonnet`; effort `medium` for the test writer, `high` for the implementer and the reviewer.
 - **«Everything on sonnet»:** `judgment_model` and all three `model_*` set to `sonnet`. For accounts without Opus; cheaper and faster, with slightly shallower reviews.
 - **«Use the session's model»:** `judgment_model` and all three `model_*` set to `inherit`; the `effort_*` keys stay as they are. The cost is predictable, but a review can't be stronger than the work it checks.
 - **«Judges on fable»:** `judgment_model: fable`; the executors stay on `sonnet`. For when review quality is the pain point. Without Fable access, agents fall back once to the session's model.
 
 ## Q3 — tests and gates
 
-> After each task, the build runs gates: unit tests, integration tests (when their setup is available), lint (style checks) and vet (static analysis that finds suspect code without running it). With TDD, a failing test comes first and then the least code that makes it pass. Stricter gates catch more but cost time on every task, and they can block a repo where lint isn't set up. A gate with no command found is skipped, not failed.
+> After each task, the build runs gates: unit tests, integration tests (when their setup is available), lint (style checks) and vet (static analysis that finds suspect code without running it). With TDD, a failing test comes first, then everything the task describes. Stricter gates catch more but cost time on every task, and they can block a repo where lint isn't set up. A gate with no command found is skipped, not failed.
 
 - **«Full gates, stop on red» (Recommended):** `tdd: true`, `stop_on_red: true`, `max_red_retries: 3`, `gate_lint: true`, `gate_vet: true`, `require_integration: auto`. A test still red after three tries stops the run.
 - **«Don't stop on red»:** the same, but `stop_on_red: false`: a task that stays red is dropped, the tasks that depend on it are blocked, and the rest go on. For long unattended runs.

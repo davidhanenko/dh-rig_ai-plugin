@@ -1,12 +1,12 @@
 ---
 name: build-full
 model: inherit
-effort: medium
+effort: high
 argument-hint: "<slug> [--in <module>]"
 description: >
   Builds a feature from docs/features/<slug>/tasks.json test first: per task, in dependency order,
-  a failing test for its criteria, the least code that passes, the repo's checks and one commit
-  tagged with the task and criterion ids. Use when the user says "build {slug}", "implement
+  a failing test for its criteria, then everything the task describes, the repo's checks and one
+  commit tagged with the task and criterion ids. Use when the user says "build {slug}", "implement
   {slug}", "TDD {slug}", or types /dh-rig:build-full. Builds small features and review fixes in
   the session, larger ones through agents, one at a time or in parallel worktrees; records
   progress so a stopped run resumes, and never weakens a test. Needs tasks.json; for a plan.md,
@@ -16,11 +16,11 @@ description: >
 # build-full
 
 Turns the task list into tested, committed code. Every task goes through the same cycle: a
-failing test first, the least code that passes it, a tidy-up, the checks, one commit. The tests
-check the criteria and the cases each task file quotes, so what you chose in tests-full is what
-gets tested. Who does the work scales with the size: XS/S features and review fixes are built
-here, in the session; from M, by test-author and implementer agents. It doesn't review its own
-work: review-full does that next, with fresh eyes.
+failing test first, then the whole task, a tidy-up, the checks, one commit. The tests check the
+criteria and the cases each task file quotes, so what you chose in tests-full is what gets tested.
+Who does the work scales with the size: XS/S features and review fixes are built here, in the
+session; from M, by test-author and implementer agents. It doesn't review its own work: review-full
+does that next, with fresh eyes.
 
 **Contents:** [Fast path](#fast-path) · [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) ·
 [Done when](#done-when) · [References](#references)
@@ -35,8 +35,8 @@ work: review-full does that next, with fresh eyes.
 2. Print the banner (step 5) with `build = inline`.
 3. Each task, inline, per the [cycle](references/cycle.md#inline-xss-and-r-tasks): a failing test
    for each criterion, run on its own, the first run classified and the failing line quoted; then
-   the least code; then the task gate (its test files, the task suite, lint, type check); then
-   one commit with its `Task:` and `AC:` trailers.
+   [the whole task](references/cycle.md#building-the-task); then the task gate (its test files, the
+   task suite, lint, type check); then one commit with its `Task:` and `AC:` trailers.
 4. The `R` tasks as one batch, per the [cycle](references/cycle.md#the-review-fix-batch): every
    test, one red run, the code, one gate, one commit with every trailer. A test-only finding: the
    stricter test, shown failing against the regression it names.
@@ -45,7 +45,7 @@ work: review-full does that next, with fresh eyes.
 
 **Still holds:** test first with the failing line quoted; a test frozen once its red is quoted;
 no test weakened, new or old; status in `tasks.json` and `tracker.md` at every step; nothing
-outside `files_hint` or the level.
+outside the level.
 
 **Open only when needed:** [commands](references/commands.md) when the settings and the map name
 no test command; [inputs](references/inputs.md) for a migration or UI task, or a quote that falls
@@ -56,6 +56,10 @@ short; the rest of the [cycle](references/cycle.md) when a red outlasts its retr
 
 - **Test first.** No production code before a test fails for the right reason, and the failing
   line is quoted. `tdd: false` skips this, with a warning on every run.
+- **The task is the goal, the test a checkpoint.** Whoever writes the code builds everything the
+  task describes, done properly, in whatever files that takes, the way they would if you had asked
+  for it directly ([the rule](references/cycle.md#building-the-task)). A passing test doesn't make
+  the task done.
 - **Who writes depends on the size.** XS/S features and every `R` task are built inline: this
   skill writes the failing test, then the code ([cycle](references/cycle.md#inline-xss-and-r-tasks)).
   From M (a missing `.size` counts as M), every task goes to `dh-rig:test-author` for the failing
@@ -69,7 +73,7 @@ short; the rest of the [cycle](references/cycle.md) when a red outlasts its retr
   you decide, and the fix goes to spec-full or clarify-full. Headless → the task is `blocked`
   with both quoted.
 - **The repo's way.** Its commands, its test places, its libraries, the closest existing code to
-  copy. A new library only with your OK. Nothing outside the task's `files_hint`.
+  copy. A new library only with your OK.
 - **Nothing outside the level.** In a module with its own level, the build (inline or by the
   agents) stays inside the module's writable paths, and every path a task changed must be inside
   them before it's committed. One outside → the task is rolled back and `blocked` /
@@ -88,7 +92,8 @@ short; the rest of the [cycle](references/cycle.md) when a red outlasts its retr
   skill. A crashed run leaves the tracker showing where it stopped.
 - **Never a broken tree.** A task that can't get green is rolled back to the last green commit.
   A red end gate is fixed forward, or the task that caused it is reverted.
-- **Ask only what can't be found out:** a task left blocked by an earlier run (retry or leave),
+- **Ask only what can't be found out:** a task left blocked by an earlier run (retry or leave), a
+  file a task needs that holds uncommitted changes of yours,
   the commands when nothing in the repo shows them, a test or criterion that may be wrong (a
   clash with an existing test included), a new library. Everything else is read from disk.
 - **Where it runs.** Plan Mode: the run plan (banner, task order, commands) comes back in the
@@ -157,7 +162,7 @@ short; the rest of the [cycle](references/cycle.md) when a red outlasts its retr
    ```
    build-full — <slug>
      run          = parallel, up to 3 tasks    [max_parallel_agents=3, widest wave=3, size=M]
-     build        = agents: test-author sonnet/medium · implementer sonnet/medium
+     build        = agents: test-author sonnet/medium · implementer sonnet/high
      test first   = on
      per task     = its tests · task suite `<cmd>` · lint `<cmd>` · type check —
      at the end   = full suite `<cmd>` · integration `<cmd>` (available) · verifier if deps or build change
@@ -174,11 +179,11 @@ short; the rest of the [cycle](references/cycle.md) when a red outlasts its retr
 6. **Build each task** through the [cycle](references/cycle.md), by size:
    - **XS/S** → inline ([cycle](references/cycle.md#inline-xss-and-r-tasks)): this skill writes
      the failing test, one per criterion and per quoted case, runs it and quotes the failing line;
-     then writes the least code that passes, tidies, and runs the task gate.
+     then builds the whole task, tidies, and runs the task gate.
    - **M and larger** → dispatch `dh-rig:test-author`, which writes the failing test, one per
      criterion and per quoted case, and quotes the failing line; then dispatch
-     `dh-rig:implementer`, which writes the least code that passes, tidies, and runs the task
-     gate. This skill writes the status at each step, and writes no test or code.
+     `dh-rig:implementer`, which builds the whole task, tidies, and runs the task gate. This skill
+     writes the status at each step, and writes no test or code.
    - **`R` tasks,** whatever the feature's size, once every other task is `done` or `blocked` →
      one inline batch ([cycle](references/cycle.md#the-review-fix-batch)).
 
@@ -189,7 +194,7 @@ short; the rest of the [cycle](references/cycle.md) when a red outlasts its retr
    screens and reuses the design system's components
    ([inputs](references/inputs.md#ui-tasks)).
 
-7. **Commit each task** when its gate is clean: its own paths plus `tasks.json` and
+7. **Commit each task** when its gate is clean: the paths it changed plus `tasks.json` and
    `tracker.md`, with a `Task:` trailer and one `AC:` trailer per criterion it makes true. The
    `R` batch gets one commit with every task's `Task:` and `AC:` trailers. Only that commit
    carries them: a `blocked` status committed alone has no `Task:` or `AC:` line, since
@@ -216,7 +221,8 @@ short; the rest of the [cycle](references/cycle.md) when a red outlasts its retr
    run **Done when** on the files on disk, and the [handoff](../_shared/handoff.md):
    - **What I did:** run mode and who built, tasks committed, skipped and blocked (with reasons),
      gate results per task and the end gate, the commits with short SHAs, the verifier result or
-     why it didn't run, `self-check: N/8 pass`.
+     why it didn't run, every problem seen and not fixed (`file:line`, what goes wrong),
+     `self-check: N/8 pass`.
    - **Review:** the committed diff and `docs/features/<slug>/tasks/tracker.md`.
    - **Run next:** `/clear` (recommended), then `/dh-rig:review-full <slug>`. Tasks left blocked →
      name what unblocks them first; the verifier needed but not run → suggest it with the reason.
@@ -232,11 +238,11 @@ log:
    `blocked` with a reason. In a module, no commit touches a path outside its writable paths and
    the repo-wide files.
 2. Every task's test was written and run before its code, its first run classified and its
-   failing line quoted (unless `tdd: false`): from M by test-author, with the code by
-   implementer (unless the tool has no subagents); XS/S and `R` tasks inline. A test-only `R`
-   task's test was shown failing against the regression its finding names. No line of a test
-   already in the repo was removed or changed (a test-only `R` task may add assertions to the
-   test its finding names).
+   failing line quoted, or the code that already does it named (unless `tdd: false`): from M by
+   test-author, with the code by implementer (unless the tool has no subagents); XS/S and `R`
+   tasks inline. A test-only `R` task's test was shown failing against the regression its finding
+   names. No line of a test already in the repo was removed or changed (a test-only `R` task may
+   add assertions to the test its finding names).
 3. With a `test-plan.md`, every case a task file quotes has a test.
 4. Every task gate was green: its test files and the task suite, lint and type check clean or
    skipped with a line. The end gate: the full suite green; integration green, or not run with

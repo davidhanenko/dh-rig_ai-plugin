@@ -13,7 +13,8 @@ one task). The same fields as in tasks.json. Delete every comment when the file 
 # R1 — Fix: <headline>
 
 > **To the builder:** this task comes from a review. Write a test that fails on what the
-> finding describes, then fix it. A test-only finding: write the stricter test and show it fails
+> finding describes, then fix the whole mistake, everywhere it is, not only the case quoted here. A
+> test-only finding: write the stricter test and show it fails
 > against the regression named below; the code doesn't change. When the quote isn't enough, open
 > the named file and follow it. Don't invent the missing part.
 

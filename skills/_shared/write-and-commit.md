@@ -89,8 +89,6 @@ git commit -m "docs(<scope>): <slug> <file>" -- <paths>
   `<module>/docs/`.
 - Never `git add -A` or `git add .`, `--no-verify`, `--amend`, or a force.
 - Nothing changed → no commit, and no empty commit.
-- After the run's last commit, run `qmd embed` once when qmd is installed (`command -v qmd`), so
-  the next lookup finds the new files ([lookup-order.md](./lookup-order.md)).
 
 ## When not to commit
 

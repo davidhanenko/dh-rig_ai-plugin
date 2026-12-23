@@ -21,9 +21,9 @@ If no argument, list the plans in `docs/features/*/plan.md` and ask which to exe
 
 ## Flags
 
-- **`--code`** — Code only. Skip pre-flight tests, skip post-implementation agents (reviewer, docs-keeper), skip `qmd embed`. Just implement the tasks with per-task validation. Use when iterating quickly.
-- **`--full`** — Full cycle. Run pre-flight checks, implement, run reviewer agent, run docs-keeper agent, run full test suite, build check and lint check (the project's commands), and `qmd embed` (if qmd is installed). Use for final/production runs.
-- **(no flag)** — Default. Run pre-flight checks, implement with per-task validation, run full test suite post-implementation. No agents, no build/lint, no qmd embed.
+- **`--code`** — Code only. Skip pre-flight tests and post-implementation agents (reviewer, docs-keeper). Just implement the tasks with per-task validation. Use when iterating quickly.
+- **`--full`** — Full cycle. Run pre-flight checks, implement, run reviewer agent, run docs-keeper agent, run full test suite, build check and lint check (the project's commands). Use for final/production runs.
+- **(no flag)** — Default. Run pre-flight checks, implement with per-task validation, run full test suite post-implementation. No agents, no build/lint.
 
 ## Pre-flight Checks
 
@@ -85,7 +85,6 @@ After all tasks pass:
 4. **Run the reviewer agent** (via Agent tool with subagent_type `dh-rig:reviewer`) if the changes touch source code (not only tests or docs) — review the diff for pattern compliance
 5. **Run the docs-keeper agent** (via Agent tool with subagent_type `dh-rig:docs-keeper`) if the changes affect architecture (new modules, new state, new patterns)
 6. **Update plan status**: Edit the plan file, change `Status: draft` to `Status: implemented`
-7. **Run `qmd embed`** (if qmd is installed) to update semantic search vectors for changed files
 
 ### `--code` flag
 
@@ -117,4 +116,3 @@ Next: Run /dh-rig:commit to create a conventional commit, or /dh-rig:pr to open 
 - If the plan is missing critical detail for a task, ask the user before guessing
 - Always validate after each task — do not batch implementations without checking
 - A validation command runs as the plan writes it; only the plan's author changes it, so one that can't run ends in BLOCKED
-- Use `qmd embed` after all changes are complete to update search vectors (only in `--full` mode, and only if qmd is installed)

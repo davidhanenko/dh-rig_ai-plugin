@@ -67,7 +67,11 @@ chore(deps): update the test runner to the next major
 - Do NOT stage `.env*` files, `node_modules/`, or files in CLAUDE.md's "Do NOT modify" list
 - Create the commit with Co-Authored-By trailer
 
-### Step 5: Confirm
+### Step 5: Refresh qmd
+
+After the last commit, per [qmd-refresh](../_shared/qmd-refresh.md).
+
+### Step 6: Confirm
 
 Print:
 ```

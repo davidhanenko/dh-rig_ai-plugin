@@ -132,7 +132,8 @@ settings and the map name no test or build command.
    GitLab → `glab mr create`; anything else → print the branch, the title and the body. Then one
    question: **Push and open the PR** (Recommended) or **Just show me the command**. The body
    goes in from a file outside the repo and is never committed. A PR already open for the branch
-   → the question is whether to update its description.
+   → the question is whether to update its description. Once the PR is open or updated, refresh
+   qmd per [qmd-refresh](../_shared/qmd-refresh.md).
 
 9. **Check and hand off.** Run **Done when**, then the [handoff](../_shared/handoff.md),
    terminal form:
@@ -169,4 +170,5 @@ git log. Items 6 and 7 are checked after the commits:
   what's never run (step 3).
 - [templates/changelog.md](templates/changelog.md): the feature's changelog (step 4).
 - [templates/pr-body.md](templates/pr-body.md): the PR description (step 7).
+- [qmd-refresh](../_shared/qmd-refresh.md): bringing the search index up to date (step 8).
 - [build-full's commands](../build-full/references/commands.md): finding the checks (step 2).

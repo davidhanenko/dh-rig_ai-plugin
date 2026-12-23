@@ -94,7 +94,11 @@ Generated with [Claude Code](https://claude.com/claude-code)
    - Title: under 70 characters, describes the change
    - Base: `<base>` from step 1
 
-### Step 7: Report
+### Step 7: Refresh qmd
+
+Once the PR is open, per [qmd-refresh](../_shared/qmd-refresh.md).
+
+### Step 8: Report
 
 Print the PR URL and a one-line summary.
 

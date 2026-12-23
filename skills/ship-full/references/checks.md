@@ -11,8 +11,8 @@ failure costs the most:
 
 1. money, stored data, or who can see or do what;
 2. the outcome of the main user story (the first in §4);
-3. a criterion added by a review fix (an `R` task), since that's where something already went
-   wrong once.
+3. a criterion a fix added or touched (in the review, by fix-aid or here), since that's where
+   something already went wrong once.
 
 ## How a criterion is run
 
@@ -39,8 +39,9 @@ A missing runtime (no Docker, a service that needs keys this session doesn't hav
 - **ran it:** run in this session and the outcome seen. Evidence: what was done → what came
   back, e.g. «AC-03: applied the same code twice → one discount row».
 - **test only:** not run; its test from the review stands. Evidence: the test's `file:line`,
-  from the review record's criteria table.
+  from the review record's criteria table, or from the fix that added it since.
 - **check by hand:** can't be run here. Evidence: why, then the steps and the outcome to look
   for.
 
-A criterion run and failed isn't a mark: it stops the ship (step 3).
+A criterion run and failed isn't a mark: it's fixed and run again, or it stops the ship
+([fixing here](../SKILL.md#fixing-here)).

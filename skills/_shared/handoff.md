@@ -55,8 +55,9 @@ content; the shape and the next commands live here.
 ## Variants
 
 - **Spec flow:** Run next is the next step in the flow, plus the `↳ or` lines.
-- **Loop-back:** review-full with fixes to make → `/dh-rig:build-full <slug>` for the `R` tasks,
-  then `/dh-rig:review-full <slug>` again, which reviews only the new commits.
+- **Loop-back:** only for review-full's big fixes → `/dh-rig:build-full <slug>` for the `R` tasks,
+  then `/dh-rig:review-full <slug>` again, which reads only those commits. Small fixes are made in
+  the review itself and never loop back.
 - **The quick flow** (plan-feature, execute, commit, pr, research, review, security-audit, prime): no
   block. Each skill ends with its own message, as the skill writes it.
 - **Utility** (interview-full, config-proj, adr-aid, roadmap-proj, design-system-proj, fix-aid):
@@ -87,9 +88,9 @@ content; the shape and the next commands live here.
 | `tests-full` | `test-plan.md` | `/dh-rig:tasks-full <slug>` (again, when `tasks.json` exists) |
 | `tasks-full` | `tasks/` + `tasks.json` | `/dh-rig:build-full <slug>` ↳ design-full (a new part or service in the design notes) · adr-aid (one hard-to-undo choice); a need at another level → its command with `--in <level>` |
 | `build-full` | the commits + the statuses in `tasks.json` / `tasks/tracker.md` (+ `docs/roadmap.md` `building`) | `/dh-rig:review-full <slug>` |
-| `review-full` | `_review/review-<date>.md` (+ `spec.md` for deferred findings; `tasks.json`, `tracker.md` and the `R` task files for fixes) | PASS → `/dh-rig:ship-full <slug>`; fixes → the loop-back; a spec change waiting → `/dh-rig:spec-full <slug>` first |
+| `review-full` | `_review/review-<date>.md` + the fix commit's diff (+ `spec.md` for deferred findings; `tasks.json`, `tracker.md` and the `R` task files for big fixes) | PASS → `/dh-rig:ship-full <slug>`; big fixes → the loop-back; a spec change waiting → `/dh-rig:spec-full <slug>` first |
 | `ship-full` | `changelog.md` (+ the repo's changelog entry) + `docs/roadmap.md` `in review` + the steps to check by hand + the PR | **Done**: the PR link or command; the merge is yours. `/dh-rig:roadmap-proj` after the merge marks it `shipped` |
 | `adr-aid` | `docs/adr/NNNN-<title>.md` + `docs/adr/README.md` | Called by another skill → none; alone → the skill waiting for the record, if any |
-| `fix-aid` | the diff + `_fixes/<date>-<short>.md` (in the fix commit's body with no spec) + `spec.md` when a criterion changed | Reviewed and not shipped → `/dh-rig:review-full <slug>` (needed before ship-full); recommended when the fix was wide; no spec and no map → `/dh-rig:init-proj`; else back to the step in flight |
+| `fix-aid` | the diff + `_fixes/<date>-<short>.md` (in the fix commit's body with no spec) + `spec.md` when a criterion changed | Review passed and not shipped → `/dh-rig:ship-full <slug>`, or `/dh-rig:review-full <slug>` first when the fix changed the design, a contract or stored data; no spec and no map → `/dh-rig:init-proj`; else back to the step in flight |
 
 In Plan Mode, or when a skill may write nothing, the Review column is "in the conversation".

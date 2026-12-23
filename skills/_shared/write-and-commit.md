@@ -35,6 +35,7 @@ Either way the critic and the self-check read the file on disk, never the draft 
 | Every skill that writes documents (the spec flow, the `-proj` skills, interview-full, adr-aid) | One commit per document changed, at the end of the run, after the self-check passes. Never one per section. |
 | build-full | One commit per task, after its checks pass (`Task:` and `AC:` lines). |
 | fix-aid | The fix, the spec change and the fix record, each in its own commit. |
+| review-full, ship-full | The small fixes they make, in one commit before the record or the changelog; then one commit per document. |
 | The quick flow: plan-feature, research, execute | `plan.md`, the research note and the code are left for `/dh-rig:commit` or `/dh-rig:pr`. Only the roadmap's status line is committed on its own (execute: `building`; pr: `in review`). |
 | commit, pr | What you asked for. |
 
@@ -96,7 +97,7 @@ git commit -m "docs(<scope>): <slug> <file>" -- <paths>
 |---|---|
 | Not a git repo | Write the files, commit nothing, say so (unless the skill's Rules stop instead). |
 | A merge, rebase or cherry-pick in progress | Commit nothing; say so; you finish it first. |
-| A protected branch (`protected_branches`) | Follow `branch_guard`. `block`: commit nothing; say so and suggest a feature branch. `suggest`: commit, then suggest a feature branch. `off`: commit. build-full and fix-aid make a feature branch first when `branch_strategy: feature`. |
+| A protected branch (`protected_branches`) | Follow `branch_guard`. `block`: commit nothing; say so and suggest a feature branch. `suggest`: commit, then suggest a feature branch. `off`: commit. build-full, fix-aid and a review-full fix make a feature branch first when `branch_strategy: feature`. |
 | `auto_commit: off` | Commit nothing; print the commands in the handoff. |
 | A pre-commit hook fails | Show its output and stop committing; never bypass it. |
 | A file you're committing is also partly staged by you | Warn first: the commit takes the whole file as it is on disk. |

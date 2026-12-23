@@ -103,8 +103,8 @@ its frozen test and quoted red, to `dh-rig:implementer` at a stronger model, or 
 
 ## The review-fix batch
 
-The `R` tasks review-full adds are built together, inline, whatever the feature's size, once
-every other task is `done` or `blocked`:
+The `R` tasks review-full adds (the big fixes, and a small one that wouldn't go green there) are
+built together, inline, whatever the feature's size, once every other task is `done` or `blocked`:
 
 1. **Every test first:** for each `todo` `R` task, the test its file's "What the test checks"
    asks for.

@@ -57,7 +57,7 @@ For a feature worth a spec. The shortest path:
 /dh-rig:spec-full <slug>     → spec.md: problem, goals, stories, acceptance criteria, NFRs
 /dh-rig:tasks-full <slug>    → tasks.json: tasks of a day or less, in dependency order
 /dh-rig:build-full <slug>    → per task: a failing test, the whole task, the checks, a commit
-/dh-rig:review-full <slug>   → traces each criterion to a test and the code; PASS or CHANGES REQUESTED
+/dh-rig:review-full <slug>   → traces each criterion to a test and the code, then fixes what's small
 /dh-rig:ship-full <slug>     → changelog, roadmap, PR (it never merges)
 ```
 

@@ -30,8 +30,7 @@ Each is a stage-1 finding, written by this skill with the file it read:
 
 - a criterion no task claims;
 - a criterion whose tasks aren't all `done`;
-- a criterion no commit in scope carries, when its task is `done` (on a re-run, earlier commits
-  count);
+- a criterion no commit in scope carries, when its task is `done`;
 - a user story in §4 with no criterion;
 - an `AC:` line, or a task's `acs`, naming an id the spec doesn't have;
 - with `screens.md`: a screen (`SCR-NN`) no `ui` task names;
@@ -43,6 +42,10 @@ Dispatch `dh-rig:reviewer` with the slug, the commits (SHAs, or the range), the 
 `docs/features/<slug>/` path, and the table. It reads every file itself. On top of its own
 checks (correctness, the project's rules, conventions, error and edge cases), it's asked:
 
+- **What triggers it:** each problem in the code says what a real user, real data or an ordinary
+  failure does to cause it, or "not in normal use". Security, lost data and wasted money are
+  reported whatever the odds; any other problem normal use can't trigger is one INFO line
+  ([what gets fixed](rulings.md#what-gets-fixed)).
 - **The table:** for each row, the test that proves the criterion and the code that does it, by
   `file:line`. A test that passes without checking the outcome the criterion names is a gap. A
   UI criterion that has only a backend test is a gap. A gap where the code is right and only the
@@ -70,11 +73,23 @@ checks (correctness, the project's rules, conventions, error and edge cases), it
 It returns the table filled, its findings, and its project-rules table, in the format of its
 agent file. With nothing found: `REVIEW_CLEAN: <scope>`, with the table still filled.
 
-On a re-run it also gets each earlier "fix now" finding and says whether the new commits fixed
-it.
-
 ## Two reviewers on L and XL
 
 A large feature splits the work so each reviewer reads less: one gets the table, the flows, the
 contracts, the decisions and the screens; the other the code checks. Both run at `xhigh`. Their
-findings are merged; when both report the same line, keep one.
+findings are merged; when both report the same line, keep one. First review only.
+
+## A second review
+
+[When it runs](rulings.md#the-second-review). Only what changed is read, by one reviewer at every
+size, at the roster's default effort:
+
+- **The table is copied** from the last record. Only the rows the new commits touch are filled
+  again: a criterion in their `AC:` lines or their findings, and one the spec added or reworded
+  since.
+- **The reviewer gets** the new commits, those rows and the findings the commits should have fixed.
+  It's asked whether each finding is fixed, and whether the new commits are right and broke
+  anything around them. From the list above, only what the new commits touch. The prompt says so:
+  don't go through the rest of the feature again.
+- **It returns** those rows, each finding "fixed in <sha>" or "still open", any new finding, and
+  only the project rules the new commits touch.

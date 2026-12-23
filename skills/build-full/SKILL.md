@@ -18,9 +18,9 @@ description: >
 Turns the task list into tested, committed code. Every task goes through the same cycle: a
 failing test first, then the whole task, a tidy-up, the checks, one commit. The tests check the
 criteria and the cases each task file quotes, so what you chose in tests-full is what gets tested.
-Who does the work scales with the size: XS/S features and review fixes are built here, in the
-session; from M, by test-author and implementer agents. It doesn't review its own work: review-full
-does that next, with fresh eyes.
+Who does the work scales with the size: XS/S features and `R` tasks (the big review fixes;
+review-full makes the small ones itself) are built here, in the session; from M, by test-author and
+implementer agents. It doesn't review its own work: review-full does that next, with fresh eyes.
 
 **Contents:** [Fast path](#fast-path) · [Rules](#rules) · [Inputs](#inputs) · [Steps](#steps) ·
 [Done when](#done-when) · [References](#references)

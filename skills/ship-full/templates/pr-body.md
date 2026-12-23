@@ -24,6 +24,10 @@ hand. -->
 - Lint: <result, or none in this repo>
 - Type check: <result, or none in this repo>
 - Build: <command → result>
+- Changed after the review: <`<short SHA>` <what changed>, read and tested in the session>, or none.
+
+<!-- instruction: that line lists the code commits after the record's `reviewed_to`, and the fixes
+the record says were made in the session after the reviewer ran. -->
 
 ## Left open
 

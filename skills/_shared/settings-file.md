@@ -20,8 +20,8 @@ it there, whichever folder it runs from and whatever level it works in
 | **Change values:** `config-proj` only | Asks, then edits the confirmed keys. No other skill offers to change a value. |
 | **Read** `interview_depth` | `spec-full`, `clarify-full`, `design-full`, `ux-full`, `tests-full` (the depth, [interview-depth.md](./interview-depth.md)); `interview-full` (its question ceiling) |
 | **Read** `judgment_model`, `model_<role>`, `effort_<role>` | every skill that dispatches an agent ([agent-roster.md](./agent-roster.md)) |
-| **Read** `tdd`, `max_parallel_agents`, `isolation`, `stop_on_red`, `max_red_retries`, `gate_*`, `require_integration`, `cmd_*` (`cmd_test_task` and `cmd_test_full` included) | `build-full`; `fix-aid` reads `cmd_*`, `gate_*` and `max_red_retries` |
-| **Read** `branch_strategy` | `build-full`, `fix-aid` |
+| **Read** `tdd`, `max_parallel_agents`, `isolation`, `stop_on_red`, `max_red_retries`, `gate_*`, `require_integration`, `cmd_*` (`cmd_test_task` and `cmd_test_full` included) | `build-full`; `fix-aid`, and `review-full` for its fixes, read `cmd_*`, `gate_*`, `require_integration` and `max_red_retries`; `ship-full` reads `cmd_*` and `max_red_retries` |
+| **Read** `branch_strategy` | `build-full`, `fix-aid`, `review-full` |
 | **Read** `auto_commit` | every skill that commits ([write-and-commit.md](./write-and-commit.md)) |
 | **Read** `branch_guard`, `protected_branches` | the `branch-guard` hook; every skill that commits ([write-and-commit.md](./write-and-commit.md)) |
 

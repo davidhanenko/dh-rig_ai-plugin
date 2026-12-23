@@ -103,7 +103,8 @@ dispatches, and says so:
   the roster's defaults.
 - **M:** the roster's defaults.
 - **L/XL:** `test-author` at `high`, like `implementer` at every size; the `reviewer` (review-full)
-  and the `critic` at `xhigh`; the other judges stay at `high`.
+  and the `critic` at `xhigh`; the other judges stay at `high`. A second review is one `reviewer`
+  at the roster's default.
 
 ## When the verifier is needed
 

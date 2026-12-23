@@ -155,10 +155,11 @@ No size and no depth here: a fix is one size, and the bug report is the intervie
      because …"), the checks, the commits with short SHAs, `self-check: N/5 pass`.
    - **Review:** the diff, the record, the spec change.
    - **Run next,** with `/clear` (recommended) before a command:
-     - the feature has a review record and no `changelog.md` → `/dh-rig:review-full <slug>`,
-       needed before ship-full;
-     - the fix touched more than 5 files or crossed a module boundary →
-       `/dh-rig:review-full <slug>`, recommended;
+     - the feature's newest review record says PASS and there's no `changelog.md` →
+       `/dh-rig:ship-full <slug>`, which reads this fix itself; no second review. Only a big fix (it
+       changes the design, a contract or stored data,
+       [small or big](../review-full/references/rulings.md#small-or-big)) goes to
+       `/dh-rig:review-full <slug>` first, which reads only the fix;
      - no spec and no `docs/architecture.md` → `/dh-rig:init-proj`, so the next fix has a map;
      - otherwise → back to what you were doing.
 

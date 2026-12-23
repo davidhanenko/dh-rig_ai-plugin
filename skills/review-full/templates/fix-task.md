@@ -7,8 +7,8 @@ acs: ["AC-01"]          # the criterion the finding breaks, or [] for a code fin
 files_hint: ["<the cited files>"]
 ---
 
-<!-- instruction: written by review-full for one "fix now" finding (two on the same lines share
-one task). The same fields as in tasks.json. Delete every comment when the file is done. -->
+<!-- instruction: written by review-full for one big "fix now" finding, or a small one that wouldn't
+go green in the review (two on the same lines share one task). The same fields as in tasks.json. Delete every comment when the file is done. -->
 
 # R1 — Fix: <headline>
 

@@ -34,7 +34,7 @@ step writes, who does the work, and how hard the agents work:
 | design-full | XS–M: all 12 points, each short: §7 "No change: runs in <the existing unit>" when nothing new is deployed, the fewest flows that still cover every AC, a line or two of risks. L/XL: all 12 in full |
 | tests-full | Whole flows from M; cases for each criterion at every size |
 | build-full | XS/S: built inline by the session, one task at a time. M and larger: test-author and implementer per task, waves in parallel worktrees when they allow. L/XL: the agents at `high`. Review fixes (`R` tasks): one inline batch at every size |
-| review-full | L/XL: two reviewers (criteria, code) at `xhigh` |
+| review-full | L/XL: two reviewers (criteria, code) at `xhigh`. A second review: one reviewer at every size. Small fixes: made in the session at every size |
 
 Effort by size → [agent-roster.md](./agent-roster.md#scale-with-feature-size).
 

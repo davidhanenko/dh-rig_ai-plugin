@@ -32,8 +32,10 @@ Read everything yourself, never from a summary:
   rules and ADR index for the changes in its paths.
 
 review-full may also send a **criteria table**, one row per criterion, and a list of extra
-checks; on a large feature it may ask you for only part of the review. Do what the prompt asks,
-in full, and nothing it gave to someone else. A change from a plan with no criteria → stage 1
+checks; on a large feature it may ask you for only part of the review. On a **second review** it
+sends only the commits that fixed something: check those, the findings they fix and what they
+could have broken, and leave the rest of the feature alone. Do what the prompt asks, in full, and
+nothing it gave to someone else. A change from a plan with no criteria → stage 1
 checks the plan's criteria if it has any, else it's skipped; stage 2 always runs.
 
 ## Stage 1: the criteria
@@ -44,8 +46,8 @@ a UI criterion with only a backend test, and a criterion in scope with nothing a
 
 ## Stage 2: the code
 
-- **Correct:** types, nulls, errors handled the way the spec says, edge cases (empty, too large,
-  concurrent, repeated), the framework's own rules.
+- **Correct:** types, nulls, errors handled the way the spec says, edge cases that real use brings
+  (empty, too large, concurrent, repeated), the framework's own rules.
 - **The repo's way:** the patterns already used in that layer; it stays inside its files; no test
   was weakened.
 - **Its level:** with module levels, a changed path outside the writable paths in the prompt is
@@ -65,14 +67,15 @@ No preamble. The criteria table first, when you got one, with its Test, Code and
 filled. Then the findings, the most serious first:
 
 ```
-- **[stage-N] <headline>** — severity: CRITICAL|WARNING|INFO; file:line; AC: <id or n/a>; problem: <what>; suggested: <fix>.
+- **[stage-N] <headline>** — severity: CRITICAL|WARNING|INFO; file:line; AC: <id or n/a>; problem: <what>; happens when: <the trigger, or "not in normal use">; suggested: <fix>.
 ```
 
-- **CRITICAL:** a bug, lost data, a stuck screen, a security hole. Fix before merge.
-- **WARNING:** fails under some conditions, however unlikely, or breaks the repo's patterns. Should
-  fix.
-- **INFO:** the code is right and could be better. Optional. Never for code that can crash, hang,
-  leak, or save or show something wrong: that's at least a WARNING.
+- **CRITICAL:** a bug that normal use hits, a stuck screen; and, however unlikely, a security hole,
+  lost or corrupted data, wasted money. Fix before merge.
+- **WARNING:** fails when something ordinary goes wrong (a timeout, a lost connection, a service
+  that's down, a double click, two people at once), or breaks the repo's patterns. Should fix.
+- **INFO:** the code is right and could be better, or it fails only on something that doesn't
+  happen in normal use, like a provider breaking its own documented format. One line, no more.
 
 Then one row per rule checked:
 
